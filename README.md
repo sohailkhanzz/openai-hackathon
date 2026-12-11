@@ -1,7 +1,9 @@
 # TrialBridge
 
-Coordinators read scattered chart notes against long trial eligibility records.  
-TrialBridge ranks trials for review, shows the exact sentences behind each check and identifies the missing record that could change the shortlist.  
+Coordinators read scattered chart notes against long trial eligibility records.
+
+TrialBridge ranks trials for review, shows the exact sentences behind each check and identifies the missing record that could change the shortlist.
+
 A coordinator makes every decision. The demo runs on 10 synthetic charts and a frozen public registry with no API key.
 
 ![TrialBridge screening overview](docs/screenshots/light-1366-overview.png)
