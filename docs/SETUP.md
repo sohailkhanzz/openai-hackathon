@@ -89,3 +89,9 @@ These create local audit runs and refresh `reports/fixture/`. Clinical accuracy 
 - If port 5173 is occupied, use `python -m scripts.start_workspace --port 5174`. The backend uses port 8000. Close the conflicting application or restart the intended TrialBridge API.
 - If the UI loads old backend behavior, restart the API. Vite refreshes frontend changes during development.
 - If packages are missing, install requirements into the same Python environment used to launch the app. Run `npm ci` inside `web/` for frontend dependencies.
+
+## Rebuild the synthetic charts
+
+Run `python -m scripts.generate_patients` from the root. The fixed-seed source is `data/patient_histories.json`. It preserves the original demonstration records and renders additional charts with 12-16 dated documents each. Generated source quotes are validated. To append only missing blank pair rows to labels.csv, add `--update-blank-labels`. Reviewers' existing observations are preserved.
+
+`data/authored_expectations.json` contains authored expectations for selected checks. The fixture evaluator reports agreement with these separately from clinical reviewer accuracy.

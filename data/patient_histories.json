@@ -1,0 +1,2084 @@
+{
+  "synthetic": true,
+  "seed": 20261211,
+  "patients": [
+    {
+      "patient_id": "P-001",
+      "condition": "breast cancer",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": "RX-1 setting"
+      },
+      "preserved_chart": {
+        "patient_id": "P-001",
+        "synthetic": true,
+        "condition": "breast cancer",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 67 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "ONC-A",
+            "date": "2026-12-07",
+            "text": "Course RX-1: abemaciclib plus letrozole. The course is recorded as adjuvant.",
+            "title": "Oncology note A"
+          },
+          {
+            "id": "ONC-B",
+            "date": "2026-12-07",
+            "text": "Course RX-1: abemaciclib plus letrozole. The course is recorded as metastatic.",
+            "title": "Oncology note B"
+          },
+          {
+            "id": "CBC",
+            "date": "2026-12-07",
+            "text": "ANC 1.2 \u00d710^9/L.",
+            "title": "Complete blood count"
+          },
+          {
+            "id": "PERFORMANCE",
+            "date": "2026-12-07",
+            "text": "ECOG performance status 1.",
+            "title": "Performance assessment"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Restaging CT describes liver and bone metastases. Findings reviewed at the December clinic visit."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Partner attended the visit. Oncology requested a trial of disease-directed treatment."
+          },
+          {
+            "id": "PATH",
+            "title": "Pathology addendum",
+            "date": "2026-12-03",
+            "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Current medication list",
+            "date": "2026-12-06",
+            "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 67,
+            "unit": "years",
+            "quote": "Age 67 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "treatment_setting",
+            "value": "adjuvant",
+            "unit": "",
+            "quote": "Course RX-1: abemaciclib plus letrozole. The course is recorded as adjuvant.",
+            "entity": "RX-1",
+            "doc_id": "ONC-A",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "treatment_setting",
+            "value": "metastatic",
+            "unit": "",
+            "quote": "Course RX-1: abemaciclib plus letrozole. The course is recorded as metastatic.",
+            "entity": "RX-1",
+            "doc_id": "ONC-B",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "anc",
+            "value": 1.2,
+            "unit": "10^9/L",
+            "quote": "ANC 1.2 \u00d710^9/L",
+            "entity": "",
+            "doc_id": "CBC",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "ecog",
+            "value": 1,
+            "unit": "",
+            "quote": "ECOG performance status 1.",
+            "entity": "",
+            "doc_id": "PERFORMANCE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "quote": "Partner attended the visit. Oncology requested a trial of disease-directed treatment.",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": ""
+          },
+          {
+            "field": "er",
+            "value": "positive",
+            "unit": "",
+            "quote": "ER-positive",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          },
+          {
+            "field": "pr",
+            "value": "positive",
+            "unit": "",
+            "quote": "PR-positive",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          },
+          {
+            "field": "her2",
+            "value": "negative",
+            "unit": "",
+            "quote": "HER2-negative",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          }
+        ],
+        "sealed": [
+          {
+            "doc": {
+              "id": "RX-LOG",
+              "date": "2026-12-08",
+              "text": "Medication administration record confirms course RX-1 was abemaciclib plus letrozole in the metastatic setting."
+            },
+            "facts": [
+              {
+                "field": "treatment_setting",
+                "value": "metastatic",
+                "unit": "",
+                "quote": "Medication administration record confirms course RX-1 was abemaciclib plus letrozole in the metastatic setting.",
+                "entity": "RX-1",
+                "doc_id": "RX-LOG",
+                "date": "2026-12-08"
+              }
+            ]
+          },
+          {
+            "doc": {
+              "id": "PROGRESSION",
+              "date": "2025-06-15",
+              "text": "Course RX-1: Objective progression on abemaciclib plus letrozole was documented on 2025-06-15."
+            },
+            "facts": [
+              {
+                "field": "prior_progression",
+                "value": true,
+                "unit": "",
+                "quote": "Course RX-1: Objective progression on abemaciclib plus letrozole was documented on 2025-06-15.",
+                "entity": "RX-1",
+                "doc_id": "PROGRESSION",
+                "date": "2025-06-15"
+              }
+            ]
+          },
+          {
+            "doc": {
+              "id": "RX-END",
+              "date": "2025-06-15",
+              "text": "The pharmacy dispensing record documents the end of course RX-1 on 2025-06-15."
+            },
+            "facts": [
+              {
+                "field": "treatment_end",
+                "value": "2025-06-15",
+                "unit": "",
+                "quote": "The pharmacy dispensing record documents the end of course RX-1 on 2025-06-15.",
+                "entity": "RX-1",
+                "doc_id": "RX-END",
+                "date": "2025-06-15"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-002",
+      "condition": "breast cancer",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-002",
+        "synthetic": true,
+        "condition": "breast cancer",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 52 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "THERAPY",
+            "date": "2026-12-07",
+            "text": "Complete oncology medication history documents no prior CDK4/6 therapy.",
+            "title": "Treatment history"
+          },
+          {
+            "id": "PERFORMANCE",
+            "date": "2026-12-07",
+            "text": "ECOG performance status 0.",
+            "title": "Performance assessment"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Restaging CT describes thoracic nodal metastases. Findings reviewed at the December clinic visit."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Referral asks about a treatment study after the latest scan."
+          },
+          {
+            "id": "PATH",
+            "title": "Pathology addendum",
+            "date": "2026-12-03",
+            "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Current medication list",
+            "date": "2026-12-06",
+            "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 52,
+            "unit": "years",
+            "quote": "Age 52 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "ecog",
+            "value": 0,
+            "unit": "",
+            "quote": "ECOG performance status 0.",
+            "entity": "",
+            "doc_id": "PERFORMANCE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "quote": "Referral asks about a treatment study after the latest scan.",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": ""
+          },
+          {
+            "field": "er",
+            "value": "positive",
+            "unit": "",
+            "quote": "ER-positive",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          },
+          {
+            "field": "pr",
+            "value": "positive",
+            "unit": "",
+            "quote": "PR-positive",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          },
+          {
+            "field": "her2",
+            "value": "negative",
+            "unit": "",
+            "quote": "HER2-negative",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-003",
+      "condition": "breast cancer",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-003",
+        "synthetic": true,
+        "condition": "breast cancer",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 61 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "THERAPY",
+            "date": "2026-12-07",
+            "text": "Progression documented on metastatic regimen ribociclib plus fulvestrant.",
+            "title": "Treatment history"
+          },
+          {
+            "id": "PERFORMANCE",
+            "date": "2026-12-07",
+            "text": "ECOG performance status 1.",
+            "title": "Performance assessment"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Restaging CT describes osseous metastases. Findings reviewed at the December clinic visit."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Patient requests a trial of systemic treatment. Outside images were transferred."
+          },
+          {
+            "id": "PATH",
+            "title": "Pathology addendum",
+            "date": "2026-12-03",
+            "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Current medication list",
+            "date": "2026-12-06",
+            "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 61,
+            "unit": "years",
+            "quote": "Age 61 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "ecog",
+            "value": 1,
+            "unit": "",
+            "quote": "ECOG performance status 1.",
+            "entity": "",
+            "doc_id": "PERFORMANCE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "quote": "Patient requests a trial of systemic treatment. Outside images were transferred.",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": ""
+          },
+          {
+            "field": "er",
+            "value": "positive",
+            "unit": "",
+            "quote": "ER-positive",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          },
+          {
+            "field": "pr",
+            "value": "positive",
+            "unit": "",
+            "quote": "PR-positive",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          },
+          {
+            "field": "her2",
+            "value": "negative",
+            "unit": "",
+            "quote": "HER2-negative",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": ""
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-004",
+      "condition": "breast cancer",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-004",
+        "synthetic": true,
+        "condition": "breast cancer",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 72 years. Recorded sex: male. Metastatic HR-positive, HER2-negative breast cancer.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "THERAPY",
+            "date": "2026-12-07",
+            "text": "Oncology transfer history is incomplete.",
+            "title": "Treatment history"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Restaging CT describes hepatic metastases. Findings reviewed at the December clinic visit."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Treatment options discussed with the referral team. Patient requests a treatment trial."
+          },
+          {
+            "id": "PATH",
+            "title": "Pathology addendum",
+            "date": "2026-12-03",
+            "text": "Archived tissue confirms invasive breast carcinoma. ER and PR percentages were not reported."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Current medication list",
+            "date": "2026-12-06",
+            "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+          },
+          {
+            "id": "CBC",
+            "title": "Complete blood count",
+            "date": "2026-12-06",
+            "text": "Haemoglobin 13.1 g/dL. Differential count was not reported."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 72,
+            "unit": "years",
+            "quote": "Age 72 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "male",
+            "unit": "",
+            "quote": "Recorded sex: male",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "quote": "Treatment options discussed with the referral team. Patient requests a treatment trial.",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": ""
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-005",
+      "condition": "type 2 diabetes",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-005",
+        "synthetic": true,
+        "condition": "type 2 diabetes",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 54 years. Recorded sex: female. Documented type 2 diabetes.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "MEDICATIONS",
+            "date": "2026-12-07",
+            "text": "Metformin documented.",
+            "title": "Medication reconciliation"
+          },
+          {
+            "id": "GLYCATED",
+            "date": "2026-12-04",
+            "text": "HbA1c 7.8%.",
+            "title": "Glycated haemoglobin"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Cardiology and diabetes teams reconciled the discharge record together."
+          },
+          {
+            "id": "ACTIVITY",
+            "title": "Functional assessment",
+            "date": "2026-12-05",
+            "text": "Independent with usual activities. Walked to clinic without an aid."
+          },
+          {
+            "id": "RENAL",
+            "title": "Renal panel",
+            "date": "2026-12-04",
+            "text": "eGFR 83 mL/min/1.73 m2. Sample drawn at the referring clinic."
+          },
+          {
+            "id": "PCI",
+            "title": "Cardiology discharge",
+            "date": "2026-12-01",
+            "text": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026. First lifetime SGLT2 inhibitor dose on 30 November 2026."
+          },
+          {
+            "id": "SAFETY",
+            "title": "Discharge safety review",
+            "date": "2026-12-04",
+            "text": "Medication reconciliation explicitly confirms no insulin or GLP-1 analogue use. Pregnancy test negative. Endocrinology ruled out type 1 diabetes."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 54,
+            "unit": "years",
+            "quote": "Age 54 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Documented type 2 diabetes.",
+            "unit": "",
+            "quote": "Documented type 2 diabetes.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "hba1c",
+            "value": 7.8,
+            "unit": "%",
+            "quote": "HbA1c 7.8%.",
+            "entity": "",
+            "doc_id": "GLYCATED",
+            "date": "2026-12-04"
+          },
+          {
+            "field": "egfr",
+            "value": 83,
+            "unit": "mL/min/1.73 m2",
+            "quote": "eGFR 83 mL/min/1.73 m2.",
+            "doc_id": "RENAL",
+            "date": "2026-12-04",
+            "entity": ""
+          },
+          {
+            "field": "mi_pci",
+            "value": true,
+            "unit": "",
+            "quote": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026.",
+            "doc_id": "PCI",
+            "date": "2026-12-01",
+            "entity": ""
+          },
+          {
+            "field": "sglt2_days_from_pci",
+            "value": 2,
+            "unit": "days",
+            "quote": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026. First lifetime SGLT2 inhibitor dose on 30 November 2026.",
+            "doc_id": "PCI",
+            "date": "2026-12-01",
+            "entity": ""
+          },
+          {
+            "field": "previous_sglt2",
+            "value": false,
+            "unit": "",
+            "quote": "First lifetime SGLT2 inhibitor dose on 30 November 2026.",
+            "doc_id": "PCI",
+            "date": "2026-12-01",
+            "entity": ""
+          },
+          {
+            "field": "insulin_glp1",
+            "value": false,
+            "unit": "",
+            "quote": "Medication reconciliation explicitly confirms no insulin or GLP-1 analogue use.",
+            "doc_id": "SAFETY",
+            "date": "2026-12-04",
+            "entity": ""
+          },
+          {
+            "field": "pregnancy",
+            "value": false,
+            "unit": "",
+            "quote": "Pregnancy test negative.",
+            "doc_id": "SAFETY",
+            "date": "2026-12-04",
+            "entity": ""
+          },
+          {
+            "field": "type1",
+            "value": false,
+            "unit": "",
+            "quote": "Endocrinology ruled out type 1 diabetes.",
+            "doc_id": "SAFETY",
+            "date": "2026-12-04",
+            "entity": ""
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-006",
+      "condition": "type 2 diabetes",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-006",
+        "synthetic": true,
+        "condition": "type 2 diabetes",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 47 years. Recorded sex: male. Documented type 2 diabetes.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "MEDICATIONS",
+            "date": "2026-12-07",
+            "text": "Metformin and basal insulin documented.",
+            "title": "Medication reconciliation"
+          },
+          {
+            "id": "GLYCATED",
+            "date": "2026-12-04",
+            "text": "HbA1c 9.2%.",
+            "title": "Glycated haemoglobin"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Basal insulin doses were reviewed with the diabetes educator."
+          },
+          {
+            "id": "ACTIVITY",
+            "title": "Functional assessment",
+            "date": "2026-12-05",
+            "text": "Independent with usual activities. Walked to clinic without an aid."
+          },
+          {
+            "id": "RENAL",
+            "title": "Renal panel",
+            "date": "2026-12-04",
+            "text": "eGFR 64 mL/min/1.73 m2. Sample drawn at the referring clinic."
+          },
+          {
+            "id": "THERAPY-HX",
+            "title": "Prior therapy review",
+            "date": "2026-11-18",
+            "text": "Earlier medication records requested from primary care. The patient brought a partial dispensing list."
+          },
+          {
+            "id": "FOOT",
+            "title": "Foot examination",
+            "date": "2026-11-29",
+            "text": "Foot skin intact at routine podiatry assessment."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 47,
+            "unit": "years",
+            "quote": "Age 47 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "male",
+            "unit": "",
+            "quote": "Recorded sex: male",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Documented type 2 diabetes.",
+            "unit": "",
+            "quote": "Documented type 2 diabetes.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "hba1c",
+            "value": 9.2,
+            "unit": "%",
+            "quote": "HbA1c 9.2%.",
+            "entity": "",
+            "doc_id": "GLYCATED",
+            "date": "2026-12-04"
+          },
+          {
+            "field": "egfr",
+            "value": 64,
+            "unit": "mL/min/1.73 m2",
+            "quote": "eGFR 64 mL/min/1.73 m2.",
+            "doc_id": "RENAL",
+            "date": "2026-12-04",
+            "entity": ""
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-007",
+      "condition": "type 2 diabetes",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-007",
+        "synthetic": true,
+        "condition": "type 2 diabetes",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 66 years. Recorded sex: female. Documented type 2 diabetes.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Older laboratory results were sent by the referring practice."
+          },
+          {
+            "id": "ACTIVITY",
+            "title": "Functional assessment",
+            "date": "2026-12-05",
+            "text": "Independent with usual activities. Walked to clinic without an aid."
+          },
+          {
+            "id": "RENAL",
+            "title": "Renal panel",
+            "date": "2025-03-04",
+            "text": "eGFR 51 mL/min/1.73 m2. Sample drawn at the referring clinic."
+          },
+          {
+            "id": "THERAPY-HX",
+            "title": "Prior therapy review",
+            "date": "2026-11-18",
+            "text": "Earlier medication records requested from primary care. The patient brought a partial dispensing list."
+          },
+          {
+            "id": "FOOT",
+            "title": "Foot examination",
+            "date": "2026-11-29",
+            "text": "Foot skin intact at routine podiatry assessment."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 66,
+            "unit": "years",
+            "quote": "Age 66 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Documented type 2 diabetes.",
+            "unit": "",
+            "quote": "Documented type 2 diabetes.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "egfr",
+            "value": 51,
+            "unit": "mL/min/1.73 m2",
+            "quote": "eGFR 51 mL/min/1.73 m2.",
+            "doc_id": "RENAL",
+            "date": "2025-03-04",
+            "entity": ""
+          }
+        ],
+        "sealed": [
+          {
+            "doc": {
+              "id": "GLYCATED",
+              "date": "2026-12-04",
+              "text": "HbA1c 6.9%."
+            },
+            "facts": [
+              {
+                "field": "hba1c",
+                "value": 6.9,
+                "unit": "%",
+                "quote": "HbA1c 6.9%.",
+                "entity": "",
+                "doc_id": "GLYCATED",
+                "date": "2026-12-04"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-008",
+      "condition": "asthma",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-008",
+        "synthetic": true,
+        "condition": "asthma",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 29 years. Recorded sex: female. Physician-documented asthma.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "THERAPY",
+            "date": "2026-12-07",
+            "text": "Inhaled controller and rescue inhaler documented.",
+            "title": "Treatment history"
+          },
+          {
+            "id": "PFT",
+            "date": "2026-12-07",
+            "text": "FEV1 68% predicted.",
+            "title": "Pulmonary function test"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "An inhaler technique check was performed after spirometry."
+          },
+          {
+            "id": "ACTIVITY",
+            "title": "Functional assessment",
+            "date": "2026-12-05",
+            "text": "Independent with usual activities. Walked to clinic without an aid."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Dispensing history",
+            "date": "2026-12-06",
+            "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed."
+          },
+          {
+            "id": "ALLERGY",
+            "title": "Allergy history",
+            "date": "2026-10-21",
+            "text": "Seasonal rhinitis noted during prior respiratory review."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 29,
+            "unit": "years",
+            "quote": "Age 29 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Physician-documented asthma.",
+            "unit": "",
+            "quote": "Physician-documented asthma.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "fev1_percent",
+            "value": 68,
+            "unit": "% predicted",
+            "quote": "FEV1 68% predicted.",
+            "entity": "",
+            "doc_id": "PFT",
+            "date": "2026-12-07"
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-009",
+      "condition": "asthma",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-009",
+        "synthetic": true,
+        "condition": "asthma",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 16 years. Recorded sex: male. Physician-documented asthma.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "THERAPY",
+            "date": "2026-12-07",
+            "text": "Inhaled controller and rescue inhaler documented.",
+            "title": "Treatment history"
+          },
+          {
+            "id": "PFT",
+            "date": "2026-12-07",
+            "text": "FEV1 79% predicted.",
+            "title": "Pulmonary function test"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "School nurse supplied an asthma action plan."
+          },
+          {
+            "id": "ACTIVITY",
+            "title": "Functional assessment",
+            "date": "2026-12-05",
+            "text": "Attends school full time. Walks independently between classes."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Dispensing history",
+            "date": "2026-12-06",
+            "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed."
+          },
+          {
+            "id": "ALLERGY",
+            "title": "Allergy history",
+            "date": "2026-10-21",
+            "text": "Seasonal rhinitis noted during prior respiratory review."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 16,
+            "unit": "years",
+            "quote": "Age 16 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "male",
+            "unit": "",
+            "quote": "Recorded sex: male",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Physician-documented asthma.",
+            "unit": "",
+            "quote": "Physician-documented asthma.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "fev1_percent",
+            "value": 79,
+            "unit": "% predicted",
+            "quote": "FEV1 79% predicted.",
+            "entity": "",
+            "doc_id": "PFT",
+            "date": "2026-12-07"
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-010",
+      "condition": "asthma",
+      "true_history": {
+        "preserved_demo": true,
+        "intentional_conflict": null
+      },
+      "preserved_chart": {
+        "patient_id": "P-010",
+        "synthetic": true,
+        "condition": "asthma",
+        "as_of": "2026-12-10",
+        "documents": [
+          {
+            "id": "BASE",
+            "date": "2026-12-07",
+            "text": "Age 58 years. Recorded sex: female. Physician-documented asthma.",
+            "title": "Clinic intake"
+          },
+          {
+            "id": "CONTACT",
+            "title": "Scheduling note",
+            "date": "2026-11-20",
+            "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+          },
+          {
+            "id": "IMAGING",
+            "title": "Imaging report",
+            "date": "2026-12-02",
+            "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation."
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Clinic follow-up",
+            "date": "2026-12-08",
+            "text": "Respiratory review requested repeat spirometry with predicted percentages."
+          },
+          {
+            "id": "ACTIVITY",
+            "title": "Functional assessment",
+            "date": "2026-12-05",
+            "text": "Independent with usual activities. Walked to clinic without an aid."
+          },
+          {
+            "id": "PFT",
+            "title": "Pulmonary function test",
+            "date": "2026-12-04",
+            "text": "FEV1 1.8 L. Percent predicted was not reported."
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Dispensing history",
+            "date": "2026-12-06",
+            "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed."
+          },
+          {
+            "id": "ALLERGY",
+            "title": "Allergy history",
+            "date": "2026-10-21",
+            "text": "Seasonal rhinitis noted during prior respiratory review."
+          }
+        ],
+        "facts": [
+          {
+            "field": "age",
+            "value": 58,
+            "unit": "years",
+            "quote": "Age 58 years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "quote": "Recorded sex: female",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "diagnosis",
+            "value": "Physician-documented asthma.",
+            "unit": "",
+            "quote": "Physician-documented asthma.",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07"
+          },
+          {
+            "field": "fev1_percent",
+            "value": 1.8,
+            "unit": "L",
+            "quote": "FEV1 1.8 L.",
+            "doc_id": "PFT",
+            "date": "2026-12-04",
+            "entity": ""
+          }
+        ],
+        "sealed": []
+      }
+    },
+    {
+      "patient_id": "P-011",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 58,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.9,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-012",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 44,
+        "sex": "female",
+        "diagnosis": "Advanced HR-positive, HER2-positive breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "positive"
+        },
+        "ecog": 1,
+        "imaging": "Scan report was reviewed at the oncology visit.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 2.2,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-013",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 62,
+        "sex": "female",
+        "diagnosis": "Early-stage HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 0,
+        "imaging": "Scan report was reviewed at the oncology visit.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.8,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-014",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 59,
+        "sex": "female",
+        "diagnosis": "Metastatic breast cancer. Biomarker addendum is missing.",
+        "biomarkers": {},
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.9,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-015",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 64,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2025-08-04",
+            "value": 1.6,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-016",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 48,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.7,
+            "unit": "mg/dL"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-017",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 57,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.9,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          },
+          {
+            "id": "COURSE-B",
+            "date": "2026-10-21",
+            "setting": "metastatic"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-018",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 53,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 2.0,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": true
+      }
+    },
+    {
+      "patient_id": "P-019",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 17,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "positive",
+          "her2": "negative"
+        },
+        "ecog": 1,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.2,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    },
+    {
+      "patient_id": "P-020",
+      "condition": "breast cancer",
+      "true_history": {
+        "age": 60,
+        "sex": "female",
+        "diagnosis": "Metastatic HR-negative, HER2-negative breast cancer.",
+        "biomarkers": {
+          "hr": "negative",
+          "er": "negative",
+          "her2": "negative"
+        },
+        "ecog": 2,
+        "imaging": "Scan describes distant disease.",
+        "labs": [
+          {
+            "id": "CBC-OLD",
+            "title": "Earlier complete blood count",
+            "date": "2025-03-03",
+            "value": 1.4,
+            "unit": "10^9/L"
+          },
+          {
+            "id": "CBC",
+            "title": "Latest complete blood count",
+            "date": "2026-12-06",
+            "value": 1.6,
+            "unit": "10^9/L"
+          }
+        ],
+        "courses": [
+          {
+            "id": "COURSE-A",
+            "date": "2025-01-14",
+            "setting": "adjuvant"
+          }
+        ],
+        "harmless_conflict": false
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "id": "P-011-C002",
+      "kind": "registry",
+      "patient_id": "P-011",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-011-C003",
+      "kind": "registry",
+      "patient_id": "P-011",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-011-C006",
+      "kind": "registry",
+      "patient_id": "P-011",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-011-ANC",
+      "kind": "numeric",
+      "patient_id": "P-011",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-012-C002",
+      "kind": "registry",
+      "patient_id": "P-012",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-012-C003",
+      "kind": "registry",
+      "patient_id": "P-012",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-012-C006",
+      "kind": "registry",
+      "patient_id": "P-012",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-012-ANC",
+      "kind": "numeric",
+      "patient_id": "P-012",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-013-C002",
+      "kind": "registry",
+      "patient_id": "P-013",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-013-C003",
+      "kind": "registry",
+      "patient_id": "P-013",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-013-C006",
+      "kind": "registry",
+      "patient_id": "P-013",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-013-ANC",
+      "kind": "numeric",
+      "patient_id": "P-013",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-014-C002",
+      "kind": "registry",
+      "patient_id": "P-014",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-014-C003",
+      "kind": "registry",
+      "patient_id": "P-014",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-014-C006",
+      "kind": "registry",
+      "patient_id": "P-014",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-014-ANC",
+      "kind": "numeric",
+      "patient_id": "P-014",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-015-C002",
+      "kind": "registry",
+      "patient_id": "P-015",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-015-C003",
+      "kind": "registry",
+      "patient_id": "P-015",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-015-C006",
+      "kind": "registry",
+      "patient_id": "P-015",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-015-ANC",
+      "kind": "numeric",
+      "patient_id": "P-015",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-016-C002",
+      "kind": "registry",
+      "patient_id": "P-016",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-016-C003",
+      "kind": "registry",
+      "patient_id": "P-016",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-016-C006",
+      "kind": "registry",
+      "patient_id": "P-016",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-016-ANC",
+      "kind": "numeric",
+      "patient_id": "P-016",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-017-C002",
+      "kind": "registry",
+      "patient_id": "P-017",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-017-C003",
+      "kind": "registry",
+      "patient_id": "P-017",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-017-C006",
+      "kind": "registry",
+      "patient_id": "P-017",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-017-ANC",
+      "kind": "numeric",
+      "patient_id": "P-017",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-018-C002",
+      "kind": "registry",
+      "patient_id": "P-018",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-018-C003",
+      "kind": "registry",
+      "patient_id": "P-018",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-018-C006",
+      "kind": "registry",
+      "patient_id": "P-018",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-018-ANC",
+      "kind": "numeric",
+      "patient_id": "P-018",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-019-C002",
+      "kind": "registry",
+      "patient_id": "P-019",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-019-C003",
+      "kind": "registry",
+      "patient_id": "P-019",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-019-C006",
+      "kind": "registry",
+      "patient_id": "P-019",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-019-ANC",
+      "kind": "numeric",
+      "patient_id": "P-019",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-020-C002",
+      "kind": "registry",
+      "patient_id": "P-020",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-020-C003",
+      "kind": "registry",
+      "patient_id": "P-020",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-020-C006",
+      "kind": "registry",
+      "patient_id": "P-020",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-020-ANC",
+      "kind": "numeric",
+      "patient_id": "P-020",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-007-STALE",
+      "kind": "numeric",
+      "patient_id": "P-007",
+      "requirement": "eGFR > 60 mL/min/1.73 m2",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-010-UNIT",
+      "kind": "numeric",
+      "patient_id": "P-010",
+      "requirement": "FEV1 >= 60% predicted",
+      "expected": "UNKNOWN"
+    }
+  ]
+}

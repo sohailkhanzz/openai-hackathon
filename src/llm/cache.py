@@ -14,13 +14,13 @@ from src.llm.base import LLM, ProviderError
 Schema = TypeVar("Schema", bound=BaseModel)
 PROMPT_VERSION = "trialbridge-2026-12-10-v1"
 
-def write_json(path: Path, value: object) -> None:
+def write_json(path: Path, value: object, indent: int | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as tmp:
             tmp_path = Path(tmp.name)
-            json.dump(value, tmp, ensure_ascii=False)
+            json.dump(value, tmp, ensure_ascii=False, indent=indent)
         for attempt in range(5):
             try:
                 os.replace(tmp_path, path)

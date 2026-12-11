@@ -7,6 +7,7 @@ import statistics
 from time import perf_counter
 
 from src.config import ROOT, Settings
+from src.authored import agreement
 from src.data.ctgov_client import load_snapshot
 from src.data.patients import load_patients, visible_chart
 from src.embeddings import EvidenceRanker
@@ -190,6 +191,7 @@ def evaluate(snapshot: dict, settings: Settings, gold: Path, compare_retrieval: 
         },
         "planner": planner_benchmark() if demo_sources(snapshot) else None,
         "retrieval": retrieval_benchmark(settings) if compare_retrieval else {},
+        "authored_expectations": agreement(snapshot) if settings.llm_provider == "fixture" else None,
         "errors": observed,
     }
 
@@ -220,6 +222,14 @@ def render(report: dict) -> str:
             suffix = " (keyword fallback observed)" if row["fallback"] else ""
             lines.append(f"- {name}: {fmt(row['recall_at_3'])} recall@3 "
                          f"on {row['recall_at_3']['n']} authored synthetic evidence queries{suffix}")
+    authored = report.get("authored_expectations")
+    if authored:
+        lines.extend(["", "## Agreement with authored expectations", "",
+                      authored["label"] + ". " + authored["scope"],
+                      f"{authored['correct']}/{authored['n']} selected checks agree ({authored['value']}%).",
+                      "Human clinical accuracy remains awaiting independent reviewer labels."])
+        for row in authored["disagreements"]:
+            lines.append(f"- {row['id']} expected {row['expected']}, observed {row['actual']}")
     lines.extend(["", "## Error examples", ""])
     if report["errors"]:
         for row in report["errors"][:10]:

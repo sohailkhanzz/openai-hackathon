@@ -19,3 +19,20 @@ The comparison includes both the broader deterministic rules and the richer char
 
 Run `python -m scripts.rule_coverage` to reproduce on this snapshot.
 The updated parser recognizes two additional section headers in each breast-cancer shortlist. Headings do not count as resolved checks.
+
+## Additional generated charts
+
+New fixtures have no observed pre-change baseline. Counts below include only chart-checkable eligibility-text lines.
+
+| Patient | Resolved chart lines |
+| --- | ---: |
+| P-011 | 14 |
+| P-012 | 10 |
+| P-013 | 12 |
+| P-014 | 13 |
+| P-015 | 14 |
+| P-016 | 14 |
+| P-017 | 14 |
+| P-018 | 14 |
+| P-019 | 14 |
+| P-020 | 14 |

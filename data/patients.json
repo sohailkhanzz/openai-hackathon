@@ -9,61 +9,106 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 67 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "ONC-A",
         "date": "2026-12-07",
         "text": "Course RX-1: abemaciclib plus letrozole. The course is recorded as adjuvant.",
-        "title": "Oncology note A"
+        "title": "Oncology note A",
+        "type": "clinic note"
       },
       {
         "id": "ONC-B",
         "date": "2026-12-07",
         "text": "Course RX-1: abemaciclib plus letrozole. The course is recorded as metastatic.",
-        "title": "Oncology note B"
+        "title": "Oncology note B",
+        "type": "clinic note"
       },
       {
         "id": "CBC",
         "date": "2026-12-07",
         "text": "ANC 1.2 ×10^9/L.",
-        "title": "Complete blood count"
+        "title": "Complete blood count",
+        "type": "laboratory"
       },
       {
         "id": "PERFORMANCE",
         "date": "2026-12-07",
         "text": "ECOG performance status 1.",
-        "title": "Performance assessment"
+        "title": "Performance assessment",
+        "type": "clinic note"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Restaging CT describes liver and bone metastases. Findings reviewed at the December clinic visit."
+        "text": "Restaging CT describes liver and bone metastases. Findings reviewed at the December clinic visit.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Partner attended the visit. Oncology requested a trial of disease-directed treatment."
+        "text": "Partner attended the visit. Oncology requested a trial of disease-directed treatment.",
+        "type": "clinic note"
       },
       {
         "id": "PATH",
         "title": "Pathology addendum",
         "date": "2026-12-03",
-        "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation."
+        "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation.",
+        "type": "pathology"
       },
       {
         "id": "MEDLIST",
         "title": "Current medication list",
         "date": "2026-12-06",
-        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately.",
+        "type": "medication list"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
       }
     ],
     "facts": [
@@ -222,7 +267,8 @@
           }
         ]
       }
-    ]
+    ],
+    "history_spec_id": "P-001"
   },
   {
     "patient_id": "P-002",
@@ -234,49 +280,106 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 52 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "THERAPY",
         "date": "2026-12-07",
         "text": "Complete oncology medication history documents no prior CDK4/6 therapy.",
-        "title": "Treatment history"
+        "title": "Treatment history",
+        "type": "treatment history"
       },
       {
         "id": "PERFORMANCE",
         "date": "2026-12-07",
         "text": "ECOG performance status 0.",
-        "title": "Performance assessment"
+        "title": "Performance assessment",
+        "type": "clinic note"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Restaging CT describes thoracic nodal metastases. Findings reviewed at the December clinic visit."
+        "text": "Restaging CT describes thoracic nodal metastases. Findings reviewed at the December clinic visit.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Referral asks about a treatment study after the latest scan."
+        "text": "Referral asks about a treatment study after the latest scan.",
+        "type": "clinic note"
       },
       {
         "id": "PATH",
         "title": "Pathology addendum",
         "date": "2026-12-03",
-        "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation."
+        "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation.",
+        "type": "pathology"
       },
       {
         "id": "MEDLIST",
         "title": "Current medication list",
         "date": "2026-12-06",
-        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately.",
+        "type": "medication list"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-07",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-02",
+        "text": "An interpreter preference was checked by the coordinator."
       }
     ],
     "facts": [
@@ -353,7 +456,8 @@
         "entity": ""
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-002"
   },
   {
     "patient_id": "P-003",
@@ -365,49 +469,92 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 61 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "THERAPY",
         "date": "2026-12-07",
         "text": "Progression documented on metastatic regimen ribociclib plus fulvestrant.",
-        "title": "Treatment history"
+        "title": "Treatment history",
+        "type": "treatment history"
       },
       {
         "id": "PERFORMANCE",
         "date": "2026-12-07",
         "text": "ECOG performance status 1.",
-        "title": "Performance assessment"
+        "title": "Performance assessment",
+        "type": "clinic note"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Restaging CT describes osseous metastases. Findings reviewed at the December clinic visit."
+        "text": "Restaging CT describes osseous metastases. Findings reviewed at the December clinic visit.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Patient requests a trial of systemic treatment. Outside images were transferred."
+        "text": "Patient requests a trial of systemic treatment. Outside images were transferred.",
+        "type": "clinic note"
       },
       {
         "id": "PATH",
         "title": "Pathology addendum",
         "date": "2026-12-03",
-        "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation."
+        "text": "Breast biopsy confirms invasive carcinoma. ER-positive and PR-positive staining. HER2-negative on the final interpretation.",
+        "type": "pathology"
       },
       {
         "id": "MEDLIST",
         "title": "Current medication list",
         "date": "2026-12-06",
-        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately.",
+        "type": "medication list"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-11",
+        "text": "The referring practice acknowledged the request for outside records."
       }
     ],
     "facts": [
@@ -484,7 +631,8 @@
         "entity": ""
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-003"
   },
   {
     "patient_id": "P-004",
@@ -496,49 +644,92 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 72 years. Recorded sex: male. Metastatic HR-positive, HER2-negative breast cancer.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "THERAPY",
         "date": "2026-12-07",
         "text": "Oncology transfer history is incomplete.",
-        "title": "Treatment history"
+        "title": "Treatment history",
+        "type": "treatment history"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Restaging CT describes hepatic metastases. Findings reviewed at the December clinic visit."
+        "text": "Restaging CT describes hepatic metastases. Findings reviewed at the December clinic visit.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Treatment options discussed with the referral team. Patient requests a treatment trial."
+        "text": "Treatment options discussed with the referral team. Patient requests a treatment trial.",
+        "type": "clinic note"
       },
       {
         "id": "PATH",
         "title": "Pathology addendum",
         "date": "2026-12-03",
-        "text": "Archived tissue confirms invasive breast carcinoma. ER and PR percentages were not reported."
+        "text": "Archived tissue confirms invasive breast carcinoma. ER and PR percentages were not reported.",
+        "type": "pathology"
       },
       {
         "id": "MEDLIST",
         "title": "Current medication list",
         "date": "2026-12-06",
-        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately."
+        "text": "The medication list includes acetaminophen as needed. The oncology treatment history is filed separately.",
+        "type": "medication list"
       },
       {
         "id": "CBC",
         "title": "Complete blood count",
         "date": "2026-12-06",
-        "text": "Haemoglobin 13.1 g/dL. Differential count was not reported."
+        "text": "Haemoglobin 13.1 g/dL. Differential count was not reported.",
+        "type": "laboratory"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
       }
     ],
     "facts": [
@@ -579,7 +770,8 @@
         "entity": ""
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-004"
   },
   {
     "patient_id": "P-005",
@@ -591,61 +783,85 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 54 years. Recorded sex: female. Documented type 2 diabetes.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "MEDICATIONS",
         "date": "2026-12-07",
         "text": "Metformin documented.",
-        "title": "Medication reconciliation"
+        "title": "Medication reconciliation",
+        "type": "medication list"
       },
       {
         "id": "GLYCATED",
         "date": "2026-12-04",
         "text": "HbA1c 7.8%.",
-        "title": "Glycated haemoglobin"
+        "title": "Glycated haemoglobin",
+        "type": "laboratory"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described."
+        "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Cardiology and diabetes teams reconciled the discharge record together."
+        "text": "Cardiology and diabetes teams reconciled the discharge record together.",
+        "type": "clinic note"
       },
       {
         "id": "ACTIVITY",
         "title": "Functional assessment",
         "date": "2026-12-05",
-        "text": "Independent with usual activities. Walked to clinic without an aid."
+        "text": "Independent with usual activities. Walked to clinic without an aid.",
+        "type": "performance assessment"
       },
       {
         "id": "RENAL",
         "title": "Renal panel",
         "date": "2026-12-04",
-        "text": "eGFR 83 mL/min/1.73 m2. Sample drawn at the referring clinic."
+        "text": "eGFR 83 mL/min/1.73 m2. Sample drawn at the referring clinic.",
+        "type": "laboratory"
       },
       {
         "id": "PCI",
         "title": "Cardiology discharge",
         "date": "2026-12-01",
-        "text": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026. First lifetime SGLT2 inhibitor dose on 30 November 2026."
+        "text": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026. First lifetime SGLT2 inhibitor dose on 30 November 2026.",
+        "type": "clinic note"
       },
       {
         "id": "SAFETY",
         "title": "Discharge safety review",
         "date": "2026-12-04",
-        "text": "Medication reconciliation explicitly confirms no insulin or GLP-1 analogue use. Pregnancy test negative. Endocrinology ruled out type 1 diabetes."
+        "text": "Medication reconciliation explicitly confirms no insulin or GLP-1 analogue use. Pregnancy test negative. Endocrinology ruled out type 1 diabetes.",
+        "type": "clinic note"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
       }
     ],
     "facts": [
@@ -749,7 +965,8 @@
         "entity": ""
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-005"
   },
   {
     "patient_id": "P-006",
@@ -761,61 +978,99 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 47 years. Recorded sex: male. Documented type 2 diabetes.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "MEDICATIONS",
         "date": "2026-12-07",
         "text": "Metformin and basal insulin documented.",
-        "title": "Medication reconciliation"
+        "title": "Medication reconciliation",
+        "type": "medication list"
       },
       {
         "id": "GLYCATED",
         "date": "2026-12-04",
         "text": "HbA1c 9.2%.",
-        "title": "Glycated haemoglobin"
+        "title": "Glycated haemoglobin",
+        "type": "laboratory"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described."
+        "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Basal insulin doses were reviewed with the diabetes educator."
+        "text": "Basal insulin doses were reviewed with the diabetes educator.",
+        "type": "clinic note"
       },
       {
         "id": "ACTIVITY",
         "title": "Functional assessment",
         "date": "2026-12-05",
-        "text": "Independent with usual activities. Walked to clinic without an aid."
+        "text": "Independent with usual activities. Walked to clinic without an aid.",
+        "type": "performance assessment"
       },
       {
         "id": "RENAL",
         "title": "Renal panel",
         "date": "2026-12-04",
-        "text": "eGFR 64 mL/min/1.73 m2. Sample drawn at the referring clinic."
+        "text": "eGFR 64 mL/min/1.73 m2. Sample drawn at the referring clinic.",
+        "type": "laboratory"
       },
       {
         "id": "THERAPY-HX",
         "title": "Prior therapy review",
         "date": "2026-11-18",
-        "text": "Earlier medication records requested from primary care. The patient brought a partial dispensing list."
+        "text": "Earlier medication records requested from primary care. The patient brought a partial dispensing list.",
+        "type": "clinic note"
       },
       {
         "id": "FOOT",
         "title": "Foot examination",
         "date": "2026-11-29",
-        "text": "Foot skin intact at routine podiatry assessment."
+        "text": "Foot skin intact at routine podiatry assessment.",
+        "type": "clinic note"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
       }
     ],
     "facts": [
@@ -865,7 +1120,8 @@
         "entity": ""
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-006"
   },
   {
     "patient_id": "P-007",
@@ -877,49 +1133,99 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 66 years. Recorded sex: female. Documented type 2 diabetes.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described."
+        "text": "Chest radiograph reviewed at follow-up. No acute airspace opacity was described.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Older laboratory results were sent by the referring practice."
+        "text": "Older laboratory results were sent by the referring practice.",
+        "type": "clinic note"
       },
       {
         "id": "ACTIVITY",
         "title": "Functional assessment",
         "date": "2026-12-05",
-        "text": "Independent with usual activities. Walked to clinic without an aid."
+        "text": "Independent with usual activities. Walked to clinic without an aid.",
+        "type": "performance assessment"
       },
       {
         "id": "RENAL",
         "title": "Renal panel",
         "date": "2025-03-04",
-        "text": "eGFR 51 mL/min/1.73 m2. Sample drawn at the referring clinic."
+        "text": "eGFR 51 mL/min/1.73 m2. Sample drawn at the referring clinic.",
+        "type": "laboratory"
       },
       {
         "id": "THERAPY-HX",
         "title": "Prior therapy review",
         "date": "2026-11-18",
-        "text": "Earlier medication records requested from primary care. The patient brought a partial dispensing list."
+        "text": "Earlier medication records requested from primary care. The patient brought a partial dispensing list.",
+        "type": "clinic note"
       },
       {
         "id": "FOOT",
         "title": "Foot examination",
         "date": "2026-11-29",
-        "text": "Foot skin intact at routine podiatry assessment."
+        "text": "Foot skin intact at routine podiatry assessment.",
+        "type": "clinic note"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-16",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-06",
+        "text": "Transport arrangements were confirmed with the clinic."
       }
     ],
     "facts": [
@@ -979,7 +1285,8 @@
           }
         ]
       }
-    ]
+    ],
+    "history_spec_id": "P-007"
   },
   {
     "patient_id": "P-008",
@@ -991,55 +1298,113 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 29 years. Recorded sex: female. Physician-documented asthma.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "THERAPY",
         "date": "2026-12-07",
         "text": "Inhaled controller and rescue inhaler documented.",
-        "title": "Treatment history"
+        "title": "Treatment history",
+        "type": "treatment history"
       },
       {
         "id": "PFT",
         "date": "2026-12-07",
         "text": "FEV1 68% predicted.",
-        "title": "Pulmonary function test"
+        "title": "Pulmonary function test",
+        "type": "performance assessment"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation."
+        "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "An inhaler technique check was performed after spirometry."
+        "text": "An inhaler technique check was performed after spirometry.",
+        "type": "clinic note"
       },
       {
         "id": "ACTIVITY",
         "title": "Functional assessment",
         "date": "2026-12-05",
-        "text": "Independent with usual activities. Walked to clinic without an aid."
+        "text": "Independent with usual activities. Walked to clinic without an aid.",
+        "type": "performance assessment"
       },
       {
         "id": "MEDLIST",
         "title": "Dispensing history",
         "date": "2026-12-06",
-        "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed."
+        "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed.",
+        "type": "clinic note"
       },
       {
         "id": "ALLERGY",
         "title": "Allergy history",
         "date": "2026-10-21",
-        "text": "Seasonal rhinitis noted during prior respiratory review."
+        "text": "Seasonal rhinitis noted during prior respiratory review.",
+        "type": "clinic note"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-07",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-03",
+        "text": "An interpreter preference was checked by the coordinator."
       }
     ],
     "facts": [
@@ -1080,7 +1445,8 @@
         "date": "2026-12-07"
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-008"
   },
   {
     "patient_id": "P-009",
@@ -1092,55 +1458,106 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 16 years. Recorded sex: male. Physician-documented asthma.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "THERAPY",
         "date": "2026-12-07",
         "text": "Inhaled controller and rescue inhaler documented.",
-        "title": "Treatment history"
+        "title": "Treatment history",
+        "type": "treatment history"
       },
       {
         "id": "PFT",
         "date": "2026-12-07",
         "text": "FEV1 79% predicted.",
-        "title": "Pulmonary function test"
+        "title": "Pulmonary function test",
+        "type": "performance assessment"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the morning appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation."
+        "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "School nurse supplied an asthma action plan."
+        "text": "School nurse supplied an asthma action plan.",
+        "type": "clinic note"
       },
       {
         "id": "ACTIVITY",
         "title": "Functional assessment",
         "date": "2026-12-05",
-        "text": "Attends school full time. Walks independently between classes."
+        "text": "Attends school full time. Walks independently between classes.",
+        "type": "performance assessment"
       },
       {
         "id": "MEDLIST",
         "title": "Dispensing history",
         "date": "2026-12-06",
-        "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed."
+        "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed.",
+        "type": "clinic note"
       },
       {
         "id": "ALLERGY",
         "title": "Allergy history",
         "date": "2026-10-21",
-        "text": "Seasonal rhinitis noted during prior respiratory review."
+        "text": "Seasonal rhinitis noted during prior respiratory review.",
+        "type": "clinic note"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-08",
+        "text": "Transport arrangements were confirmed with the clinic."
       }
     ],
     "facts": [
@@ -1181,7 +1598,8 @@
         "date": "2026-12-07"
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-009"
   },
   {
     "patient_id": "P-010",
@@ -1193,49 +1611,113 @@
         "id": "BASE",
         "date": "2026-12-07",
         "text": "Age 58 years. Recorded sex: female. Physician-documented asthma.",
-        "title": "Clinic intake"
+        "title": "Clinic intake",
+        "type": "clinic note"
       },
       {
         "id": "CONTACT",
         "title": "Scheduling note",
         "date": "2026-11-20",
-        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested."
+        "text": "The coordinator confirmed the afternoon appointment by telephone. A parking map was requested.",
+        "type": "clinic note"
       },
       {
         "id": "IMAGING",
         "title": "Imaging report",
         "date": "2026-12-02",
-        "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation."
+        "text": "Chest imaging was reviewed for persistent cough. The radiologist describes mild hyperinflation.",
+        "type": "imaging"
       },
       {
         "id": "FOLLOWUP",
         "title": "Clinic follow-up",
         "date": "2026-12-08",
-        "text": "Respiratory review requested repeat spirometry with predicted percentages."
+        "text": "Respiratory review requested repeat spirometry with predicted percentages.",
+        "type": "clinic note"
       },
       {
         "id": "ACTIVITY",
         "title": "Functional assessment",
         "date": "2026-12-05",
-        "text": "Independent with usual activities. Walked to clinic without an aid."
+        "text": "Independent with usual activities. Walked to clinic without an aid.",
+        "type": "performance assessment"
       },
       {
         "id": "PFT",
         "title": "Pulmonary function test",
         "date": "2026-12-04",
-        "text": "FEV1 1.8 L. Percent predicted was not reported."
+        "text": "FEV1 1.8 L. Percent predicted was not reported.",
+        "type": "performance assessment"
       },
       {
         "id": "MEDLIST",
         "title": "Dispensing history",
         "date": "2026-12-06",
-        "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed."
+        "text": "Community pharmacy documented an inhaled corticosteroid refill. Current adherence was not assessed.",
+        "type": "clinic note"
       },
       {
         "id": "ALLERGY",
         "title": "Allergy history",
         "date": "2026-10-21",
-        "text": "Seasonal rhinitis noted during prior respiratory review."
+        "text": "Seasonal rhinitis noted during prior respiratory review.",
+        "type": "clinic note"
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-07",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-03",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-8",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-10-30",
+        "text": "The patient asked for a printed appointment summary."
       }
     ],
     "facts": [
@@ -1276,6 +1758,1931 @@
         "entity": ""
       }
     ],
-    "sealed": []
+    "sealed": [],
+    "history_spec_id": "P-010"
+  },
+  {
+    "patient_id": "P-011",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 58 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.9 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 58,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 58 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.9,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.9 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-011"
+  },
+  {
+    "patient_id": "P-012",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 44 years. Recorded sex: female. Advanced HR-positive, HER2-positive breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-positive."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan report was reviewed at the oncology visit."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 2.2 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 44,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 44 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Advanced HR-positive, HER2-positive breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Advanced HR-positive, HER2-positive breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 2.2,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 2.2 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-012"
+  },
+  {
+    "patient_id": "P-013",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 62 years. Recorded sex: female. Early-stage HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan report was reviewed at the oncology visit."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 0."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.8 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 62,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 62 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Early-stage HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Early-stage HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 0,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 0.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.8,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.8 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-013"
+  },
+  {
+    "patient_id": "P-014",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 59 years. Recorded sex: female. Metastatic breast cancer. Biomarker addendum is missing."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "The biomarker addendum has been requested and is missing."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.9 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 59,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 59 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic breast cancer. Biomarker addendum is missing.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic breast cancer. Biomarker addendum is missing.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.9,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.9 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-014"
+  },
+  {
+    "patient_id": "P-015",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 64 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2025-08-04",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.6 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-16",
+        "text": "A follow-up telephone number was confirmed."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 64,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 64 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.6,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.6 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2025-08-04"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-015"
+  },
+  {
+    "patient_id": "P-016",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 48 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.7 mg/dL."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 48,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 48 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.7,
+        "unit": "mg/dL",
+        "entity": "",
+        "quote": "ANC 1.7 mg/dL.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-016"
+  },
+  {
+    "patient_id": "P-017",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 57 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.9 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "COURSE-B",
+        "date": "2026-10-21",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-B: abemaciclib plus letrozole in the metastatic setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 57,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 57 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.9,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.9 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "metastatic",
+        "unit": "",
+        "entity": "COURSE-B",
+        "quote": "Course COURSE-B: abemaciclib plus letrozole in the metastatic setting.",
+        "doc_id": "COURSE-B",
+        "date": "2026-10-21"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-017"
+  },
+  {
+    "patient_id": "P-018",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 53 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 2.0 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "CONTACT-B",
+        "date": "2026-11-20",
+        "title": "Scheduling correction",
+        "type": "scheduling note",
+        "text": "The patient corrected the preferred appointment to the afternoon."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 53,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 53 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 2.0,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 2.0 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-018"
+  },
+  {
+    "patient_id": "P-019",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 17 years. Recorded sex: female. Metastatic HR-positive, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-positive. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 1."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.2 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 17,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 17 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "positive",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-positive.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 1,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 1.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.2,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.2 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-019"
+  },
+  {
+    "patient_id": "P-020",
+    "synthetic": true,
+    "condition": "breast cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 60 years. Recorded sex: female. Metastatic HR-negative, HER2-negative breast cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-03",
+        "title": "Pathology report",
+        "type": "pathology",
+        "text": "Synthetic breast tissue report confirms invasive carcinoma. HR-negative. ER-negative. HER2-negative."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-02",
+        "title": "Restaging scan",
+        "type": "imaging",
+        "text": "Scan describes distant disease."
+      },
+      {
+        "id": "PERFORMANCE",
+        "date": "2026-12-07",
+        "title": "Functional assessment",
+        "type": "performance status",
+        "text": "ECOG performance status 2."
+      },
+      {
+        "id": "CBC-OLD",
+        "date": "2025-03-03",
+        "title": "Earlier complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.4 10^9/L."
+      },
+      {
+        "id": "CBC",
+        "date": "2026-12-06",
+        "title": "Latest complete blood count",
+        "type": "laboratory",
+        "text": "ANC 1.6 10^9/L."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication reconciliation",
+        "type": "medication list",
+        "text": "Acetaminophen as needed is documented. The oncology courses are listed separately."
+      },
+      {
+        "id": "COURSE-A",
+        "date": "2025-01-14",
+        "title": "Prior oncology treatment course",
+        "type": "treatment history",
+        "text": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting."
+      },
+      {
+        "id": "SAFETY",
+        "date": "2026-12-08",
+        "title": "Safety follow-up",
+        "type": "clinic note",
+        "text": "The referral team requests screening for a disease-directed treatment study."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-11-19",
+        "title": "Scheduling call",
+        "type": "scheduling note",
+        "text": "The patient requested a morning appointment."
+      },
+      {
+        "id": "ALLERGY",
+        "date": "2026-11-26",
+        "title": "Allergy review",
+        "type": "clinic note",
+        "text": "Seasonal rhinitis was documented during a routine review."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 60,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 60 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic HR-negative, HER2-negative breast cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic HR-negative, HER2-negative breast cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "hr",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HR-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "er",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "ER-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "her2",
+        "value": "negative",
+        "unit": "",
+        "entity": "",
+        "quote": "HER2-negative.",
+        "doc_id": "PATH",
+        "date": "2026-12-03"
+      },
+      {
+        "field": "ecog",
+        "value": 2,
+        "unit": "",
+        "entity": "",
+        "quote": "ECOG performance status 2.",
+        "doc_id": "PERFORMANCE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.4,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.4 10^9/L.",
+        "doc_id": "CBC-OLD",
+        "date": "2025-03-03"
+      },
+      {
+        "field": "anc",
+        "value": 1.6,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.6 10^9/L.",
+        "doc_id": "CBC",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "treatment_setting",
+        "value": "adjuvant",
+        "unit": "",
+        "entity": "COURSE-A",
+        "quote": "Course COURSE-A: abemaciclib plus letrozole in the adjuvant setting.",
+        "doc_id": "COURSE-A",
+        "date": "2025-01-14"
+      }
+    ],
+    "sealed": [],
+    "history_spec_id": "P-020"
   }
 ]

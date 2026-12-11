@@ -1,0 +1,331 @@
+{
+  "label": "Authored synthetic ground truth",
+  "scope": "Agreement with authored expectations for selected key-fit and simple numeric checks. Independent clinical accuracy needs reviewer labels.",
+  "seed": 20261211,
+  "cases": [
+    {
+      "id": "P-011-C002",
+      "kind": "registry",
+      "patient_id": "P-011",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-011-C003",
+      "kind": "registry",
+      "patient_id": "P-011",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-011-C006",
+      "kind": "registry",
+      "patient_id": "P-011",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-011-ANC",
+      "kind": "numeric",
+      "patient_id": "P-011",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-012-C002",
+      "kind": "registry",
+      "patient_id": "P-012",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-012-C003",
+      "kind": "registry",
+      "patient_id": "P-012",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-012-C006",
+      "kind": "registry",
+      "patient_id": "P-012",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-012-ANC",
+      "kind": "numeric",
+      "patient_id": "P-012",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-013-C002",
+      "kind": "registry",
+      "patient_id": "P-013",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-013-C003",
+      "kind": "registry",
+      "patient_id": "P-013",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-013-C006",
+      "kind": "registry",
+      "patient_id": "P-013",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-013-ANC",
+      "kind": "numeric",
+      "patient_id": "P-013",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-014-C002",
+      "kind": "registry",
+      "patient_id": "P-014",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-014-C003",
+      "kind": "registry",
+      "patient_id": "P-014",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-014-C006",
+      "kind": "registry",
+      "patient_id": "P-014",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-014-ANC",
+      "kind": "numeric",
+      "patient_id": "P-014",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-015-C002",
+      "kind": "registry",
+      "patient_id": "P-015",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-015-C003",
+      "kind": "registry",
+      "patient_id": "P-015",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-015-C006",
+      "kind": "registry",
+      "patient_id": "P-015",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-015-ANC",
+      "kind": "numeric",
+      "patient_id": "P-015",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-016-C002",
+      "kind": "registry",
+      "patient_id": "P-016",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-016-C003",
+      "kind": "registry",
+      "patient_id": "P-016",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-016-C006",
+      "kind": "registry",
+      "patient_id": "P-016",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-016-ANC",
+      "kind": "numeric",
+      "patient_id": "P-016",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-017-C002",
+      "kind": "registry",
+      "patient_id": "P-017",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-017-C003",
+      "kind": "registry",
+      "patient_id": "P-017",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-017-C006",
+      "kind": "registry",
+      "patient_id": "P-017",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-017-ANC",
+      "kind": "numeric",
+      "patient_id": "P-017",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-018-C002",
+      "kind": "registry",
+      "patient_id": "P-018",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-018-C003",
+      "kind": "registry",
+      "patient_id": "P-018",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-018-C006",
+      "kind": "registry",
+      "patient_id": "P-018",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-018-ANC",
+      "kind": "numeric",
+      "patient_id": "P-018",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-019-C002",
+      "kind": "registry",
+      "patient_id": "P-019",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-019-C003",
+      "kind": "registry",
+      "patient_id": "P-019",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-019-C006",
+      "kind": "registry",
+      "patient_id": "P-019",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-019-ANC",
+      "kind": "numeric",
+      "patient_id": "P-019",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-020-C002",
+      "kind": "registry",
+      "patient_id": "P-020",
+      "nct_id": "NCT07455188",
+      "source_id": "C002",
+      "expected": "MET"
+    },
+    {
+      "id": "P-020-C003",
+      "kind": "registry",
+      "patient_id": "P-020",
+      "nct_id": "NCT07455188",
+      "source_id": "C003",
+      "expected": "NOT_MET"
+    },
+    {
+      "id": "P-020-C006",
+      "kind": "registry",
+      "patient_id": "P-020",
+      "nct_id": "NCT07455188",
+      "source_id": "C006",
+      "expected": "MET"
+    },
+    {
+      "id": "P-020-ANC",
+      "kind": "numeric",
+      "patient_id": "P-020",
+      "requirement": "ANC >= 1.5 10^9/L",
+      "expected": "MET"
+    },
+    {
+      "id": "P-007-STALE",
+      "kind": "numeric",
+      "patient_id": "P-007",
+      "requirement": "eGFR > 60 mL/min/1.73 m2",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "P-010-UNIT",
+      "kind": "numeric",
+      "patient_id": "P-010",
+      "requirement": "FEV1 >= 60% predicted",
+      "expected": "UNKNOWN"
+    }
+  ]
+}

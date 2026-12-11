@@ -233,6 +233,8 @@ def overview():
     example = next(t for t in preview_cards("P-001") if t["id"] == "NCT07455188")
     decisive = next(c for c in example["criteria"] if c["status"] == "NOT_MET")
     return {"scores":scores,"snapshot_id":report["snapshot_id"],"provider":report["provider"],
+            "retrieval_hits":sum(c["found"] for c in report["retrieval"]["keyword"]["cases"]),
+            "retrieval_n":report["retrieval"]["keyword"]["recall_at_3"]["n"],
             "example":{"trial_id":example["id"],"registry_quote":decisive["quote"],
                        "chart_quote":decisive["evidence"][0]["quote"],
                        "doc_id":decisive["evidence"][0]["doc_id"],"verified":decisive["verified"],

@@ -42,7 +42,7 @@ def trial_card(row: dict, trial: dict) -> dict:
                 for check in row["checks"]
             ]}
 
-@lru_cache(maxsize=10)
+@lru_cache(maxsize=128)
 def preview_cards(patient_id: str) -> list[dict]:
     person = patients()[patient_id]
     chart = visible_chart(person)

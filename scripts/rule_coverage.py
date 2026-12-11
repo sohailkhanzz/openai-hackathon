@@ -69,7 +69,7 @@ def measure():
     if snapshot()["snapshot_id"] != SNAPSHOT:
         raise ValueError("The baseline applies to the December 10 frozen registry only")
     measurements = []
-    for pid in patients():
+    for pid in BASELINE:
         cards = preview_cards(pid)
         after = {(t["id"],c["id"]) for t in cards for c in t["criteria"]
                  if c["category"] == "chart" and c["id"].startswith("C") and c["status"] != "UNKNOWN" and c["verified"] and c["evidence"]}
@@ -91,6 +91,14 @@ if __name__ == "__main__":
     lines.append("| **Total** | " + " | ".join(map(str,totals)) + " |")
     lines.extend(["","Run `python -m scripts.rule_coverage` to reproduce on this snapshot.",
                   "The updated parser recognizes two additional section headers in each breast-cancer shortlist. Headings do not count as resolved checks."])
+    lines.extend(["", "## Additional generated charts", "",
+                  "New fixtures have no observed pre-change baseline. Counts below include only chart-checkable eligibility-text lines.",
+                  "", "| Patient | Resolved chart lines |", "| --- | ---: |"])
+    for pid in patients():
+        if pid not in BASELINE:
+            count = sum(c["category"] == "chart" and c["id"].startswith("C") and c["status"] != "UNKNOWN"
+                        for t in preview_cards(pid) for c in t["criteria"])
+            lines.append(f"| {pid} | {count} |")
     path = ROOT/"reports/fixture/rule_coverage.md"
     path.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print("\n".join(lines))

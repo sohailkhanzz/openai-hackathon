@@ -11,7 +11,7 @@ Paste this into your new Codex session after cloning.
 ## Implemented behavior
 
 - Explainable ranking uses verdict tier, key-fit matches, distinct blocking categories and resolved share.
-- Each chart has 8-10 dated synthetic documents. P-001 retains the conflicting treatment-setting notes and sealed replay sources. Examples include an old renal result and an incompatible FEV1 unit.
+- Each chart has 12-16 dated synthetic documents. P-001 retains the conflicting treatment-setting notes and sealed replay sources. Examples include an old renal result and an incompatible FEV1 unit.
 - Trial detail exposes decision paths, expanded source text, exact-quote verification and a labelled suppression demonstration.
 - The planner shows its bounded decision tree and a cross-trial worklist that filters the shortlist.
 - Reviewer mode records pair labels, criterion interpretation and reference relevance. Timed sessions randomize the trial order and which review mode comes first.
@@ -67,3 +67,9 @@ Part 2 verification passed 16 pytest cases, regenerated OpenAPI/TypeScript contr
 Part 3 is implemented. Screening requests an empty preview and starts with three patient stories. The chart timeline shows sourced facts and observation issues. Real events populate the screening view, with pause, single-event inspection and a labelled saved-run replay. The six-step journey links shortlist, collection worklist and coordinator review. Overview contains a real HER2 worked example and scoped development measurements. Navigation is grouped into Demo, Evaluation and Records.
 
 Part 3 verification passed the frontend build and backend checks, including a regression for a transient Windows atomic-save lock. The shared storage helper now retries that specific Windows failure while preserving atomic replacement. Provider selection and API clients are unchanged. Part 4 and final browser workflow/screenshot inspection remain.
+
+Part 4 is implemented. The fixed-seed generator uses data/patient_histories.json to render 20 charts and 285 dated documents, with fourteen breast-cancer cases. Original P-001 conflict records, sealed records and P-005 clinical facts are preserved. New cases include distinct courses of the same drug, a missing biomarker addendum, stale labs, incompatible units and a harmless scheduling discrepancy. The human labels sheet gained only 80 blank patient-trial rows. Other human sheets are unchanged.
+
+Part 4 verification passed 19 pytest cases and the build. The fixture report records 42/42 agreement with authored synthetic expectations. It also records the keyword retrieval decline to 19/36 after adding distractor documents. Overview reads the current result and its tooltip names the previous 32/36 baseline. Original ten-patient source-line coverage remains 10 to 94. The ten added charts have separately reported counts without an assumed earlier baseline.
+
+All four implementation parts now have local commits. Final browser workflows, regenerated captures/PDF and visual inspection are still to be completed before the final verification commit.

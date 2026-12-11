@@ -113,7 +113,7 @@ def test_frozen_key_fit_and_strong_candidate():
     assert best["id"]=="NCT05770687" and best["verdict"]=="CRITERIA_MET_FOR_REVIEW"
     chart_checks=[c for c in best["criteria"] if c["category"]=="chart"]
     assert len(chart_checks)==7 and all(c["verified"] and c["evidence"] for c in chart_checks)
-    assert all(8<=len(p["documents"])<=15 for p in patients().values())
+    assert all(12<=len(p["documents"])<=20 for p in patients().values())
 
 def test_unknown_or_scoped_biomarker_is_never_negative():
     from src.web.presentation import all_studies
@@ -262,3 +262,30 @@ def test_atomic_save_retries_transient_windows_lock(tmp_path,monkeypatch):
     monkeypatch.setattr(cache.os,"replace",busy_once)
     cache.write_json(tmp_path/"audit.json",{"observed":True})
     assert len(attempts)==2 and len(list(tmp_path.iterdir()))==1
+
+def test_authored_history_generation_and_expectations(tmp_path):
+    import json
+    from scripts.generate_patients import generate,validate,append_blank_pairs
+    from src.authored import agreement
+    from src.rules import verified_facts
+    spec=json.loads((ROOT/"data/patient_histories.json").read_text(encoding="utf-8"))
+    generated=generate(spec)
+    assert generated==generate(spec)
+    assert len(generated)==20 and sum(p["condition"]=="breast cancer" for p in generated)==14
+    validate(generated)
+    for pid in ("P-001","P-005"):
+        original=next(p["preserved_chart"] for p in spec["patients"] if p["patient_id"]==pid)
+        actual=next(p for p in generated if p["patient_id"]==pid)
+        assert actual["facts"]==original["facts"] and actual["sealed"]==original["sealed"]
+        for d in original["documents"]:
+            retained=next(row for row in actual["documents"] if row["id"]==d["id"])
+            assert retained["text"]==d["text"] and retained["date"]==d["date"]
+    separate=next(p for p in generated if p["patient_id"]=="P-017")
+    assert {f["value"] for f in verified_facts(separate,"treatment_setting","COURSE-A")}=={"adjuvant"}
+    assert {f["value"] for f in verified_facts(separate,"treatment_setting","COURSE-B")}=={"metastatic"}
+    generated[0]["facts"][0]["quote"]="Invented quote"
+    import pytest
+    with pytest.raises(ValueError):
+        validate(generated)
+    result=agreement(load_snapshot(ROOT/"data/snapshots"))
+    assert result["correct"]==result["n"]==42,result["disagreements"]
