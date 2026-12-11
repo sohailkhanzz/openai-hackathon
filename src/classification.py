@@ -10,7 +10,7 @@ VISIT = re.compile(
 CLINICAL = re.compile(
     r"\b(?:HER-?2|ECOG|HbA1c|eGFR|ANC|FEV1|diagnos\w*|histolog\w*|biopsy|pregnan\w*|cancer|metasta\w*|stage|"
     r"prior (?:therapy|treatment)|previous (?:therapy|treatment)|pregnan\w* test|"
-    r"negative (?:serum|urine)|age[d]?|history of|renal|hepatic)\b", re.I)
+    r"negative (?:serum|urine)|age[d]?|history of|renal|hepatic|cardiac|diseases?|disorders?|infections?|allerg\w*|cogniti\w*|psychiatri\w*|chemotherap\w*|surgery|malignan\w*|diabetes|asthma|cancer)\b", re.I)
 ADMIN = re.compile(
     r"^(?:(?:key |main |study )?(?:inclusion|exclusion|eligibility|participation) criteria.*|"
     r"participants must meet all the following criteria.*|"
@@ -20,6 +20,8 @@ ADMIN = re.compile(
 
 def classify(quote: str) -> str:
     text = PREFIX.sub("", quote).strip()
+    if re.match(r"^(?:definitions?\b|(?:inclusion|exclusion) criteria(?:\s*[-:]|\s+for\b|\s*$))",text,re.I):
+        return "administrative"
     if ADMIN.fullmatch(text) and not CLINICAL.search(text):
         return "administrative"
     if VISIT.search(text) and not CLINICAL.search(text):

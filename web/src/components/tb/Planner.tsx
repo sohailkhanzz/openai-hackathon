@@ -68,7 +68,7 @@ export function Planner({ rows, showSources,filter }: { rows: NonNullable<Job['w
     <p>Two notes disagree about whether a past treatment was for early or advanced cancer. That changes the answer for two selected trial checks. Here is the record to check first, and why.</p>
     <section className="stack" aria-busy={loading}>
       <div className="row spread wrap"><div className="stack-tight">
-        <span className="eyebrow">Guided replay · P-001</span><h2>One chart, two interpretations</h2>
+        <span className="eyebrow">Authored scenario demonstration · P-001</span><h2>One chart, two interpretations</h2>
       </div>{revealed.length > 0 && <Button onClick={() => change([],false)}><RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />Reset replay</Button>}</div>
       {problem && <div className="error-panel" role="alert">{problem}</div>}
       {!data && !problem && <div className="skeleton skeleton-panel" />}

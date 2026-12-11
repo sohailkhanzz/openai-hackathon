@@ -21,11 +21,11 @@ Blank gold labels or human measurements produce Unmeasured.
 - pairs awaiting adjudication: 0
 - strict ready recall: Unmeasured (n=0)
 - exact quote verification: 100 % (n=548)
-- answered source lines: 8.339 % (n=2986)
+- answered source lines: 8.204 % (n=3035)
 - eligible label count: 0
 - labelled pairs: 0
 - rejected claims: 1
-- pipeline seconds per patient: 0.036 seconds (n=20)
+- pipeline seconds per patient: 0.034 seconds (n=20)
 - upstream generation attempts: 0
 - cached generations: 0
 - input tokens: 0

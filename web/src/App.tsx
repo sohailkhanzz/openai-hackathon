@@ -140,7 +140,7 @@ export function App() {
   }
   function open(trial:Trial) { setJourneyStep(6);setSelected(trial.id); navigate('evidence'); }
   function changePatient(value:string) {
-    setJourneyStep(2);setFilter('');setPatient(value); setExpanded(false); setWorkspace(undefined); setJob(undefined); setJobId(''); setSelected(''); setError('');
+    setJourneyStep(2);setFilter('');setPatient(value); setExpanded(false); if(value!==patient)setWorkspace(undefined); setJob(undefined); setJobId(''); setSelected(''); setError('');
   }
   async function start() {
     setJob(undefined); setError(''); setWorking(true);

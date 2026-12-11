@@ -20,4 +20,4 @@
 | What happens to bad evidence? | The HER2 study includes a labelled, deliberately inexact quote that stays suppressed. |
 | Can the team collect business evidence? | Reviewer mode saves blinded decisions. Timed session uses the same randomized set in both passes. Performance reports disagreement categories and denominators. |
 | How much can deterministic rules resolve? | [Observed results for each patient](../reports/fixture/rule_coverage.md). |
-| How well does keyword retrieval work here? | [Fixture retrieval diagnostics](../reports/fixture/kpi_report.md) report 32 hits among 36 authored top-three searches. |
+| How well does keyword retrieval work here? | [Fixture retrieval diagnostics](../reports/fixture/kpi_report.md) report 19 hits among 36 authored top-three searches on the expanded charts. |

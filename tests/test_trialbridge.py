@@ -201,6 +201,8 @@ def test_visit_classifier_and_mixed_clinical_predicates():
         assert classify(quote)=="visit",quote
     assert classify("Willing to sign informed consent and ECOG ≤ 1")=="chart"
     assert classify("Note: the following definitions apply")=="administrative"
+    assert classify("Definitions: HER2 classification")=="administrative"
+    assert classify("Investigator discretion for severe cardiac disease.")=="chart"
     clinical=Check("C001","Age ≥ 18 years","global",MET)
     visit=Check("C002","Written informed consent.",category="visit")
     assert trial_verdict([clinical,visit])=="CRITERIA_MET_FOR_REVIEW"

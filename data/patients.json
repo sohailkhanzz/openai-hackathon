@@ -116,100 +116,100 @@
         "field": "age",
         "value": 67,
         "unit": "years",
-        "quote": "Age 67 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 67 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Metastatic HR-positive, HER2-negative breast cancer.",
         "unit": "",
-        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer."
       },
       {
         "field": "treatment_setting",
         "value": "adjuvant",
         "unit": "",
-        "quote": "Course RX-1: abemaciclib plus letrozole. The course is recorded as adjuvant.",
         "entity": "RX-1",
         "doc_id": "ONC-A",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Course RX-1: abemaciclib plus letrozole. The course is recorded as adjuvant."
       },
       {
         "field": "treatment_setting",
         "value": "metastatic",
         "unit": "",
-        "quote": "Course RX-1: abemaciclib plus letrozole. The course is recorded as metastatic.",
         "entity": "RX-1",
         "doc_id": "ONC-B",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Course RX-1: abemaciclib plus letrozole. The course is recorded as metastatic."
       },
       {
         "field": "anc",
         "value": 1.2,
         "unit": "10^9/L",
-        "quote": "ANC 1.2 ×10^9/L",
         "entity": "",
         "doc_id": "CBC",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "ANC 1.2 ×10^9/L"
       },
       {
         "field": "ecog",
         "value": 1,
         "unit": "",
-        "quote": "ECOG performance status 1.",
         "entity": "",
         "doc_id": "PERFORMANCE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "ECOG performance status 1."
       },
       {
         "field": "study_intent",
         "value": "treatment",
         "unit": "",
-        "quote": "Partner attended the visit. Oncology requested a trial of disease-directed treatment.",
         "doc_id": "FOLLOWUP",
         "date": "2026-12-08",
-        "entity": ""
+        "entity": "",
+        "quote": "Partner attended the visit. Oncology requested a trial of disease-directed treatment."
       },
       {
         "field": "er",
         "value": "positive",
         "unit": "",
-        "quote": "ER-positive",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "ER-positive"
       },
       {
         "field": "pr",
         "value": "positive",
         "unit": "",
-        "quote": "PR-positive",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "PR-positive"
       },
       {
         "field": "her2",
         "value": "negative",
         "unit": "",
-        "quote": "HER2-negative",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "HER2-negative"
       }
     ],
     "sealed": [
@@ -387,73 +387,73 @@
         "field": "age",
         "value": 52,
         "unit": "years",
-        "quote": "Age 52 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 52 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Metastatic HR-positive, HER2-negative breast cancer.",
         "unit": "",
-        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer."
       },
       {
         "field": "ecog",
         "value": 0,
         "unit": "",
-        "quote": "ECOG performance status 0.",
         "entity": "",
         "doc_id": "PERFORMANCE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "ECOG performance status 0."
       },
       {
         "field": "study_intent",
         "value": "treatment",
         "unit": "",
-        "quote": "Referral asks about a treatment study after the latest scan.",
         "doc_id": "FOLLOWUP",
         "date": "2026-12-08",
-        "entity": ""
+        "entity": "",
+        "quote": "Referral asks about a treatment study after the latest scan."
       },
       {
         "field": "er",
         "value": "positive",
         "unit": "",
-        "quote": "ER-positive",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "ER-positive"
       },
       {
         "field": "pr",
         "value": "positive",
         "unit": "",
-        "quote": "PR-positive",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "PR-positive"
       },
       {
         "field": "her2",
         "value": "negative",
         "unit": "",
-        "quote": "HER2-negative",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "HER2-negative"
       }
     ],
     "sealed": [],
@@ -562,73 +562,73 @@
         "field": "age",
         "value": 61,
         "unit": "years",
-        "quote": "Age 61 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 61 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Metastatic HR-positive, HER2-negative breast cancer.",
         "unit": "",
-        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer."
       },
       {
         "field": "ecog",
         "value": 1,
         "unit": "",
-        "quote": "ECOG performance status 1.",
         "entity": "",
         "doc_id": "PERFORMANCE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "ECOG performance status 1."
       },
       {
         "field": "study_intent",
         "value": "treatment",
         "unit": "",
-        "quote": "Patient requests a trial of systemic treatment. Outside images were transferred.",
         "doc_id": "FOLLOWUP",
         "date": "2026-12-08",
-        "entity": ""
+        "entity": "",
+        "quote": "Patient requests a trial of systemic treatment. Outside images were transferred."
       },
       {
         "field": "er",
         "value": "positive",
         "unit": "",
-        "quote": "ER-positive",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "ER-positive"
       },
       {
         "field": "pr",
         "value": "positive",
         "unit": "",
-        "quote": "PR-positive",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "PR-positive"
       },
       {
         "field": "her2",
         "value": "negative",
         "unit": "",
-        "quote": "HER2-negative",
         "doc_id": "PATH",
         "date": "2026-12-03",
-        "entity": ""
+        "entity": "",
+        "quote": "HER2-negative"
       }
     ],
     "sealed": [],
@@ -737,37 +737,37 @@
         "field": "age",
         "value": 72,
         "unit": "years",
-        "quote": "Age 72 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 72 years"
       },
       {
         "field": "sex",
         "value": "male",
         "unit": "",
-        "quote": "Recorded sex: male",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: male"
       },
       {
         "field": "diagnosis",
         "value": "Metastatic HR-positive, HER2-negative breast cancer.",
         "unit": "",
-        "quote": "Metastatic HR-positive, HER2-negative breast cancer.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Metastatic HR-positive, HER2-negative breast cancer."
       },
       {
         "field": "study_intent",
         "value": "treatment",
         "unit": "",
-        "quote": "Treatment options discussed with the referral team. Patient requests a treatment trial.",
         "doc_id": "FOLLOWUP",
         "date": "2026-12-08",
-        "entity": ""
+        "entity": "",
+        "quote": "Treatment options discussed with the referral team. Patient requests a treatment trial."
       }
     ],
     "sealed": [],
@@ -869,100 +869,100 @@
         "field": "age",
         "value": 54,
         "unit": "years",
-        "quote": "Age 54 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 54 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Documented type 2 diabetes.",
         "unit": "",
-        "quote": "Documented type 2 diabetes.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Documented type 2 diabetes."
       },
       {
         "field": "hba1c",
         "value": 7.8,
         "unit": "%",
-        "quote": "HbA1c 7.8%.",
         "entity": "",
         "doc_id": "GLYCATED",
-        "date": "2026-12-04"
+        "date": "2026-12-04",
+        "quote": "HbA1c 7.8%."
       },
       {
         "field": "egfr",
         "value": 83,
         "unit": "mL/min/1.73 m2",
-        "quote": "eGFR 83 mL/min/1.73 m2.",
         "doc_id": "RENAL",
         "date": "2026-12-04",
-        "entity": ""
+        "entity": "",
+        "quote": "eGFR 83 mL/min/1.73 m2."
       },
       {
         "field": "mi_pci",
         "value": true,
         "unit": "",
-        "quote": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026.",
         "doc_id": "PCI",
         "date": "2026-12-01",
-        "entity": ""
+        "entity": "",
+        "quote": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026."
       },
       {
         "field": "sglt2_days_from_pci",
         "value": 2,
         "unit": "days",
-        "quote": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026. First lifetime SGLT2 inhibitor dose on 30 November 2026.",
         "doc_id": "PCI",
         "date": "2026-12-01",
-        "entity": ""
+        "entity": "",
+        "quote": "Acute myocardial infarction treated with percutaneous coronary intervention on 28 November 2026. First lifetime SGLT2 inhibitor dose on 30 November 2026."
       },
       {
         "field": "previous_sglt2",
         "value": false,
         "unit": "",
-        "quote": "First lifetime SGLT2 inhibitor dose on 30 November 2026.",
         "doc_id": "PCI",
         "date": "2026-12-01",
-        "entity": ""
+        "entity": "",
+        "quote": "First lifetime SGLT2 inhibitor dose on 30 November 2026."
       },
       {
         "field": "insulin_glp1",
         "value": false,
         "unit": "",
-        "quote": "Medication reconciliation explicitly confirms no insulin or GLP-1 analogue use.",
         "doc_id": "SAFETY",
         "date": "2026-12-04",
-        "entity": ""
+        "entity": "",
+        "quote": "Medication reconciliation explicitly confirms no insulin or GLP-1 analogue use."
       },
       {
         "field": "pregnancy",
         "value": false,
         "unit": "",
-        "quote": "Pregnancy test negative.",
         "doc_id": "SAFETY",
         "date": "2026-12-04",
-        "entity": ""
+        "entity": "",
+        "quote": "Pregnancy test negative."
       },
       {
         "field": "type1",
         "value": false,
         "unit": "",
-        "quote": "Endocrinology ruled out type 1 diabetes.",
         "doc_id": "SAFETY",
         "date": "2026-12-04",
-        "entity": ""
+        "entity": "",
+        "quote": "Endocrinology ruled out type 1 diabetes."
       }
     ],
     "sealed": [],
@@ -1078,46 +1078,46 @@
         "field": "age",
         "value": 47,
         "unit": "years",
-        "quote": "Age 47 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 47 years"
       },
       {
         "field": "sex",
         "value": "male",
         "unit": "",
-        "quote": "Recorded sex: male",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: male"
       },
       {
         "field": "diagnosis",
         "value": "Documented type 2 diabetes.",
         "unit": "",
-        "quote": "Documented type 2 diabetes.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Documented type 2 diabetes."
       },
       {
         "field": "hba1c",
         "value": 9.2,
         "unit": "%",
-        "quote": "HbA1c 9.2%.",
         "entity": "",
         "doc_id": "GLYCATED",
-        "date": "2026-12-04"
+        "date": "2026-12-04",
+        "quote": "HbA1c 9.2%."
       },
       {
         "field": "egfr",
         "value": 64,
         "unit": "mL/min/1.73 m2",
-        "quote": "eGFR 64 mL/min/1.73 m2.",
         "doc_id": "RENAL",
         "date": "2026-12-04",
-        "entity": ""
+        "entity": "",
+        "quote": "eGFR 64 mL/min/1.73 m2."
       }
     ],
     "sealed": [],
@@ -1233,37 +1233,37 @@
         "field": "age",
         "value": 66,
         "unit": "years",
-        "quote": "Age 66 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 66 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Documented type 2 diabetes.",
         "unit": "",
-        "quote": "Documented type 2 diabetes.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Documented type 2 diabetes."
       },
       {
         "field": "egfr",
         "value": 51,
         "unit": "mL/min/1.73 m2",
-        "quote": "eGFR 51 mL/min/1.73 m2.",
         "doc_id": "RENAL",
         "date": "2025-03-04",
-        "entity": ""
+        "entity": "",
+        "quote": "eGFR 51 mL/min/1.73 m2."
       }
     ],
     "sealed": [
@@ -1412,37 +1412,37 @@
         "field": "age",
         "value": 29,
         "unit": "years",
-        "quote": "Age 29 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 29 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Physician-documented asthma.",
         "unit": "",
-        "quote": "Physician-documented asthma.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Physician-documented asthma."
       },
       {
         "field": "fev1_percent",
         "value": 68,
         "unit": "% predicted",
-        "quote": "FEV1 68% predicted.",
         "entity": "",
         "doc_id": "PFT",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "FEV1 68% predicted."
       }
     ],
     "sealed": [],
@@ -1565,37 +1565,37 @@
         "field": "age",
         "value": 16,
         "unit": "years",
-        "quote": "Age 16 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 16 years"
       },
       {
         "field": "sex",
         "value": "male",
         "unit": "",
-        "quote": "Recorded sex: male",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: male"
       },
       {
         "field": "diagnosis",
         "value": "Physician-documented asthma.",
         "unit": "",
-        "quote": "Physician-documented asthma.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Physician-documented asthma."
       },
       {
         "field": "fev1_percent",
         "value": 79,
         "unit": "% predicted",
-        "quote": "FEV1 79% predicted.",
         "entity": "",
         "doc_id": "PFT",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "FEV1 79% predicted."
       }
     ],
     "sealed": [],
@@ -1725,37 +1725,37 @@
         "field": "age",
         "value": 58,
         "unit": "years",
-        "quote": "Age 58 years",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Age 58 years"
       },
       {
         "field": "sex",
         "value": "female",
         "unit": "",
-        "quote": "Recorded sex: female",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Recorded sex: female"
       },
       {
         "field": "diagnosis",
         "value": "Physician-documented asthma.",
         "unit": "",
-        "quote": "Physician-documented asthma.",
         "entity": "",
         "doc_id": "BASE",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "quote": "Physician-documented asthma."
       },
       {
         "field": "fev1_percent",
         "value": 1.8,
         "unit": "L",
-        "quote": "FEV1 1.8 L.",
         "doc_id": "PFT",
         "date": "2026-12-04",
-        "entity": ""
+        "entity": "",
+        "quote": "FEV1 1.8 L."
       }
     ],
     "sealed": [],

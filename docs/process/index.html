@@ -50,7 +50,7 @@ footer{padding:1.15rem 0 2rem;color:var(--muted);border-top:1px solid var(--line
 <h2>The process, step by step</h2>
 <section class="card process-step" id="choose" aria-labelledby="choose-title">
 <div class="step-head"><span class="number" aria-hidden="true">01</span><h3 id="choose-title">Choose a patient and a trial source</h3></div>
-<p>A coordinator selects a synthetic patient, such as P-001, and clicks Screen patient. React shows the screens. FastAPI passes the request to the Python screening engine.</p><p class="note">Start with a frozen snapshot so a demo or benchmark can be repeated. Live registry mode retrieves current study records. Rules only works without a model API key and leaves complex checks open.</p>
+<p>A coordinator selects a synthetic patient, such as P-001, and reads the chart timeline and starts screening. React shows the screens. FastAPI passes the request to the Python screening engine.</p><p class="note">Start with a frozen snapshot so a demo or benchmark can be repeated. Live registry mode retrieves current study records. Rules only works without a model API key and leaves complex checks open.</p>
 <p class="source">Where it happens: <a href="../../web/src/App.tsx">Screening workspace</a></p>
 </section>
 <section class="card process-step" id="retrieve" aria-labelledby="retrieve-title">

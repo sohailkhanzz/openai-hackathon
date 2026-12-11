@@ -15,6 +15,16 @@ from src.rules import verifies
 def render_history(spec: dict, rng: Random) -> dict:
     if "preserved_chart" in spec:
         chart = deepcopy(spec["preserved_chart"])
+        documents = {d["id"]:d for d in chart["documents"]}
+        chart["facts"] = []
+        for observation in spec["true_history"]["observations"]:
+            fact = {k:v for k,v in observation.items() if k != "source_span"}
+            start,end = observation["source_span"]
+            text = documents[fact["doc_id"]]["text"]
+            if not 0 <= start < end <= len(text):
+                raise ValueError("Invalid preserved source span")
+            fact["quote"] = text[start:end]
+            chart["facts"].append(fact)
     else:
         truth = spec["true_history"]
         chart = {"patient_id":spec["patient_id"],"synthetic":True,"condition":spec["condition"],

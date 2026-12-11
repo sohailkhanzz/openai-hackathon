@@ -7,7 +7,141 @@
       "condition": "breast cancer",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": "RX-1 setting"
+        "intentional_conflict": "RX-1 setting",
+        "observations": [
+          {
+            "field": "age",
+            "value": 67,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              88
+            ]
+          },
+          {
+            "field": "treatment_setting",
+            "value": "adjuvant",
+            "unit": "",
+            "entity": "RX-1",
+            "doc_id": "ONC-A",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              76
+            ]
+          },
+          {
+            "field": "treatment_setting",
+            "value": "metastatic",
+            "unit": "",
+            "entity": "RX-1",
+            "doc_id": "ONC-B",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              78
+            ]
+          },
+          {
+            "field": "anc",
+            "value": 1.2,
+            "unit": "10^9/L",
+            "entity": "",
+            "doc_id": "CBC",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              15
+            ]
+          },
+          {
+            "field": "ecog",
+            "value": 1,
+            "unit": "",
+            "entity": "",
+            "doc_id": "PERFORMANCE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              26
+            ]
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": "",
+            "source_span": [
+              0,
+              85
+            ]
+          },
+          {
+            "field": "er",
+            "value": "positive",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              43,
+              54
+            ]
+          },
+          {
+            "field": "pr",
+            "value": "positive",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              59,
+              70
+            ]
+          },
+          {
+            "field": "her2",
+            "value": "negative",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              81,
+              94
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-001",
@@ -240,7 +374,105 @@
       "condition": "breast cancer",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 52,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              88
+            ]
+          },
+          {
+            "field": "ecog",
+            "value": 0,
+            "unit": "",
+            "entity": "",
+            "doc_id": "PERFORMANCE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              26
+            ]
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": "",
+            "source_span": [
+              0,
+              60
+            ]
+          },
+          {
+            "field": "er",
+            "value": "positive",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              43,
+              54
+            ]
+          },
+          {
+            "field": "pr",
+            "value": "positive",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              59,
+              70
+            ]
+          },
+          {
+            "field": "her2",
+            "value": "negative",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              81,
+              94
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-002",
@@ -379,7 +611,105 @@
       "condition": "breast cancer",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 61,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              88
+            ]
+          },
+          {
+            "field": "ecog",
+            "value": 1,
+            "unit": "",
+            "entity": "",
+            "doc_id": "PERFORMANCE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              26
+            ]
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": "",
+            "source_span": [
+              0,
+              80
+            ]
+          },
+          {
+            "field": "er",
+            "value": "positive",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              43,
+              54
+            ]
+          },
+          {
+            "field": "pr",
+            "value": "positive",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              59,
+              70
+            ]
+          },
+          {
+            "field": "her2",
+            "value": "negative",
+            "unit": "",
+            "doc_id": "PATH",
+            "date": "2026-12-03",
+            "entity": "",
+            "source_span": [
+              81,
+              94
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-003",
@@ -518,7 +848,57 @@
       "condition": "breast cancer",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 72,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "male",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              32
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Metastatic HR-positive, HER2-negative breast cancer.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              34,
+              86
+            ]
+          },
+          {
+            "field": "study_intent",
+            "value": "treatment",
+            "unit": "",
+            "doc_id": "FOLLOWUP",
+            "date": "2026-12-08",
+            "entity": "",
+            "source_span": [
+              0,
+              87
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-004",
@@ -621,7 +1001,141 @@
       "condition": "type 2 diabetes",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 54,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Documented type 2 diabetes.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              63
+            ]
+          },
+          {
+            "field": "hba1c",
+            "value": 7.8,
+            "unit": "%",
+            "entity": "",
+            "doc_id": "GLYCATED",
+            "date": "2026-12-04",
+            "source_span": [
+              0,
+              11
+            ]
+          },
+          {
+            "field": "egfr",
+            "value": 83,
+            "unit": "mL/min/1.73 m2",
+            "doc_id": "RENAL",
+            "date": "2026-12-04",
+            "entity": "",
+            "source_span": [
+              0,
+              23
+            ]
+          },
+          {
+            "field": "mi_pci",
+            "value": true,
+            "unit": "",
+            "doc_id": "PCI",
+            "date": "2026-12-01",
+            "entity": "",
+            "source_span": [
+              0,
+              96
+            ]
+          },
+          {
+            "field": "sglt2_days_from_pci",
+            "value": 2,
+            "unit": "days",
+            "doc_id": "PCI",
+            "date": "2026-12-01",
+            "entity": "",
+            "source_span": [
+              0,
+              153
+            ]
+          },
+          {
+            "field": "previous_sglt2",
+            "value": false,
+            "unit": "",
+            "doc_id": "PCI",
+            "date": "2026-12-01",
+            "entity": "",
+            "source_span": [
+              97,
+              153
+            ]
+          },
+          {
+            "field": "insulin_glp1",
+            "value": false,
+            "unit": "",
+            "doc_id": "SAFETY",
+            "date": "2026-12-04",
+            "entity": "",
+            "source_span": [
+              0,
+              79
+            ]
+          },
+          {
+            "field": "pregnancy",
+            "value": false,
+            "unit": "",
+            "doc_id": "SAFETY",
+            "date": "2026-12-04",
+            "entity": "",
+            "source_span": [
+              80,
+              104
+            ]
+          },
+          {
+            "field": "type1",
+            "value": false,
+            "unit": "",
+            "doc_id": "SAFETY",
+            "date": "2026-12-04",
+            "entity": "",
+            "source_span": [
+              105,
+              145
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-005",
@@ -799,7 +1313,69 @@
       "condition": "type 2 diabetes",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 47,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "male",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              32
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Documented type 2 diabetes.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              34,
+              61
+            ]
+          },
+          {
+            "field": "hba1c",
+            "value": 9.2,
+            "unit": "%",
+            "entity": "",
+            "doc_id": "GLYCATED",
+            "date": "2026-12-04",
+            "source_span": [
+              0,
+              11
+            ]
+          },
+          {
+            "field": "egfr",
+            "value": 64,
+            "unit": "mL/min/1.73 m2",
+            "doc_id": "RENAL",
+            "date": "2026-12-04",
+            "entity": "",
+            "source_span": [
+              0,
+              23
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-006",
@@ -923,7 +1499,57 @@
       "condition": "type 2 diabetes",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 66,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Documented type 2 diabetes.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              63
+            ]
+          },
+          {
+            "field": "egfr",
+            "value": 51,
+            "unit": "mL/min/1.73 m2",
+            "doc_id": "RENAL",
+            "date": "2025-03-04",
+            "entity": "",
+            "source_span": [
+              0,
+              23
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-007",
@@ -1045,7 +1671,57 @@
       "condition": "asthma",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 29,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Physician-documented asthma.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              64
+            ]
+          },
+          {
+            "field": "fev1_percent",
+            "value": 68,
+            "unit": "% predicted",
+            "entity": "",
+            "doc_id": "PFT",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              19
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-008",
@@ -1154,7 +1830,57 @@
       "condition": "asthma",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 16,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "male",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              32
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Physician-documented asthma.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              34,
+              62
+            ]
+          },
+          {
+            "field": "fev1_percent",
+            "value": 79,
+            "unit": "% predicted",
+            "entity": "",
+            "doc_id": "PFT",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              19
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-009",
@@ -1263,7 +1989,57 @@
       "condition": "asthma",
       "true_history": {
         "preserved_demo": true,
-        "intentional_conflict": null
+        "intentional_conflict": null,
+        "observations": [
+          {
+            "field": "age",
+            "value": 58,
+            "unit": "years",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              0,
+              12
+            ]
+          },
+          {
+            "field": "sex",
+            "value": "female",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              14,
+              34
+            ]
+          },
+          {
+            "field": "diagnosis",
+            "value": "Physician-documented asthma.",
+            "unit": "",
+            "entity": "",
+            "doc_id": "BASE",
+            "date": "2026-12-07",
+            "source_span": [
+              36,
+              64
+            ]
+          },
+          {
+            "field": "fev1_percent",
+            "value": 1.8,
+            "unit": "L",
+            "doc_id": "PFT",
+            "date": "2026-12-04",
+            "entity": "",
+            "source_span": [
+              0,
+              11
+            ]
+          }
+        ]
       },
       "preserved_chart": {
         "patient_id": "P-010",

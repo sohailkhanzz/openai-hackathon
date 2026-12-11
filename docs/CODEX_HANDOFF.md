@@ -1,75 +1,99 @@
 # TrialBridge handoff for the next engineer and Codex
 
-The application uses a React/TypeScript frontend and FastAPI backend. Follow [setup](SETUP.md) on a new machine. Open the repository root in Codex so it reads [AGENTS.md](../AGENTS.md).
+The current application has a six-step screening journey and runs on frozen public registry data and synthetic charts without API keys. Follow [setup](SETUP.md) and the guarantees in [AGENTS.md](../AGENTS.md).
 
 ## First message to Codex
 
-Paste this into your new Codex session after cloning.
+> Read AGENTS.md, docs/SETUP.md and docs/CODEX_HANDOFF.md. Inspect Git status, install the documented dependencies and start the application in rules-only mode. Open Overview, follow the guided P-001 journey, inspect the HER2 mismatch, replay recorded screening events and confirm the medication record in the lookup planner. Verify that P-005 has seven chart checks met for review. Preserve the product guarantees and human reviewer observations.
 
-> Read AGENTS.md, docs/SETUP.md and docs/CODEX_HANDOFF.md. Inspect Git status, set up the documented dependencies, and start the React/FastAPI application in rules-only mode. Verify that Overview loads, P-001 screens out of NCT07455188 with the HER2 reason, P-005 has seven checks met for review on NCT05770687, and the planner changes its second lookup after confirming the medication record. Run the appropriate checks and report the result. Preserve the product guarantees and existing reviewer data.
+## Current demonstration
 
-## Implemented behavior
+1. Overview explains a real HER2 requirement and its contradictory chart quote, source verification and coordinator action.
+2. Screening starts with three patient stories and an additional-patient dropdown.
+3. Read the chart shows a dated timeline, highlighted fact sources, conflicting observations, stale labs and incompatible units.
+4. Screen against eight trials records genuine ordered pipeline events. Pause and explain can inspect received events one at a time.
+5. View shortlist shows plain-language reasons. Visit confirmations and registry context are collapsed in trial detail and excluded from chart counts, blockers and ranking.
+6. What to collect next opens the missing-information worklist and the bounded lookup planner. Evidence view lets the coordinator record a review action.
 
-- Explainable ranking uses verdict tier, key-fit matches, distinct blocking categories and resolved share.
-- Each chart has 12-16 dated synthetic documents. P-001 retains the conflicting treatment-setting notes and sealed replay sources. Examples include an old renal result and an incompatible FEV1 unit.
-- Trial detail exposes decision paths, expanded source text, exact-quote verification and a labelled suppression demonstration.
-- The planner shows its bounded decision tree and a cross-trial worklist that filters the shortlist.
-- Reviewer mode records pair labels, criterion interpretation and reference relevance. Timed sessions randomize the trial order and which review mode comes first.
-- Overview, a guided tour, performance diagnostics and a printable report support the demonstration.
+Saved event replay is explicitly labelled with the run ID and recording time. The lookup planner is separately labelled as an authored scenario demonstration.
 
-## Evidence and remaining work
+## Architecture and entry points
 
-The last feature verification passed 14 Python tests, the frontend build, 40 visual/accessibility checks and three browser workflows. The visual run initially required reviewer-label and keyboard-scroll corrections, which passed on rerun. Check current files and rerun tests appropriate to any new changes.
-
-The fixture coverage report records 10 to 94 resolved eligibility-text lines across ten patients. That reflects both rule expansion and richer charts. Registry age metadata is additional. Keyword retrieval recorded 32/36 expected documents in the top three. The planner resolved 16 selected checks across eight authored scenarios, with a fixed-order result of 8/16. See [fixture report](../reports/fixture/kpi_report.md) and [coverage report](../reports/fixture/rule_coverage.md).
-
-Independent reviewers still need to produce clinical labels, semantic-reference assessments and paired timings. A qualifying OpenAI submission run also needs the team's approved key. Keep unmeasured KPIs explicit. The current UI performance view evaluates the fixture track. Provider-specific submission evaluation is available through the CLI.
-
-The build emits a warning about the main JavaScript chunk exceeding 500 kB. The existing provider wiring was assigned separately by the project owner. Ask for the next task's scope before changing it.
-
-## Files and commands
-
-| Change | Primary files |
+| Work | Primary files |
 | --- | --- |
-| Eligibility and ranking | `src/keyfit.py`, `src/rules.py`, `src/screening.py` |
-| Cited status explanation | `src/explanations.py` |
-| UI and routes | `web/src/App.tsx`, `web/src/components/tb/` |
-| API contracts | `src/web/contracts.py`, `src/web/api.py`, `web/src/api/generated.ts` |
-| Review and timing storage | `src/web/measurement.py`, `data/gold/*.csv` |
-| Replay and planner | `src/planner.py`, `src/scenarios.py` |
-| Evaluation | `scripts/evaluate.py`, `scripts/rule_coverage.py` |
-| Demo and process | `docs/demo_script.md`, `docs/process/` |
+| Criterion categories | src/classification.py |
+| Screening and real event emission | src/screening.py |
+| Supported comparisons, quote verification and three-valued logic | src/rules.py |
+| Key fit and ranking | src/keyfit.py |
+| Citation-validated status explanations | src/explanations.py |
+| Job polling, replay and workspace API | src/web/api.py, src/web/contracts.py |
+| Chart timeline and observation issues | src/web/patient_summary.py |
+| Reviewer sheets and paired sessions | src/web/measurement.py |
+| Patient journey and presentation | web/src/App.tsx, web/src/components/tb/Journey.tsx |
+| Planner and authored scenarios | src/planner.py, src/scenarios.py |
+| Synthetic history renderer | scripts/generate_patients.py, data/patient_histories.json |
+| Authored expectations and measurement | src/authored.py, scripts/evaluate.py |
+| Source-line comparison | scripts/rule_coverage.py |
 
-Follow the verification commands in setup. Generate `web/openapi.json` from the backend before running `npm run api`. Keep theme changes in the existing design tokens. Preserve unsupported source lines as unresolved.
+The UI requests include_preview=false. Other existing API callers can still request the fixture preview. Patient summary excludes sealed replay records.
 
-## State on a fresh clone
+Job polling supports an after-sequence cursor. GET /api/runs/{run_id}/replay returns recorded events and frozen run sources without calling a provider. Older audits without an event log return a request to record a new run.
 
-`.venv`, `web/node_modules`, model downloads, `.env`, `.trialbridge` audits/reviews/sessions and frontend build output are local. Install dependencies and generate new audit runs as needed. The tracked fixture reports and public snapshots provide a repeatable starting point. The report under `docs/process/playwright-report/` describes the offline process-guide checks.
+Ranking orders verdict tier, key-fit matches, resolved share of chart checks and then distinct blocking facts. Mixed clinical/visit lines remain chart checks. A ready status covers the chart checks and still requires human and screening-visit confirmations.
 
-Reviewer sheets are tracked. Automated measurement tests use temporary copies. The coordinator review workflow writes a synthetic QA comment into ignored local state. Coordinate edits to reviewer sheets between teammates before pushing.
+## Synthetic data
 
-## Share changes
+The fixed-seed history specification produces twenty synthetic patients, including fourteen breast-cancer cases, and 285 documents. Each chart has 12-16 dated documents.
 
-Inspect `git status` and the staged diff, run relevant checks, commit with a clear message and push when the user requests it. Fetch the remote before integrating teammates' commits. Preserve their work when resolving conflicts. The submission ZIP command is `python -m scripts.package_submission --team "Your Team"` and requires actual OpenAI evidence tied to the frozen snapshot.
+The original ten charts retain their authored clinical records. Their structured observations are derived from exact source spans. P-001's treatment-setting conflict and sealed records, and P-005's ready-for-review facts, are preserved. Additional histories cover missing biomarkers, stale observations, incompatible units, a harmless scheduling discrepancy and two separately identified courses of the same drug.
 
-## Judge journey revision checkpoint
+Run the generator from the repository root using the virtual environment.
 
-Part 1 is implemented. Criteria have chart, visit and administrative categories. Only chart checks affect verdicts, ranking, worklists and resolved counts. Mixed clinical/visit lines remain chart checks. Trial detail retains deferred items in a collapsed group. Ranking uses tier, key fit, chart resolved share and distinct missing facts. API contracts include category and ranking reason.
+```bash
+python -m scripts.generate_patients
+python -m scripts.generate_patients --update-blank-labels
+```
 
-Part 1 verification passed 15 pytest cases and the frontend build. Source-line coverage remains 94 across ten patients after removing visit-only blockers. The per-patient count is in reports/fixture/rule_coverage.md. The main bundle size and TestClient deprecation warnings remain.
+The second command adds only missing blank patient-trial rows. Existing reviewer labels remain intact. The expanded labels.csv contains 160 patient-trial pairs. Other human gold sheets were preserved.
 
-Next requested parts are the real event log and patient summary, the six-step UI, and the deterministic 20-patient generator with authored expectations. The final verification must include browser workflows, screenshots and visual inspection. Commit locally after each part and keep this revision local as requested.
+data/authored_expectations.json contains 42 selected key-fit and numeric expectations. It is labelled authored synthetic ground truth. Clinical accuracy needs independent reviewer observations.
 
-Part 2 is implemented. Screening audits now store ordered, timestamped events emitted by the actual pipeline. The job endpoint supports an after-sequence cursor. GET /api/runs/{run_id}/replay returns the recorded events and an explicit recorded-run label without provider calls. GET /api/patients/{patient_id}/summary exposes the visible document timeline, sourced facts and conflict/stale/unit issues. Replay study sources are frozen in the run audit.
+## Measurements
 
-Part 2 verification passed 16 pytest cases, regenerated OpenAPI/TypeScript contracts and npm run build. One first test pass encountered a transient Windows atomic file replacement permission error in the existing storage helper. The repeat passed. Parts 3 and 4 and final browser verification remain.
+- The original ten-patient source-line comparison remains 10 to 94 verified chart lines. Both rules and chart content were expanded in that historical comparison.
+- The ten added charts resolve another 133 chart-checkable eligibility-text lines. They have no observed pre-change baseline.
+- Current keyword top-three retrieval is 19/36 authored queries after adding distractor documents. The earlier smaller corpus achieved 32/36.
+- Authored selected-check agreement is 42/42.
+- The adaptive planner settles 16 selected checks versus 8 for fixed order over eight authored scenarios and a two-lookup budget.
 
-Part 3 is implemented. Screening requests an empty preview and starts with three patient stories. The chart timeline shows sourced facts and observation issues. Real events populate the screening view, with pause, single-event inspection and a labelled saved-run replay. The six-step journey links shortlist, collection worklist and coordinator review. Overview contains a real HER2 worked example and scoped development measurements. Navigation is grouped into Demo, Evaluation and Records.
+See [fixture report](../reports/fixture/kpi_report.md) and [per-patient chart-line counts](../reports/fixture/rule_coverage.md). Clinical labels, semantic reference relevance and paired human timings remain awaiting independent observations. A qualifying OpenAI submission run still requires the team's approved key.
 
-Part 3 verification passed the frontend build and backend checks, including a regression for a transient Windows atomic-save lock. The shared storage helper now retries that specific Windows failure while preserving atomic replacement. Provider selection and API clients are unchanged. Part 4 and final browser workflow/screenshot inspection remain.
+## Verification
 
-Part 4 is implemented. The fixed-seed generator uses data/patient_histories.json to render 20 charts and 285 dated documents, with fourteen breast-cancer cases. Original P-001 conflict records, sealed records and P-005 clinical facts are preserved. New cases include distinct courses of the same drug, a missing biomarker addendum, stale labs, incompatible units and a harmless scheduling discrepancy. The human labels sheet gained only 80 blank patient-trial rows. Other human sheets are unchanged.
+The revision passed 19 Python tests, API contract generation, the frontend production build, three browser workflows and 48 visual/accessibility checks across light/dark desktop projects. A phone-width workflow covers the guided journey, event replay and active planner branch. Measurement tests use temporary reviewer sheets.
 
-Part 4 verification passed 19 pytest cases and the build. The fixture report records 42/42 agreement with authored synthetic expectations. It also records the keyword retrieval decline to 19/36 after adding distractor documents. Overview reads the current result and its tooltip names the previous 32/36 baseline. Original ten-patient source-line coverage remains 10 to 94. The ten added charts have separately reported counts without an assumed earlier baseline.
+Visual inspection covers Overview, patient selection, the chart journey, planner and the regenerated A4 report. The six-step presentation is documented in [demo script](demo_script.md).
 
-All four implementation parts now have local commits. Final browser workflows, regenerated captures/PDF and visual inspection are still to be completed before the final verification commit.
+Use these commands after relevant changes, with the environment's Python.
+
+```bash
+python -m pytest -q
+python -m scripts.openapi_schema
+python -m scripts.evaluate --provider fixture --embeddings keyword --screen-all --retrieval-ablation
+python -m scripts.rule_coverage
+cd web
+npm run api
+npm run build
+npm test -- e2e/workflow.spec.ts e2e/measurement.spec.ts --project=light-1366
+npm run shots
+```
+
+The shared atomic JSON writer includes bounded retries for transient Windows file locks observed during timed-session tests. Provider selection and model clients retain their existing wiring.
+
+## Known limits and local state
+
+The initial JavaScript chunk exceeds Vite's 500 kB warning threshold. The installed TestClient emits a third-party deprecation warning. The larger corpus exposes limited keyword retrieval quality, which is reported explicitly.
+
+Credentials, dependencies, model downloads, audits and sessions are local and ignored. Reviewer sheets are tracked. Keep automated tests isolated from actual observations.
+
+The four requested parts were committed locally, followed by final verification updates. This revision follows the user's instruction to keep changes local. Confirm the current request before pushing.

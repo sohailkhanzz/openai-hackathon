@@ -5,7 +5,7 @@ TrialBridge helps a clinical trial coordinator compare a synthetic patient chart
 ## Try it in five minutes
 
 1. Open Overview and choose Start guided demo for P-001.
-2. Choose Frozen snapshot and check Rules only for a demo without API calls. Click Screen patient.
+2. Choose Frozen snapshot and check Rules only for a demo without API calls. Read the chart timeline and click Screen against 8 recruiting trials.
 3. Open a trial’s evidence and select a rule. Compare the original trial sentence with any chart excerpt and its status.
 4. Open Lookup planner. Reveal the medication administration record, confirm the source, and see why the next lookup changes.
 5. Open Review log to see saved coordinator actions, or Performance to see which results have been measured.
@@ -16,7 +16,7 @@ If the app is stopped, follow the [startup steps](../../README.md#run-the-react-
 
 ### 1. Choose a patient and a trial source
 
-A coordinator selects a synthetic patient, such as P-001, and clicks Screen patient. React shows the screens. FastAPI passes the request to the Python screening engine.
+A coordinator selects a synthetic patient, such as P-001, and reads the chart timeline and starts screening. React shows the screens. FastAPI passes the request to the Python screening engine.
 
 Start with a frozen snapshot so a demo or benchmark can be repeated. Live registry mode retrieves current study records. Rules only works without a model API key and leaves complex checks open.
 

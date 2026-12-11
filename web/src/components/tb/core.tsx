@@ -62,6 +62,7 @@ export function MatchRing({ rows, large = false }: { rows: Criterion[]; large?: 
 }
 
 export function criterionName(id:string) {
+  if (/^H\d+$/.test(id)) return 'Registry heading '+Number(id.slice(1));
   return /^C\d+$/.test(id) ? 'Criterion '+Number(id.slice(1)) : fieldName(id);
 }
 export function documentName(id:string) {

@@ -27,18 +27,30 @@ async function shot(page:Page,name:string) {
   await expect(page).toHaveScreenshot(name,{ fullPage:true });
 }
 
+async function shortlist(page:Page) {
+  await page.goto('/?view=workspace');
+  await page.getByRole('button',{name:'Read chart for P-001'}).click();
+  await page.getByRole('button',{name:'Screen against 8 recruiting trials'}).click();
+  await page.getByRole('button',{name:'View shortlist',exact:true}).click();
+  await expect(page.getByText('8 screened',{exact:true})).toBeVisible();
+}
+async function evidence(page:Page) {
+  await shortlist(page);
+  const card=page.locator('.trial-card').filter({hasText:'NCT07455188'});
+  await card.getByRole('button',{name:'Open evidence'}).click();
+}
 test('patient shortlist', async ({page}) => {
-  await page.goto('/?view=workspace'); await expect(page.getByRole('heading',{name:'Patient screening'})).toBeVisible();
+  await shortlist(page);
   await expect(page.getByRole('heading',{name:'Trial shortlist'})).toBeVisible();
   await shot(page,'patient-shortlist.png');
 });
 test('trial detail with source evidence', async ({page}) => {
-  await page.goto('/?view=evidence&trial=NCT07455188');
+  await evidence(page);
   await expect(page.getByRole('region',{name:'Selected criterion evidence'})).toBeVisible();
   await shot(page,'trial-detail.png');
 });
 test('criterion table and source selection', async ({page}) => {
-  await page.goto('/?view=evidence&trial=NCT07455188');
+  await evidence(page);
   const table=page.getByRole('region',{name:'Scrollable criteria'});
   await expect(table).toBeVisible();
   await table.getByRole('button',{name:'Status',exact:true}).click();
@@ -68,7 +80,7 @@ test('development design guide', async ({page}) => {
   await shot(page,'style-guide.png');
 });
 test('exported PDF first page', async ({page},info) => {
-  await page.goto('/?view=workspace'); await expect(page.getByRole('heading',{name:'Trial shortlist'})).toBeVisible();
+  await shortlist(page);
   await ready(page);
   const root=resolve('..');
   const temporary=info.outputPath('patient-report.pdf');
@@ -93,4 +105,13 @@ test('overview and guided demo entry',async({page})=>{
 });
 test('reviewer workspace',async({page})=>{
   await page.goto('/?view=reviewer');await expect(page.getByLabel('Assessment',{exact:true})).toBeVisible();await shot(page,'reviewer.png');
+});
+
+test('choose a patient before screening',async({page})=>{
+  await page.goto('/?view=workspace');await expect(page.getByRole('heading',{name:'Choose a patient'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Open evidence'})).toHaveCount(0);await shot(page,'patient-choice.png');
+});
+test('patient document timeline',async({page})=>{
+  await page.goto('/?view=workspace');await page.getByRole('button',{name:'Read chart for P-001'}).click();
+  await expect(page.getByRole('heading',{name:'Read the chart'})).toBeVisible();await shot(page,'patient-chart.png');
 });

@@ -15,11 +15,12 @@ Read `docs/CODEX_HANDOFF.md` for the current state and `docs/SETUP.md` for fresh
 ## Code map
 
 - `src/screening.py` orchestrates checks and persists provider-specific runs.
-- `src/keyfit.py`, `src/rules.py` and `src/explanations.py` implement conservative fit, verification and cited explanations.
+- `src/classification.py`, `src/keyfit.py`, `src/rules.py` and `src/explanations.py` implement conservative fit, verification and cited explanations.
 - `src/llm/`, `src/config.py` and `src/embeddings.py` handle providers and retrieval. Provider changes were assigned separately by the project owner. Check the new task's scope before editing them.
 - `src/planner.py` and `src/scenarios.py` implement the bounded two-lookup planner.
 - `src/web/api.py`, `contracts.py`, `presentation.py` and `measurement.py` serve UI data and reviewer observations.
 - `web/src/` contains the React application, shared components and theme tokens.
+- `scripts/generate_patients.py` renders the fixed-seed history specification. Preserve the protected demonstration records and keep authored expectations separate from human gold labels.
 - `scripts/evaluate.py` and `scripts/rule_coverage.py` generate reproducible fixture reports.
 
 ## Working and checking changes
