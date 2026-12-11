@@ -53,6 +53,7 @@ class Check:
     method: str = "unresolved"
     evidence_rejected: bool = False
     category: str = "chart"
+    rejected_sources: list[dict] = field(default_factory=list)
 
 @dataclass(frozen=True)
 class Comparison:

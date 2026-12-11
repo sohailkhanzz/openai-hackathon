@@ -127,16 +127,32 @@ def _model_plans(llm: CachedLLM, trial: dict, spans: list[dict]) -> tuple[dict, 
                     parsed.setdefault(item.source_id, item)
     return parsed, errors
 
-def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanker) -> dict:
+def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanker,
+                 emit: Callable[..., None] | None = None) -> dict:
+    def notify(kind: str, **payload):
+        if emit:
+            emit(kind, nct_id=trial["nct_id"], **payload)
+
     spans = source_spans(trial["criteria"])
+    notify("trial_loaded", title=trial["title"], criteria_count=len(spans),
+           chart_criteria_count=sum(classify(s["quote"]) == "chart" for s in spans))
     parsed, errors = _model_plans(llm, trial, [s for s in spans if classify(s["quote"]) == "chart"])
-    checks, queue, selected = {}, [], {}
+    chart_spans = [s for s in spans if classify(s["quote"]) == "chart"]
+    ranks = ranker.rank_many([s["quote"] for s in chart_spans], chart["documents"])
+    selected = {s["source_id"]:[d["id"] for d in docs] for s,docs in zip(chart_spans,ranks,strict=True)}
+    docs_by_id = {doc["id"]:doc for doc in chart["documents"]}
+    checks, queue = {}, []
     scoped_record = bool(SCOPED.search(trial["criteria"]))
     facts = chart_signals(chart)
     signals = context_signals(trial,facts)
     for span in spans:
         sid = span["source_id"]
         category = classify(span["quote"])
+        notify("criterion_classified", source_id=sid, category=category, registry_quote=span["quote"])
+        if category == "chart":
+            notify("evidence_ranked", source_id=sid, documents=[
+                {"id":key,"title":docs_by_id[key].get("title",key),"date":docs_by_id[key]["date"]}
+                for key in selected[sid]])
         if category != "chart":
             checks[sid] = Check(sid, span["quote"], category=category,
                                 reason="Confirmed later at the screening visit." if category == "visit" else "Registry context retained for review.")
@@ -162,9 +178,6 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
         checks[sid] = check
     docs_by_id = {doc["id"]: doc for doc in chart["documents"]}
     if queue:
-        ranks = ranker.rank_many([item["quote"] for item in queue], chart["documents"])
-        for row, ranked in zip(queue, ranks, strict=True):
-            selected[row["source_id"]] = [doc["id"] for doc in ranked]
         for batch in batches(queue, 12):
             try:
                 output = llm.generate(JUDGE, {
@@ -189,6 +202,7 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
                 if not verifies(found.patient_quote, doc.get("text", "")):
                     check.reason = "Proposed chart quote could not be verified."
                     check.evidence_rejected = True
+                    check.rejected_sources = [{"doc_id":found.patient_doc,"quote":found.patient_quote}]
                     continue
                 field = found.patient_field if found.patient_field in FIELDS else ""
                 facts = verified_facts(chart, field) if field else []
@@ -209,6 +223,7 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
         demo = next((c for c in rows if "measurable lesion" in c.quote and c.result == UNKNOWN), None)
         if demo and not verifies("A measurable lesion was confirmed according to RECIST.", docs_by_id.get("IMAGING",{}).get("text","")):
             demo.evidence_rejected = True
+            demo.rejected_sources = [{"doc_id":"IMAGING","quote":"A measurable lesion was confirmed according to RECIST."}]
             demo.reason = "Verifier demonstration: proposed quote not found in chart, so the claim was suppressed."
     for c in rows:
         if c.category != "chart":
@@ -222,16 +237,28 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
     rows.extend(age_metadata(trial,chart))
     for index, quote in enumerate((line.strip() for line in trial["criteria"].splitlines() if HEADER.fullmatch(line.strip())),1):
         rows.append(Check(f"H{index:03}",quote,category="administrative",reason="Registry section heading."))
+    for c in rows:
+        if c.source_id.startswith("H") or c.source_id.endswith("_age"):
+            notify("criterion_classified",source_id=c.source_id,category=c.category,registry_quote=c.quote)
+        for evidence in [*c.patient_sources,*c.rejected_sources]:
+            registry = trial.get(c.source_id,trial["criteria"]) or ""
+            passed = verifies(c.quote,registry) and verifies(evidence["quote"],docs_by_id.get(evidence["doc_id"],{}).get("text",""))
+            notify("quote_verified",source_id=c.source_id,passed=passed,registry_quote=c.quote,
+                   chart_quote=evidence["quote"],doc_id=evidence["doc_id"])
+        notify("check_result",source_id=c.source_id,category=c.category,result=c.result,reason=c.reason)
     verdict = trial_verdict(rows)
-    return {"nct_id": trial["nct_id"], "title": trial["title"], "url": trial["url"],
+    result = {"nct_id": trial["nct_id"], "title": trial["title"], "url": trial["url"],
             "trial_hash": trial["hash"], "status": trial["status"],
             "verdict": verdict, "score": ranking(verdict,rows,signals), "key_fit": signals,
             "summary":why_status(verdict,rows,llm if llm.provider else None), "checks": [asdict(row) for row in rows],
             "parsed_rules": {key: value.model_dump(mode="json") for key, value in parsed.items()}, "ranked_documents": selected, "errors": sorted(set(errors)), "parsed_count": len(parsed)}
+    notify("trial_verdict",verdict=verdict,result=result)
+    return result
 
 def screen(chart: dict, studies: list[dict], snapshot_id: str, settings: Settings,
            ranked_limit: int | None = None,
-           progress: Callable[[str, int, int], None] | None = None) -> dict:
+           progress: Callable[[str, int, int], None] | None = None,
+           event_sink: Callable[[dict], None] | None = None) -> dict:
     if chart.get("synthetic") is not True or "sealed" in chart:
         raise ValueError("Screen a visible synthetic chart only")
     from src.scenarios import treatment_conflict
@@ -242,24 +269,38 @@ def screen(chart: dict, studies: list[dict], snapshot_id: str, settings: Setting
     ranker = EvidenceRanker(settings)
     # Registry search provides the candidates. Evidence ranking occurs inside each study.
     trials = studies if ranked_limit is None else studies[:ranked_limit]
+    run_id = str(uuid4())
+    created_at = datetime.now(timezone.utc).isoformat()
+    events = []
+    def emit(kind: str, **payload):
+        event = {"sequence":len(events)+1,"type":kind,"recorded_at":datetime.now(timezone.utc).isoformat(),
+                 "run_id":run_id,"payload":payload}
+        events.append(event)
+        if event_sink:
+            event_sink(event)
+    emit("run_started",patient_id=chart["patient_id"],trial_count=len(trials),provider=settings.llm_provider)
     results = []
     for index, trial in enumerate(trials):
         if progress is not None:
             progress("Read criteria", index, len(trials))
-        results.append(assess_trial(trial, chart, llm, ranker))
+        results.append(assess_trial(trial, chart, llm, ranker, emit))
+        from src.planner import missing_worklist
+        emit("worklist_updated",worklist=missing_worklist(results))
     if progress is not None:
         progress("Verify evidence", len(trials), len(trials))
     results.sort(key=rank_key)
     run = {
-        "run_id": str(uuid4()), "created_at": datetime.now(timezone.utc).isoformat(),
+        "run_id": run_id, "created_at": created_at, "events": events,
         "snapshot_id": snapshot_id, "patient_id": chart["patient_id"], "synthetic_chart": chart,
         "chart_hash": digest(chart), "prompt_version": PROMPT_VERSION,
         "llm_provider": settings.llm_provider, "llm_model": settings.llm_model,
         "embedding_provider": settings.embedding_provider, "embedding_model": settings.embedding_model,
-        "candidate_ids": [study["nct_id"] for study in studies], "results": results,
+        "candidate_ids": [study["nct_id"] for study in studies],
+        "trial_sources":{t["nct_id"]:t for t in trials}, "results": results,
         "pipeline_seconds": round(perf_counter() - start, 3), "calls": llm.events,
         "embedding_events": ranker.events,
     }
+    emit("run_finished",ordered_trials=[r["nct_id"] for r in results],pipeline_seconds=run["pipeline_seconds"])
     write_json(settings.state / "runs" / settings.llm_provider / f"{run['run_id']}.json", run)
     return run
 

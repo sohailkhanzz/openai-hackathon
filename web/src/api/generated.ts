@@ -140,6 +140,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/patients/{patient_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Patient Summary */
+        get: operations["patient_summary_api_patients__patient_id__summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run_id}/replay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Replay Run */
+        get: operations["replay_run_api_runs__run_id__replay_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/reviews": {
         parameters: {
             query?: never;
@@ -307,6 +341,11 @@ export interface components {
         };
         /** Document */
         Document: {
+            /**
+             * Type
+             * @default medical record
+             */
+            type: string;
             /** Id */
             id: string;
             /** Date */
@@ -371,6 +410,8 @@ export interface components {
         };
         /** Job */
         Job: {
+            /** Events */
+            events?: components["schemas"]["ScreeningEvent"][];
             /**
              * State
              * @enum {string}
@@ -464,6 +505,22 @@ export interface components {
             /** Reviewer */
             reviewer: string;
         };
+        /** ObservationIssue */
+        ObservationIssue: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "conflict" | "stale" | "unit";
+            /** Field */
+            field: string;
+            /** Entity */
+            entity: string;
+            /** Document Ids */
+            document_ids: string[];
+            /** Reason */
+            reason: string;
+        };
         /** Patient */
         Patient: {
             /** Id */
@@ -485,6 +542,16 @@ export interface components {
             id: string;
             /** Condition */
             condition: string;
+        };
+        /** PatientSummary */
+        PatientSummary: {
+            patient: components["schemas"]["Patient"];
+            /** Issues */
+            issues: components["schemas"]["ObservationIssue"][];
+            /** Trial Count */
+            trial_count: number;
+            /** Story */
+            story: string;
         };
         /** PlanNode */
         PlanNode: {
@@ -648,6 +715,21 @@ export interface components {
              */
             comment: string;
         };
+        /** SavedReplay */
+        SavedReplay: {
+            /** Run Id */
+            run_id: string;
+            /** Created At */
+            created_at: string;
+            /** Label */
+            label: string;
+            /** Events */
+            events: components["schemas"]["ScreeningEvent"][];
+            /** Trials */
+            trials: components["schemas"]["Trial"][];
+            /** Worklist */
+            worklist: components["schemas"]["LookupItem"][];
+        };
         /** Score */
         Score: {
             /** Name */
@@ -678,6 +760,21 @@ export interface components {
              * @default 8
              */
             count: number;
+        };
+        /** ScreeningEvent */
+        ScreeningEvent: {
+            /** Sequence */
+            sequence: number;
+            /** Type */
+            type: string;
+            /** Recorded At */
+            recorded_at: string;
+            /** Run Id */
+            run_id: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
         };
         /** Started */
         Started: {
@@ -999,7 +1096,9 @@ export interface operations {
     };
     get_screen_api_screen__job_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                after?: number;
+            };
             header?: never;
             path: {
                 job_id: string;
@@ -1015,6 +1114,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patient_summary_api_patients__patient_id__summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replay_run_api_runs__run_id__replay_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedReplay"];
                 };
             };
             /** @description Validation Error */

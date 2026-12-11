@@ -206,3 +206,34 @@ def test_visit_classifier_and_mixed_clinical_predicates():
     assert trial_verdict([clinical,visit])=="CRITERIA_MET_FOR_REVIEW"
     assert ranking(NEEDS,[clinical],[])==ranking(NEEDS,[clinical,visit],[])
     assert missing_worklist([{"nct_id":"test","verdict":NEEDS,"checks":[{"result":UNKNOWN,"category":"visit","missing_fields":["consent"],"scope":"global"}]}])==[]
+
+def test_recorded_events_replay_and_patient_summary(tmp_path,monkeypatch):
+    import json
+    from fastapi.testclient import TestClient
+    from src.web import api
+    p=visible_chart(load_patients()[0])
+    pack=load_snapshot(ROOT/"data/snapshots")
+    settings=replace(Settings.load("fixture","keyword"),state=tmp_path)
+    observed=[]
+    run=screen(p,pack["groups"][p["condition"]][:1],pack["snapshot_id"],settings,event_sink=observed.append)
+    assert run["events"]==observed
+    assert [e["sequence"] for e in observed]==list(range(1,len(observed)+1))
+    assert observed[0]["type"]=="run_started" and observed[-1]["type"]=="run_finished"
+    assert {"trial_loaded","criterion_classified","evidence_ranked","quote_verified","check_result","trial_verdict","worklist_updated"} <= {e["type"] for e in observed}
+    assert any(e["type"]=="quote_verified" and not e["payload"]["passed"] for e in observed)
+    assert all(e["run_id"]==run["run_id"] for e in observed)
+    saved=json.loads((tmp_path/"runs/fixture"/(run["run_id"]+".json")).read_text(encoding="utf-8"))
+    assert saved["events"]==observed
+    monkeypatch.setattr(api,"stored_run",lambda identifier:saved)
+    client=TestClient(api.app)
+    replay=client.get("/api/runs/"+run["run_id"]+"/replay").json()
+    assert replay["events"]==observed and replay["label"].startswith("Replay of run ")
+    summary=client.get("/api/patients/P-001/summary").json()
+    assert any(i["kind"]=="conflict" and i["entity"]=="RX-1" for i in summary["issues"])
+    assert {"RX-LOG","RX-END","PROGRESSION"}.isdisjoint(d["id"] for d in summary["patient"]["documents"])
+    assert any(i["kind"]=="stale" for i in client.get("/api/patients/P-007/summary").json()["issues"])
+    assert any(i["kind"]=="unit" for i in client.get("/api/patients/P-010/summary").json()["issues"])
+    api.jobs["11111111-1111-1111-1111-111111111111"]={"state":"complete","step":"Shortlist","current":1,"total":1,"events":observed}
+    r=client.get("/api/screen/11111111-1111-1111-1111-111111111111?after=2").json()
+    assert r["events"][0]["sequence"]==3
+    assert client.get("/api/screen/11111111-1111-1111-1111-111111111111?after=-1").status_code==422

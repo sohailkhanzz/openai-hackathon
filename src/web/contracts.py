@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -42,6 +42,7 @@ class Fit(BaseModel):
     evidence: list[Excerpt]
 
 class Document(BaseModel):
+    type: str = "medical record"
     id: str
     date: str
     title: str
@@ -114,7 +115,37 @@ class ScreenRequest(BaseModel):
 class Started(BaseModel):
     job_id: str
 
+class ScreeningEvent(BaseModel):
+    sequence: int
+    type: str
+    recorded_at: str
+    run_id: str
+    payload: dict[str, Any]
+
+class SavedReplay(BaseModel):
+    run_id: str
+    created_at: str
+    label: str
+    events: list[ScreeningEvent]
+    trials: list[Trial]
+    worklist: list[LookupItem]
+
+class ObservationIssue(BaseModel):
+    kind: Literal["conflict","stale","unit"]
+    field: str
+    entity: str
+    document_ids: list[str]
+    reason: str
+
+class PatientSummary(BaseModel):
+    patient: Patient
+    issues: list[ObservationIssue]
+    trial_count: int
+    story: str
+
 class Job(BaseModel):
+    events: list[ScreeningEvent] = Field(default_factory=list)
+
     state: Literal["running", "complete", "error"]
     step: str
     current: int

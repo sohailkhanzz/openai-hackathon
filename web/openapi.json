@@ -308,6 +308,16 @@
               "format": "uuid",
               "title": "Job Id"
             }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "After"
+            }
           }
         ],
         "responses": {
@@ -317,6 +327,85 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patients/{patient_id}/summary": {
+      "get": {
+        "summary": "Patient Summary",
+        "operationId": "patient_summary_api_patients__patient_id__summary_get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Patient Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run_id}/replay": {
+      "get": {
+        "summary": "Replay Run",
+        "operationId": "replay_run_api_runs__run_id__replay_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedReplay"
                 }
               }
             }
@@ -729,6 +818,11 @@
       },
       "Document": {
         "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "medical record"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -918,6 +1012,13 @@
       },
       "Job": {
         "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ScreeningEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
           "state": {
             "type": "string",
             "enum": [
@@ -1215,6 +1316,47 @@
         ],
         "title": "NewSession"
       },
+      "ObservationIssue": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "stale",
+              "unit"
+            ],
+            "title": "Kind"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "entity": {
+            "type": "string",
+            "title": "Entity"
+          },
+          "document_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Document Ids"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "field",
+          "entity",
+          "document_ids",
+          "reason"
+        ],
+        "title": "ObservationIssue"
+      },
       "Patient": {
         "properties": {
           "id": {
@@ -1276,6 +1418,36 @@
           "condition"
         ],
         "title": "PatientOption"
+      },
+      "PatientSummary": {
+        "properties": {
+          "patient": {
+            "$ref": "#/components/schemas/Patient"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "trial_count": {
+            "type": "integer",
+            "title": "Trial Count"
+          },
+          "story": {
+            "type": "string",
+            "title": "Story"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient",
+          "issues",
+          "trial_count",
+          "story"
+        ],
+        "title": "PatientSummary"
       },
       "PlanNode": {
         "properties": {
@@ -1722,6 +1894,53 @@
         ],
         "title": "ReviewRequest"
       },
+      "SavedReplay": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ScreeningEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "type": "array",
+            "title": "Trials"
+          },
+          "worklist": {
+            "items": {
+              "$ref": "#/components/schemas/LookupItem"
+            },
+            "type": "array",
+            "title": "Worklist"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "created_at",
+          "label",
+          "events",
+          "trials",
+          "worklist"
+        ],
+        "title": "SavedReplay"
+      },
       "Score": {
         "properties": {
           "name": {
@@ -1794,6 +2013,40 @@
           "provider"
         ],
         "title": "ScreenRequest"
+      },
+      "ScreeningEvent": {
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "title": "Sequence"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "recorded_at": {
+            "type": "string",
+            "title": "Recorded At"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sequence",
+          "type",
+          "recorded_at",
+          "run_id",
+          "payload"
+        ],
+        "title": "ScreeningEvent"
       },
       "Started": {
         "properties": {

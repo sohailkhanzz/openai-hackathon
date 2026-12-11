@@ -59,3 +59,7 @@ Part 1 is implemented. Criteria have chart, visit and administrative categories.
 Part 1 verification passed 15 pytest cases and the frontend build. Source-line coverage remains 94 across ten patients after removing visit-only blockers. The per-patient count is in reports/fixture/rule_coverage.md. The main bundle size and TestClient deprecation warnings remain.
 
 Next requested parts are the real event log and patient summary, the six-step UI, and the deterministic 20-patient generator with authored expectations. The final verification must include browser workflows, screenshots and visual inspection. Commit locally after each part and keep this revision local as requested.
+
+Part 2 is implemented. Screening audits now store ordered, timestamped events emitted by the actual pipeline. The job endpoint supports an after-sequence cursor. GET /api/runs/{run_id}/replay returns the recorded events and an explicit recorded-run label without provider calls. GET /api/patients/{patient_id}/summary exposes the visible document timeline, sourced facts and conflict/stale/unit issues. Replay study sources are frozen in the run audit.
+
+Part 2 verification passed 16 pytest cases, regenerated OpenAPI/TypeScript contracts and npm run build. One first test pass encountered a transient Windows atomic file replacement permission error in the existing storage helper. The repeat passed. Parts 3 and 4 and final browser verification remain.

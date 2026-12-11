@@ -19,8 +19,9 @@ from src.planner import LOOKUPS, missing_worklist
 from src.scenarios import confirmed_lookups, demo_projection, demo_sources, registry_recheck, treatment_conflict
 from src.screening import record_review, screen
 from src.web.contracts import (
-    Job, Metrics, Recheck, Replay, ReplayRequest, Review, ReviewRequest, ScreenRequest, Started, Workspace,
+    PatientSummary, SavedReplay, Job, Metrics, Recheck, Replay, ReplayRequest, Review, ReviewRequest, ScreenRequest, Started, Workspace,
 )
+from src.web.patient_summary import summarize_patient
 from src.web.presentation import all_studies, patient_view, patients, preview_cards, provider, snapshot, trial_card
 
 app = FastAPI(title="TrialBridge coordinator API", version="1.0.0")
@@ -90,8 +91,13 @@ def execute_screen(identifier: str, request: ScreenRequest, incoming: dict) -> N
             studies = pack["groups"][incoming["condition"]]
             sid = pack["snapshot_id"]
         update_job(identifier, step="Rank", total=min(len(studies), request.count))
+        def record_event(event):
+            with job_lock:
+                jobs[identifier]["events"].append(event)
+                jobs[identifier]["run_id"] = event["run_id"]
         report = screen(visible_chart(incoming), studies, sid, settings, request.count,
-                        progress=lambda step, i, total: update_job(identifier, step=step, current=i, total=total))
+                        progress=lambda step, i, total: update_job(identifier, step=step, current=i, total=total),
+                        event_sink=record_event)
         indexed = {entry["nct_id"]: entry for entry in studies}
         update_job(identifier, state="complete", step="Shortlist", current=len(report["results"]),
                    run_id=report["run_id"], elapsed=report["pipeline_seconds"],
@@ -110,17 +116,37 @@ def start_screen(request: ScreenRequest):
     incoming = person(request.patient_id)
     identifier = str(uuid4())
     with job_lock:
-        jobs[identifier] = {"state": "running", "step": "Retrieve", "total": 0, "current": 0}
+        jobs[identifier] = {"state": "running", "step": "Retrieve", "total": 0, "current": 0, "events": []}
     workers.submit(execute_screen, identifier, request, incoming)
     return {"job_id": identifier}
 
 @app.get("/api/screen/{job_id}", response_model=Job)
-def get_screen(job_id: UUID):
+def get_screen(job_id: UUID, after: int = 0):
     with job_lock:
         row = jobs.get(str(job_id))
         if row is None:
             raise HTTPException(404, "Screening job not found")
-        return row.copy()
+        if after < 0:
+            raise HTTPException(422,"Event cursor must be nonnegative")
+        return {**row,"events":[e for e in row["events"] if e["sequence"] > after]}
+
+@app.get("/api/patients/{patient_id}/summary",response_model=PatientSummary)
+def patient_summary(patient_id: str):
+    p = person(patient_id)
+    return summarize_patient(p,len(snapshot()["groups"][p["condition"]]))
+
+@app.get("/api/runs/{run_id}/replay",response_model=SavedReplay)
+def replay_run(run_id: UUID):
+    run = stored_run(run_id)
+    if "events" not in run:
+        raise HTTPException(409,"This older run has no recorded event log. Start a new screening.")
+    # Run metadata is frozen in the audit. Replaying never invokes providers.
+    studies = run.get("trial_sources",all_studies())
+    trials = [trial_card(row,studies[row["nct_id"]]) for row in run["results"] if row["nct_id"] in studies]
+    return {"run_id":run["run_id"],"created_at":run["created_at"],
+            "label":f"Replay of run {run['run_id']} recorded {run['created_at']}",
+            "events":run["events"],"trials":trials,"worklist":missing_worklist(run["results"])}
+
 
 @app.get("/api/reviews", response_model=list[Review])
 def get_reviews(patient_id: str = "P-001"):
