@@ -52,6 +52,7 @@ class Check:
     missing_fields: list[str] = field(default_factory=list)
     method: str = "unresolved"
     evidence_rejected: bool = False
+    category: str = "chart"
 
 @dataclass(frozen=True)
 class Comparison:
@@ -210,6 +211,7 @@ def exact_requirements(quote: str) -> list[Comparison]:
     return []
 
 def trial_verdict(checks: list[Check]) -> str:
+    checks = [c for c in checks if c.category == "chart"]
     if any(check.result == NOT_MET and check.scope == "global" for check in checks):
         return OUT
     if checks and all(check.result == MET and check.scope == "global" for check in checks):

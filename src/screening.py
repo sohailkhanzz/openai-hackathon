@@ -6,6 +6,7 @@ import re
 from time import perf_counter
 from uuid import uuid4
 
+from src.classification import classify
 from src.config import Settings
 from src.explanations import why_status
 from src.keyfit import ALTERNATIVE, age_metadata, SCOPED, chart_signals, context_signals, documented_check, gaps, key_check, rank_key, ranking
@@ -16,7 +17,7 @@ from src.llm.cache import CachedLLM, PROMPT_VERSION, write_json
 from src.llm.factory import make_provider
 from src.rules import (
     Check, FIELDS, JudgmentBatch, MET, NEEDS, NOT_MET, ParseBatch, READY,
-    UNKNOWN, compare, exact_comparison, exact_requirements, logic, source_spans, trial_verdict,
+    UNKNOWN, HEADER, compare, exact_comparison, exact_requirements, logic, source_spans, trial_verdict,
     verified_facts, verifies,
 )
 
@@ -128,13 +129,18 @@ def _model_plans(llm: CachedLLM, trial: dict, spans: list[dict]) -> tuple[dict, 
 
 def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanker) -> dict:
     spans = source_spans(trial["criteria"])
-    parsed, errors = _model_plans(llm, trial, spans)
+    parsed, errors = _model_plans(llm, trial, [s for s in spans if classify(s["quote"]) == "chart"])
     checks, queue, selected = {}, [], {}
     scoped_record = bool(SCOPED.search(trial["criteria"]))
     facts = chart_signals(chart)
     signals = context_signals(trial,facts)
     for span in spans:
         sid = span["source_id"]
+        category = classify(span["quote"])
+        if category != "chart":
+            checks[sid] = Check(sid, span["quote"], category=category,
+                                reason="Confirmed later at the screening visit." if category == "visit" else "Registry context retained for review.")
+            continue
         plan = parsed.get(sid)
         globally_safe = (plan is not None and plan.scope == "global") or (
             not scoped_record and plan is None and span["section"] in {"inclusion","exclusion"}
@@ -205,6 +211,8 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
             demo.evidence_rejected = True
             demo.reason = "Verifier demonstration: proposed quote not found in chart, so the claim was suppressed."
     for c in rows:
+        if c.category != "chart":
+            continue
         if c.result == UNKNOWN and not c.missing_fields:
             c.missing_fields = gaps(c.quote)
         if c.result != UNKNOWN and (not verifies(c.quote,trial["criteria"]) or not c.patient_sources or
@@ -212,6 +220,8 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
             c.result, c.method, c.evidence_rejected = UNKNOWN, "unresolved", True
             c.reason, c.missing_fields = "The source pair failed exact verification.", gaps(c.quote)
     rows.extend(age_metadata(trial,chart))
+    for index, quote in enumerate((line.strip() for line in trial["criteria"].splitlines() if HEADER.fullmatch(line.strip())),1):
+        rows.append(Check(f"H{index:03}",quote,category="administrative",reason="Registry section heading."))
     verdict = trial_verdict(rows)
     return {"nct_id": trial["nct_id"], "title": trial["title"], "url": trial["url"],
             "trial_hash": trial["hash"], "status": trial["status"],

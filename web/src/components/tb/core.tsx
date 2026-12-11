@@ -11,9 +11,9 @@ const status = {
   MET: { label: 'Met', type: 'met', icon: Check },
   NOT_MET: { label: 'Not met', type: 'fail', icon: X },
   UNKNOWN: { label: 'Unknown', type: 'unknown', icon: CircleHelp },
-  CRITERIA_MET_FOR_REVIEW: { label: 'Criteria met for review', type: 'met', icon: Check },
+  CRITERIA_MET_FOR_REVIEW: { label: 'Ready for review', type: 'met', icon: Check },
   CRITERION_NOT_MET: { label: 'Screened out', type: 'fail', icon: ClipboardCheck },
-  NEEDS_INFO: { label: 'Needs info', type: 'unknown', icon: CircleHelp },
+  NEEDS_INFO: { label: 'Needs information', type: 'unknown', icon: CircleHelp },
   Verified: { label: 'Verified in source', type: 'clinical', icon: ShieldCheck },
   Removed: { label: 'Removed: not found in source', type: 'neutral', icon: X },
 };
@@ -88,7 +88,7 @@ export function EvidenceQuote({ id, quote, check }: { id: string; quote: string;
 export function TrialCard({ trial, index, active, open }: {
   trial: Trial; index: number; active: boolean; open: () => void;
 }) {
-  const rows = trial.criteria;
+  const rows = trial.criteria.filter(c=>c.category==='chart');
   const counts = (kind: Criterion['status']) => rows.filter(row => row.status === kind).length;
   const reduced = useReducedMotion();
   return <motion.article className={`card trial-card ${active ? 'card-selected' : ''}`}
@@ -106,7 +106,7 @@ export function TrialCard({ trial, index, active, open }: {
     </div>
     <div className="stack-tight">
       <strong>{trial.summary.text}</strong>
-      <span className="small" tabIndex={0} title={`Rank tier ${trial.score.tier+1} · ${trial.score.key_fit_met} key fit checks met · ${trial.score.blocking_facts.length} blocking categories · ${trial.score.resolved}/${trial.score.total} resolved`}>{trial.score.resolved} of {trial.score.total} checks resolved</span>
+      <span className="small" tabIndex={0} title={`Rank tier ${trial.score.tier+1} · ${trial.score.key_fit_met} key fit checks met · ${trial.score.blocking_facts.length} blocking categories · ${trial.score.resolved}/${trial.score.total} resolved`}>{'Checked from chart: '}{trial.score.resolved} of {trial.score.total} · {trial.criteria.filter(c=>c.category==='visit').length} confirmed later at visit</span>
       <EligibilityRibbon rows={rows} />
       <div className="row spread small muted">
         <span className="row wrap"><i className="swatch-dot met"/> {counts('MET')} met <i className="swatch-dot fail"/> {counts('NOT_MET')} not met <i className="swatch-dot unknown"/> {counts('UNKNOWN')} open</span>

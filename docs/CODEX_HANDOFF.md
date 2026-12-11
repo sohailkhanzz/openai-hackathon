@@ -51,3 +51,11 @@ Reviewer sheets are tracked. Automated measurement tests use temporary copies. T
 ## Share changes
 
 Inspect `git status` and the staged diff, run relevant checks, commit with a clear message and push when the user requests it. Fetch the remote before integrating teammates' commits. Preserve their work when resolving conflicts. The submission ZIP command is `python -m scripts.package_submission --team "Your Team"` and requires actual OpenAI evidence tied to the frozen snapshot.
+
+## Judge journey revision checkpoint
+
+Part 1 is implemented. Criteria have chart, visit and administrative categories. Only chart checks affect verdicts, ranking, worklists and resolved counts. Mixed clinical/visit lines remain chart checks. Trial detail retains deferred items in a collapsed group. Ranking uses tier, key fit, chart resolved share and distinct missing facts. API contracts include category and ranking reason.
+
+Part 1 verification passed 15 pytest cases and the frontend build. Source-line coverage remains 94 across ten patients after removing visit-only blockers. The per-patient count is in reports/fixture/rule_coverage.md. The main bundle size and TestClient deprecation warnings remain.
+
+Next requested parts are the real event log and patient summary, the six-step UI, and the deterministic 20-patient generator with authored expectations. The final verification must include browser workflows, screenshots and visual inspection. Commit locally after each part and keep this revision local as requested.

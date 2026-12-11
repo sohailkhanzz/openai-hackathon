@@ -120,6 +120,8 @@ def evaluate(snapshot: dict, settings: Settings, gold: Path, compare_retrieval: 
             nct = row["nct_id"]
             predictions[(run["patient_id"], nct)] = row["verdict"]
             for check in row["checks"]:
+                if check.get("category","chart") != "chart":
+                    continue
                 lines += 1
                 rejected += int(check["evidence_rejected"])
                 if check["result"] == "UNKNOWN":

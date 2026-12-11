@@ -62,7 +62,7 @@ def missing_worklist(results: list[dict]) -> list[dict]:
     for trial in results:
         if trial["verdict"] != "NEEDS_INFO":
             continue
-        unknown = [check for check in trial["checks"] if check["result"] == UNKNOWN]
+        unknown = [check for check in trial["checks"] if check["result"] == UNKNOWN and check.get("category", "chart") == "chart"]
         fields = {name for check in unknown for name in check["missing_fields"]}
         for field in fields:
             work[field]["trials"].add(trial["nct_id"])

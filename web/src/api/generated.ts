@@ -260,6 +260,12 @@ export interface components {
         };
         /** Criterion */
         Criterion: {
+            /**
+             * Category
+             * @default chart
+             * @enum {string}
+             */
+            category: "chart" | "visit" | "administrative";
             /** Id */
             id: string;
             /** Type */
@@ -695,6 +701,8 @@ export interface components {
         };
         /** Trial */
         Trial: {
+            /** Ranking Reason */
+            ranking_reason: string;
             score: components["schemas"]["RankScore"];
             summary: components["schemas"]["Explanation"];
             /** Key Fit */

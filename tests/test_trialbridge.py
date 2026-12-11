@@ -111,7 +111,8 @@ def test_frozen_key_fit_and_strong_candidate():
                for e in c["evidence"]) for c in target["criteria"] if c["status"]!=UNKNOWN)
     best = preview_cards("P-005")[0]
     assert best["id"]=="NCT05770687" and best["verdict"]=="CRITERIA_MET_FOR_REVIEW"
-    assert len(best["criteria"])==7 and all(c["verified"] and c["evidence"] for c in best["criteria"])
+    chart_checks=[c for c in best["criteria"] if c["category"]=="chart"]
+    assert len(chart_checks)==7 and all(c["verified"] and c["evidence"] for c in chart_checks)
     assert all(8<=len(p["documents"])<=15 for p in patients().values())
 
 def test_unknown_or_scoped_biomarker_is_never_negative():
@@ -191,3 +192,17 @@ def test_measurement_routes_and_paired_timer(tmp_path,monkeypatch):
     metrics=client.get("/api/metrics").json()
     assert metrics["manual_seconds"]>0 and metrics["assisted_seconds"]>0
     assert metrics["scores"][3]["n"]==1 and metrics["errors"][0]["category"]=="scope"
+
+def test_visit_classifier_and_mixed_clinical_predicates():
+    from src.classification import classify
+    from src.planner import missing_worklist
+    from src.keyfit import ranking
+    for quote in ("Written informed consent.","Willing to comply with study procedures.","Ability to swallow capsules.","Contraception agreement.","Investigator judgment."):
+        assert classify(quote)=="visit",quote
+    assert classify("Willing to sign informed consent and ECOG ≤ 1")=="chart"
+    assert classify("Note: the following definitions apply")=="administrative"
+    clinical=Check("C001","Age ≥ 18 years","global",MET)
+    visit=Check("C002","Written informed consent.",category="visit")
+    assert trial_verdict([clinical,visit])=="CRITERIA_MET_FOR_REVIEW"
+    assert ranking(NEEDS,[clinical],[])==ranking(NEEDS,[clinical,visit],[])
+    assert missing_worklist([{"nct_id":"test","verdict":NEEDS,"checks":[{"result":UNKNOWN,"category":"visit","missing_fields":["consent"],"scope":"global"}]}])==[]

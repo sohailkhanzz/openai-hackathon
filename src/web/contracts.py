@@ -9,6 +9,7 @@ class Excerpt(BaseModel):
     date: str | None
 
 class Criterion(BaseModel):
+    category: Literal["chart","visit","administrative"] = "chart"
     id: str
     type: str
     scope: str
@@ -47,6 +48,7 @@ class Document(BaseModel):
     text: str
 
 class Trial(BaseModel):
+    ranking_reason: str
     score: RankScore
     summary: Explanation
     key_fit: list[Fit]

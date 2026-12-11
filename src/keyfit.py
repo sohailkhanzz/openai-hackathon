@@ -161,11 +161,18 @@ def gaps(quote):
     return [key for key,pattern in GAPS.items() if re.search(pattern,quote,re.I)] or ["registry_review"]
 
 def ranking(verdict, checks, signals):
+    checks = [c for c in checks if c.category == "chart"]
     blocking = sorted({f for c in checks if c.result == UNKNOWN for f in c.missing_fields})
     return {"tier": {READY:0,NEEDS:1}.get(verdict,2),
             "key_fit_met":len({s["field"] for s in signals if s["result"] == MET}),
             "blocking_facts":blocking, "resolved":sum(c.result != UNKNOWN for c in checks), "total":len(checks)}
 
+def ranking_reason(score):
+    status = {0:"ready for review",1:"needs information",2:"screened out"}[score["tier"]]
+    return (f"Grouped as {status}, then ordered by {score['key_fit_met']} key-fit matches, "
+            f"{score['resolved']} of {score['total']} chart checks answered and "
+            f"{len(score['blocking_facts'])} things to confirm.")
+
 def rank_key(row):
     s = row["score"]
-    return (s["tier"], -s["key_fit_met"], len(s["blocking_facts"]), -s["resolved"]/max(1,s["total"]),row["nct_id"])
+    return (s["tier"], -s["key_fit_met"], -s["resolved"]/max(1,s["total"]), len(s["blocking_facts"]),row["nct_id"])

@@ -2,7 +2,7 @@
 from collections import defaultdict
 from functools import lru_cache
 
-from src.keyfit import rank_key
+from src.keyfit import rank_key, ranking_reason
 from src.config import ROOT, Settings
 from src.data.ctgov_client import load_snapshot
 from src.data.patients import load_patients, visible_chart
@@ -32,10 +32,10 @@ def trial_card(row: dict, trial: dict) -> dict:
     spans = {span["source_id"]: span for span in source_spans(trial["criteria"])}
     return {"id": row["nct_id"], "title": row["title"], "url": row["url"], "status": row["status"],
             "verdict": row["verdict"], "phase": trial.get("phase", []), "conditions": trial.get("conditions", []),
-            "score":row["score"], "key_fit":row["key_fit"], "summary":row["summary"], "registry_text":trial["criteria"],
+            "score":row["score"], "ranking_reason":ranking_reason(row["score"]), "key_fit":row["key_fit"], "summary":row["summary"], "registry_text":trial["criteria"],
             "errors": row["errors"], "criteria": [
                 {"id": check["source_id"], "type": spans.get(check["source_id"], {}).get("section", "unclear"),
-                 "scope": check["scope"], "quote": check["quote"], "status": check["result"],
+                 "category":check.get("category","chart"), "scope": check["scope"], "quote": check["quote"], "status": check["result"],
                  "method": check["method"], "reason": check["reason"], "evidence": check["patient_sources"],
                  "missing_fields": check["missing_fields"], "verified": verifies(check["quote"], trial.get(check["source_id"],trial["criteria"]) or ""),
                  "rejected": check["evidence_rejected"]}

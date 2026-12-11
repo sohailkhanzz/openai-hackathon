@@ -72,7 +72,7 @@ def measure():
     for pid in patients():
         cards = preview_cards(pid)
         after = {(t["id"],c["id"]) for t in cards for c in t["criteria"]
-                 if c["id"].startswith("C") and c["status"] != "UNKNOWN" and c["verified"] and c["evidence"]}
+                 if c["category"] == "chart" and c["id"].startswith("C") and c["status"] != "UNKNOWN" and c["verified"] and c["evidence"]}
         before = {tuple(pair) for pair in BASELINE[pid]}
         measurements.append({"patient":pid,"before":len(before),"after":len(after),
                              "newly_resolved":len(after-before),"now_open":len(before-after)})

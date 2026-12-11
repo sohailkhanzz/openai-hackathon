@@ -19,7 +19,8 @@ export function CriterionTable({ rows, active, choose, trial, patient }: {
 }) {
   const [sort, setSort] = useState<SortingState>([]);
   const [filter, setFilter] = useState('all');
-  const data = useMemo(() => filter === 'all' ? rows : rows.filter(row => row.status === filter), [rows, filter]);
+  const chartRows = useMemo(()=>rows.filter(r=>r.category==='chart'),[rows]);
+  const data = useMemo(() => filter === 'all' ? chartRows : chartRows.filter(row => row.status === filter), [chartRows, filter]);
   const columns = useMemo<ColumnDef<Criterion>[]>(() => [
     { accessorKey: 'type', header: 'Type', cell: ({ row }) => <span className={`tag ${row.original.type === 'inclusion' ? 'tag-clinical' : ''}`}>{fieldName(row.original.type)}</span> },
     { accessorKey: 'quote', header: 'Criterion', cell: ({ row }) => <button type="button" className="table-rule" onClick={() => choose(row.original.id)}>
@@ -63,6 +64,7 @@ export function CriterionTable({ rows, active, choose, trial, patient }: {
       </table>
       {!data.length && <p className="empty muted">No criteria match this filter.</p>}
     </div>
+    <details className="card"><summary>Confirmed later at the screening visit · {rows.filter(r=>r.category!=='chart').length} items</summary><p className="small muted">Visit confirmations and registry context are retained for coordinator review.</p>{rows.filter(r=>r.category!=='chart').map(r=><p key={r.id}><span title={r.id}>{criterionName(r.id)}</span> · {r.quote}</p>)}</details>
   </section>;
 }
 
@@ -98,15 +100,15 @@ export function TrialDetail({ trial, patient, aiAvailable, back, submit }: {
       <div className="detail-head"><div className="stack-tight">
         <div className="row wrap"><span className="mono muted">{trial.id}</span><Badge value={trial.verdict} /></div>
         <h1 className="detail-title">{trial.title}</h1>
-        <p className="small muted">{trial.criteria.filter(row => row.status === 'MET').length} of {trial.criteria.length} criteria met in this pre-screen</p>
+        <p className="small muted">Checked from chart: {trial.score.resolved} of {trial.score.total} · {trial.criteria.filter(c=>c.category==='visit').length} confirmed later at visit</p>
       </div></div>
-      <EligibilityRibbon rows={trial.criteria} active={selected} select={setSelected} />
+      <EligibilityRibbon rows={trial.criteria.filter(c=>c.category==='chart')} active={selected} select={setSelected} />
     </section>
     <section className="card stack-tight" id="decision-path"><h2>Decision path</h2><strong>{trial.summary.text}</strong>
       <p>One verified global failure screens the study out. When all checks are met, it is ready for review. Every other case needs information.</p>
       <div className="row wrap">{trial.summary.source_ids.map(id=><Button key={id} title={id} onClick={()=>setSelected(id)}>{criterionName(id)}</Button>)}</div>
-      <span className="small">{trial.criteria.filter(c=>c.method==='deterministic'&&c.status!=='UNKNOWN').length} by Rule · {trial.criteria.filter(c=>c.method==='structured_model'&&c.status!=='UNKNOWN').length} by AI · {trial.score.total-trial.score.resolved} unresolved</span>
-      <details><summary>Key fit and ranking</summary>{trial.key_fit.map((s,i)=><p key={i}><strong>{fieldName(s.field)}</strong> · {s.result} · Registry “{s.registry_quote}” · Chart “{s.evidence[0]?.quote}”</p>)}</details>
+      <span className="small">{trial.criteria.filter(c=>c.method==='deterministic'&&c.status!=='UNKNOWN').length} by Rule · {trial.criteria.filter(c=>c.method==='structured_model'&&c.status!=='UNKNOWN').length} by AI · {trial.score.total-trial.score.resolved} unresolved chart checks</span>
+      <details><summary>Key fit and ranking</summary><p>{trial.ranking_reason}</p>{trial.key_fit.map((s,i)=><p key={i}><strong>{fieldName(s.field)}</strong> · {s.result} · Registry “{s.registry_quote}” · Chart “{s.evidence[0]?.quote}”</p>)}</details>
       <span title={!aiAvailable?'Add a configured provider key to compare checks.':'Compare this frozen study with a model-assisted run.'} tabIndex={0}><Button disabled={!aiAvailable||comparing} aria-pressed={Boolean(comparison)} onClick={()=>void compare()}>AI contribution</Button></span>
       {compareMessage&&<p role="alert">{compareMessage}</p>}{comparison&&<div>{comparison.assisted.criteria.map(c=><p key={c.id}>{criterionName(c.id)} · Rules {comparison.rules.criteria.find(r=>r.id===c.id)?.status} · {comparison.provider} {c.status}</p>)}</div>}
     </section>

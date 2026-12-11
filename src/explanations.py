@@ -11,6 +11,7 @@ class CitationProvider(Protocol):
     def generate(self, system, data, schema): ...
 
 def why_status(verdict, rows, provider: CitationProvider | None = None):
+    rows = [c for c in rows if c.category == "chart"]
     needed = NOT_MET if verdict == OUT else MET if verdict == READY else UNKNOWN
     candidates = {c.source_id:c for c in rows if c.result == needed}
     ids = list(candidates)[:3]
@@ -25,8 +26,8 @@ def why_status(verdict, rows, provider: CitationProvider | None = None):
     if verdict == OUT:
         reason = candidates[ids[0]].reason
     elif verdict == READY:
-        reason = "Every recorded global requirement has supporting evidence. Ready for coordinator review."
+        reason = f"Ready for coordinator review: all {len(rows)} chart checks met."
     else:
         fields = {f for c in candidates.values() for f in c.missing_fields}
-        reason = f"Open review needs {len(fields)} distinct fact or interpretation categories."
+        reason = f"Worth reviewing: {len(fields)} things to confirm."
     return {"text":reason,"source_ids":ids}

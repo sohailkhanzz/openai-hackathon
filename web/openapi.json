@@ -612,6 +612,16 @@
       },
       "Criterion": {
         "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "chart",
+              "visit",
+              "administrative"
+            ],
+            "title": "Category",
+            "default": "chart"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -1832,6 +1842,10 @@
       },
       "Trial": {
         "properties": {
+          "ranking_reason": {
+            "type": "string",
+            "title": "Ranking Reason"
+          },
           "score": {
             "$ref": "#/components/schemas/RankScore"
           },
@@ -1900,6 +1914,7 @@
         },
         "type": "object",
         "required": [
+          "ranking_reason",
           "score",
           "summary",
           "key_fit",
