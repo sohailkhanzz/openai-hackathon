@@ -63,17 +63,17 @@ def review_view(record: dict) -> dict:
             "comment": record["comment"], "created_at": record["created_at"]}
 
 @app.get("/api/workspace", response_model=Workspace)
-def get_workspace(patient_id: str = "P-001"):
+def get_workspace(patient_id: str = "P-001", include_preview: bool = True):
     current = person(patient_id)
     data = snapshot()
     return {"patients": [{"id": p["patient_id"], "condition": p["condition"]} for p in patients().values()],
             "patient": patient_view(current), "provider": provider(Settings.load()),
             "captured_at": data["captured_at"], "snapshot_id": data["snapshot_id"],
-            "trials": preview_cards(patient_id), "preview": True,
+            "trials": preview_cards(patient_id) if include_preview else [], "preview": include_preview,
             "ai_available": bool((Settings.load().llm_provider == "openai" and os.getenv("OPENAI_API_KEY")) or
                                  (Settings.load().llm_provider == "gemini" and os.getenv("GEMINI"))),
             "worklist": missing_worklist([{"nct_id":t["id"],"verdict":t["verdict"],"checks":[
-                {**c,"result":c["status"]} for c in t["criteria"]]} for t in preview_cards(patient_id)])}
+                {**c,"result":c["status"]} for c in t["criteria"]]} for t in preview_cards(patient_id)]) if include_preview else []}
 
 def update_job(identifier: str, **updates) -> None:
     with job_lock:
@@ -230,7 +230,14 @@ def overview():
     report_path = ROOT/"reports/fixture/kpi_report.json"
     if any(path.stat().st_mtime_ns > report_path.stat().st_mtime_ns for path in measurement.GOLD.glob("*.csv")):
         scores = {row["name"]:{key:row[key] for key in ("value","n","unit")} for row in get_metrics()["scores"]}
-    return {"scores":scores,"snapshot_id":report["snapshot_id"],"provider":report["provider"]}
+    example = next(t for t in preview_cards("P-001") if t["id"] == "NCT07455188")
+    decisive = next(c for c in example["criteria"] if c["status"] == "NOT_MET")
+    return {"scores":scores,"snapshot_id":report["snapshot_id"],"provider":report["provider"],
+            "example":{"trial_id":example["id"],"registry_quote":decisive["quote"],
+                       "chart_quote":decisive["evidence"][0]["quote"],
+                       "doc_id":decisive["evidence"][0]["doc_id"],"verified":decisive["verified"],
+                       "result":example["verdict"]}}
+
 
 @app.get("/api/comparison/{patient_id}/{trial_id}")
 def comparison(patient_id: str, trial_id: str):

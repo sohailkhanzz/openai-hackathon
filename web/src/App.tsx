@@ -15,6 +15,7 @@ import { RegistryRecheck, ReviewTimeline } from './components/tb/Audit';
 import { Design } from './components/tb/Design';
 import { Printable } from './components/tb/Printable';
 
+import {Journey,JourneySteps} from './components/tb/Journey';
 import { Overview } from './components/tb/Overview';
 import { Measurement } from './components/tb/Measurement';
 const sections = [
@@ -49,6 +50,7 @@ export function App() {
   const [fixture,setFixture] = useState(true);
   const [filter,setFilter]=useState('');
   const [tour,setTour]=useState(-1);
+  const [journeyStep,setJourneyStep]=useState(1);
   const [job,setJob] = useState<Job>();
   const [jobId,setJobId] = useState('');
   const [working,setWorking] = useState(false);
@@ -75,7 +77,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    void api.GET('/api/workspace', { params: { query: { patient_id:patient } }, signal:controller.signal })
+    void api.GET('/api/workspace', { params: { query: { patient_id:patient, include_preview:false } }, signal:controller.signal })
       .then(({data,error})=>{ if (!controller.signal.aborted) setWorkspace(unwrap(data,error,'The screening workspace could not load')); })
       .catch((reason:Error)=>{ if (!controller.signal.aborted) setError(reason.message); });
     return () => controller.abort();
@@ -104,22 +106,23 @@ export function App() {
   }, [jobId]);
 
   const usable = workspace?.patient.id === patient ? workspace : undefined;
-  const trials = (job?.state === 'complete' ? job.trials : usable?.trials) ?? [];
+  const trials = (job?.state === 'complete' ? job.trials : []) ?? [];
   const currentTrial = trials.find(trial => trial.id===selected) ?? trials[0];
 
   const filtered = filter ? trials.filter(t=>t.verdict==='NEEDS_INFO'&&t.score.blocking_facts.includes(filter)) : trials;
   const tourSteps=[
-    ['workspace','Review the ranked P-001 shortlist.',''],
-    ['evidence','This trial requires HER2-positive disease. The chart records HER2-negative.','decision-path'],
-    ['evidence','Read the exact registry and chart excerpts side by side.','source-pair'],
-    ['evidence','An intentionally inexact fixture quote is suppressed.','suppression'],
-    ['planner','Two oncology notes disagree. Reveal and confirm the medication record.','planner-conflict'],
-    ['evidence','The coordinator can record a decision and a reason.','review-action'],
-    ['metrics','See measured results and which KPIs need human review.','']
+    ['workspace','Choose P-001 to investigate two notes about the same treatment.',''],
+    ['workspace','Read the dated records and their highlighted facts.','patient-timeline'],
+    ['workspace','Start a real screening. Pause the received events to explain a check.','screening-events'],
+    ['workspace','Review the ranked studies, their evidence and what is still needed.','trial-shortlist'],
+    ['planner','Find the record that resolves the treatment-history conflict.','planner-conflict'],
+    ['evidence','Inspect the source pair, then record the coordinator decision.','review-action']
   ] as const;
   function goTour(i:number) {
     const step=tourSteps[i];if(!step){setTour(-1);return;}
-    if(i===0){if(patient!=='P-001')changePatient('P-001');setJob(undefined);setJobId('');setFixture(true);setFilter('');setExpanded(true);}
+    if(i===0){if(patient!=='P-001')changePatient('P-001');setJob(undefined);setJobId('');setFixture(true);setFilter('');}
+    if(i<4)setJourneyStep(i+1);
+    if(i===2&&!job)void start();
     setSelected('NCT07455188');setTour(i);navigate(step[0]);
   }
   useEffect(()=>{const anchor=tourSteps[tour]?.[2];if(!anchor)return;
@@ -127,6 +130,7 @@ export function App() {
     return ()=>clearInterval(timer);
   },[tour]);
   function navigate(page:View) {
+    if(page==='planner')setJourneyStep(5);
     if(isDesign) { window.location.assign(page==='overview' ? '/' : `/?view=${page}`); return; }
     setView(page); setCommands(false);
     const next = new URL(window.location.href);
@@ -134,9 +138,9 @@ export function App() {
     window.history.replaceState(null,'',next);
     window.scrollTo({top:0});
   }
-  function open(trial:Trial) { setSelected(trial.id); navigate('evidence'); }
+  function open(trial:Trial) { setJourneyStep(6);setSelected(trial.id); navigate('evidence'); }
   function changePatient(value:string) {
-    setFilter('');setPatient(value); setExpanded(false); setWorkspace(undefined); setJob(undefined); setJobId(''); setSelected(''); setError('');
+    setJourneyStep(2);setFilter('');setPatient(value); setExpanded(false); setWorkspace(undefined); setJob(undefined); setJobId(''); setSelected(''); setError('');
   }
   async function start() {
     setJob(undefined); setError(''); setWorking(true);
@@ -165,16 +169,17 @@ export function App() {
     <div className="shell">
       <aside className="rail">
         <a className="brand" href="/" aria-label="TrialBridge home"><span className="brand-icon"><BrandMark /></span>TrialBridge</a>
-        <div className="stack-tight"><span className="eyebrow">Workspace</span><nav aria-label="Workspace">
-          {sections.map(item=><button className="nav-btn" type="button" key={item.id}
-            aria-current={!isDesign&&view===item.id?'page':undefined} onClick={()=>{setTour(-1);navigate(item.id)}}>
-            <item.icon size={16} strokeWidth={1.5} aria-hidden="true" />{item.name}
-          </button>)}
-        </nav></div>
+        <nav className="stack" aria-label="Workspace">{[
+          {name:'Demo',ids:['overview','workspace','evidence','planner']},
+          {name:'Evaluation',ids:['metrics','reviewer','timed']},
+          {name:'Records',ids:['audit','registry']}
+        ].map(group=><div className="stack-tight" key={group.name}><span className="eyebrow">{group.name}</span>
+          {group.ids.map(id=>{const item=sections.find(s=>s.id===id)!;return <button className="nav-btn" type="button" key={id} aria-current={!isDesign&&view===id?'page':undefined} onClick={()=>{setTour(-1);navigate(item.id)}}><item.icon size={16} strokeWidth={1.5} aria-hidden="true"/>{item.name}</button>})}
+        </div>)}</nav>
         <div className="rail-fill" />
         <div className="rail-bottom secondary-chrome">
           <Button tone="ghost" className="rail-action" onClick={()=>setAbout(true)}><CircleHelp size={16} strokeWidth={1.5} aria-hidden="true" />About TrialBridge</Button>
-          {import.meta.env.DEV&&<a className="nav-btn" href="/design" aria-current={isDesign?'page':undefined}>Design system</a>}
+
         </div>
       </aside>
       <div className="main">
@@ -196,44 +201,21 @@ export function App() {
           {usable && <>
             {!isDesign&&<TrustStrip workspace={usable} job={job} />}
             {isDesign ? <Design workspace={usable} /> : <>
-              {tour>=0&&<aside className="card tour row spread wrap" aria-label="Guided tour"><div><strong>Guided demo · {tour+1} of {tourSteps.length}</strong><p>{tourSteps[tour]?.[1]}</p></div><div className="row"><Button onClick={()=>setTour(-1)}>Skip tour</Button><Button tone="primary" onClick={()=>goTour(tour+1)}>{tour===tourSteps.length-1?'Finish tour':'Next step'}</Button></div></aside>}
+              {tour>=0&&<aside className="card tour row spread wrap" aria-label="Guided tour"><div><strong>Guided demo · {tour+1} of {tourSteps.length}</strong><p>{tourSteps[tour]?.[1]}</p></div><div className="row"><Button onClick={()=>setTour(-1)}>Skip tour</Button><Button tone="primary" disabled={working} onClick={()=>goTour(tour+1)}>{tour===tourSteps.length-1?'Finish tour':'Next step'}</Button></div></aside>}
               {view==='overview'&&<Overview start={()=>goTour(0)}/>}
               {(view==='reviewer'||view==='timed')&&<Measurement key={view} timed={view==='timed'} patient={patient}/>}
-              {view === 'workspace' && <>
-                <section className="hero">
-                  <div className="hero-copy"><span className="eyebrow">Coordinator workspace</span><h1>Patient screening</h1><p>Assess recruiting trials against a synthetic chart.</p></div>
-                  <div className="row wrap"><Button onClick={()=>window.print()}><Printer size={16} strokeWidth={1.5} aria-hidden="true" />Print report</Button>
-                    <Button tone="primary" disabled={working} onClick={()=>void start()}>
-                      {working?<span className="spinner" aria-hidden="true" />:<Activity size={16} strokeWidth={1.5} aria-hidden="true" />}Screen patient
-                    </Button></div>
-                </section>
-                <div className="controls row wrap">
-                  <label className="row small">Patient <select value={patient} disabled={working} onChange={event=>changePatient(event.target.value)}>
-                    {usable.patients.map(item=><option key={item.id} value={item.id}>{item.id} · {fieldName(item.condition)}</option>)}
-                  </select></label>
-                  <label className="row small">Trial source <select value={source} onChange={event=>setSource(event.target.value as typeof source)} disabled={working}>
-                    <option value="frozen">Frozen snapshot</option><option value="live">Live registry</option>
-                  </select></label>
-                  <label className="toggle row small"><input type="checkbox" checked={fixture} onChange={event=>setFixture(event.target.checked)} disabled={working} />Rules only</label>
-                </div>
-                {working&&<PipelineStepper job={job} />}
-                {error&&<section className="error-panel row spread wrap" role="alert"><span>{error}</span><Button onClick={()=>void start()}>Retry</Button></section>}
-                <div className="grid-workspace">
-                  <section className="stack" aria-label="Trial shortlist">
-                    <div className="row spread wrap"><h2>Trial shortlist</h2><span className="tag">{trials.length} {job?.state==='complete'?'screened':'snapshot candidates'}</span></div>
-                    {job?.state !== 'complete'&&<p className="small muted">Rules-only preview from the frozen chart and registry. Open a study to inspect its evidence.</p>}
-                    {filter&&<p>Showing studies with {fieldName(filter)} <Button onClick={()=>setFilter('')}>Clear filter</Button></p>}
-                    {(expanded ? filtered : filtered.slice(0,4)).map((trial,index)=><TrialCard key={trial.id} trial={trial} active={selected===trial.id} index={index} open={()=>open(trial)} />)}
-                    {filtered.length>4&&<Button onClick={()=>setExpanded(value=>!value)}>{expanded ? 'Show first 4 trials' : `Show all ${filtered.length} trials`}</Button>}
-                    {trials.length===0&&<EmptyState title="No recruiting trials found" body="Try the frozen snapshot or select another synthetic chart." />}
-                  </section>
-                  <PatientPanel patient={usable.patient} showPlanner={()=>navigate('planner')} />
-                </div>
+              {view==='workspace'&&<>
+                <section className="hero"><div className="hero-copy"><span className="eyebrow">Synthetic chart · coordinator-led screening</span><h1>Patient screening</h1><p>Find which studies deserve a closer look and what information to collect next.</p></div></section>
+                <JourneySteps step={journeyStep}/>
+                <Journey workspace={usable} job={job} working={working} step={journeyStep} setStep={setJourneyStep}
+                  choose={changePatient} start={start} open={open} planner={()=>navigate('planner')} filter={filter} clearFilter={()=>setFilter('')}
+                  source={source} setSource={setSource} fixture={fixture} setFixture={setFixture} error={error}/>
               </>}
+              {(view==='evidence'||view==='planner')&&<JourneySteps step={view==='planner'?5:6}/>}
               {view === 'evidence' && (currentTrial
                 ? <TrialDetail key={currentTrial.id} trial={currentTrial} patient={usable.patient} aiAvailable={usable.ai_available&&source==='frozen'} back={()=>navigate('workspace')} submit={submit} />
                 : <EmptyState title="No study selected" body="Screen a patient and open an evidence card." action={<Button onClick={()=>navigate('workspace')}>Open screening</Button>} />)}
-              {view === 'planner' && <Planner rows={job?.state==='complete'?job.worklist??[]:usable.worklist} filter={field=>{setFilter(field);setExpanded(true);navigate('workspace')}} />}
+              {view === 'planner' && <Planner rows={job?.state==='complete'?job.worklist??[]:[]} filter={field=>{setFilter(field);setJourneyStep(4);navigate('workspace')}} />}
               {view === 'metrics' && <Suspense fallback={<div className="skeleton skeleton-panel" />}><Performance /></Suspense>}
               {view === 'audit' && <ReviewTimeline patient={patient} pulse={reviewPulse} job={job} />}
               {view === 'registry' && <RegistryRecheck key={patient} trials={trials} />}

@@ -21,7 +21,15 @@ def write_json(path: Path, value: object) -> None:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as tmp:
             tmp_path = Path(tmp.name)
             json.dump(value, tmp, ensure_ascii=False)
-        os.replace(tmp_path, path)
+        for attempt in range(5):
+            try:
+                os.replace(tmp_path, path)
+                break
+            except PermissionError:
+                # Windows scanners can briefly lock an otherwise writable destination.
+                if os.name != "nt" or attempt == 4:
+                    raise
+                sleep(0.025 * 2 ** attempt)
     finally:
         if tmp_path:
             tmp_path.unlink(missing_ok=True)

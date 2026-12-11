@@ -100,12 +100,11 @@ export function TrialCard({ trial, index, active, open }: {
           {trial.phase[0] && trial.phase[0] !== "NA" && <span className="tag">{fieldName(trial.phase[0])}</span>}
           <span className="tag tag-clinical">{fieldName(trial.status)}</span>
         </div>
-        <h3 className="clamp">{trial.title}</h3>
+        <h3>{trial.summary.text}</h3><p className="small muted">{trial.title}</p>
       </div>
       <div className="trial-status"><Badge value={trial.verdict} /></div>
     </div>
     <div className="stack-tight">
-      <strong>{trial.summary.text}</strong>
       <span className="small" tabIndex={0} title={`Rank tier ${trial.score.tier+1} · ${trial.score.key_fit_met} key fit checks met · ${trial.score.blocking_facts.length} blocking categories · ${trial.score.resolved}/${trial.score.total} resolved`}>{'Checked from chart: '}{trial.score.resolved} of {trial.score.total} · {trial.criteria.filter(c=>c.category==='visit').length} confirmed later at visit</span>
       <EligibilityRibbon rows={rows} />
       <div className="row spread small muted">
@@ -161,7 +160,7 @@ export function PatientPanel({ patient, showPlanner }: { patient: Patient; showP
 export function TrustStrip({ workspace, job }: { workspace: Workspace; job?: Job }) {
   const provider = job?.provider;
   return <div className="trust row wrap" aria-label="Screening provenance">
-    <span className="row"><span className={`dot ${provider?.temporary ? 'dot-unknown' : ''}`} />{provider?.name === 'openai' ? 'OpenAI' : provider?.temporary ? 'Gemini · Temporary provider' : 'Rules-only preview'}</span>
+    <span className="row"><span className={`dot ${provider?.temporary ? 'dot-unknown' : ''}`} />{provider?.name === 'openai' ? 'OpenAI' : provider?.temporary ? 'Gemini · Temporary provider' : 'Rules-only screening'}</span>
     <span className="row"><ShieldCheck size={14} strokeWidth={1.5} aria-hidden="true" />Evidence verifier on</span>
     <span className="row"><FlaskConical size={14} strokeWidth={1.5} aria-hidden="true" />Synthetic data</span>
     <span>Snapshot <span className="mono">{workspace.captured_at.slice(0,10)}</span></span>

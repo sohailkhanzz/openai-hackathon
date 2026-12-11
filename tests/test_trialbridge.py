@@ -150,7 +150,7 @@ def test_explanation_rejects_invented_source_ids():
         def generate(self,*args):
             return Citations(source_ids=["invented"])
     checks=[Check("C001","Exact line","global",NOT_MET,"Verified mismatch")]
-    assert why_status(OUT,checks,InvalidProvider())=={"text":"Verified mismatch","source_ids":["C001"]}
+    assert why_status(OUT,checks,InvalidProvider())=={"text":"Screened out: Verified mismatch","source_ids":["C001"]}
 
 def test_measurement_routes_and_paired_timer(tmp_path,monkeypatch):
     import csv,shutil
@@ -237,3 +237,28 @@ def test_recorded_events_replay_and_patient_summary(tmp_path,monkeypatch):
     r=client.get("/api/screen/11111111-1111-1111-1111-111111111111?after=2").json()
     assert r["events"][0]["sequence"]==3
     assert client.get("/api/screen/11111111-1111-1111-1111-111111111111?after=-1").status_code==422
+
+def test_workspace_can_load_without_precomputed_screening():
+    from fastapi.testclient import TestClient
+    from src.web.api import app
+    client=TestClient(app)
+    workspace=client.get("/api/workspace?include_preview=false").json()
+    assert not workspace["trials"] and not workspace["worklist"] and not workspace["preview"]
+    example=client.get("/api/overview").json()["example"]
+    assert example["result"]==OUT and example["verified"] and "HER2" in example["registry_quote"]
+
+def test_atomic_save_retries_transient_windows_lock(tmp_path,monkeypatch):
+    import os
+    from src.llm import cache
+    if os.name != "nt":
+        return
+    original=cache.os.replace
+    attempts=[]
+    def busy_once(source,target):
+        attempts.append(target)
+        if len(attempts)==1:
+            raise PermissionError("Transient test file lock")
+        return original(source,target)
+    monkeypatch.setattr(cache.os,"replace",busy_once)
+    cache.write_json(tmp_path/"audit.json",{"observed":True})
+    assert len(attempts)==2 and len(list(tmp_path.iterdir()))==1

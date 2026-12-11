@@ -230,6 +230,16 @@
               "default": "P-001",
               "title": "Patient Id"
             }
+          },
+          {
+            "name": "include_preview",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Preview"
+            }
           }
         ],
         "responses": {

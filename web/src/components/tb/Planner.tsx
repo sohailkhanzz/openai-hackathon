@@ -65,6 +65,7 @@ export function Planner({ rows, showSources,filter }: { rows: NonNullable<Job['w
       <span className="eyebrow">Coordinator worklist</span><h1>Missing information</h1><p>Find the chart evidence most likely to resolve an open check.</p>
     </div></section>
     <section className="card stack-tight"><h2>Evidence to verify</h2><PlannerBars rows={rows} filter={filter} /></section>
+    <p>Two notes disagree about whether a past treatment was for early or advanced cancer. That changes the answer for two selected trial checks. Here is the record to check first, and why.</p>
     <section className="stack" aria-busy={loading}>
       <div className="row spread wrap"><div className="stack-tight">
         <span className="eyebrow">Guided replay · P-001</span><h2>One chart, two interpretations</h2>

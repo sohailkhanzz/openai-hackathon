@@ -164,3 +164,21 @@ details[open] summary { margin-bottom: var(--s8); }
 .tour {position:sticky;top:0;z-index:4;border-color:var(--accent);box-shadow:var(--shadow-2);margin-bottom:var(--s12);}
 .card label input,.card label select,.card label textarea {max-width:100%;border:1px solid var(--border-strong);padding:var(--s4) var(--s8);background:var(--surface);color:var(--text);}
 @media(max-width:48rem){.tour {position:static}.grid-halves,.grid-kpis {min-width:0}.table-panel {min-width:0}.grid-halves>*{min-width:0}.source-text{max-height:20rem}}
+
+.journey-steps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s8);padding:var(--s12) 0;list-style:none;margin:0 0 var(--s16);border-bottom:1px solid var(--border);}
+.journey-steps li {display:flex;align-items:center;gap:var(--s8);font-size:var(--label);color:var(--text-muted);}
+.journey-steps li>span {display:grid;place-items:center;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--pill);width:1.5rem;height:1.5rem;flex-shrink:0;}
+.journey-steps [aria-current] {color:var(--accent-text);font-weight:600;}
+.journey-steps [aria-current]>span {background:var(--accent-soft);border-color:var(--accent);}
+.featured-patients {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s16);}
+.worked-example {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s16);}
+.worked-example blockquote {border-left:2px solid var(--clinical);padding-left:var(--s12);}
+.measurement-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s24);}
+.document-timeline {display:grid;gap:var(--s16);padding:0;margin:0;list-style:none;}
+.document-timeline mark {background:var(--clinical-soft);color:var(--text);border-bottom:1px solid var(--clinical);}
+.chart-warning {border-color:var(--unknown-border);background:var(--unknown-soft);}
+.screening-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s20);align-items:start;}
+.event-narration {position:sticky;top:var(--s16);overflow-wrap:anywhere;}
+.event-narration blockquote {border-left:2px solid var(--clinical);padding-left:var(--s12);}
+@media(max-width:60rem){.journey-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s12)}.featured-patients{grid-template-columns:1fr}}
+@media(max-width:40rem){.worked-example,.measurement-strip,.screening-grid{grid-template-columns:1fr}.event-narration{position:static}.journey-steps{font-size:var(--label)}}

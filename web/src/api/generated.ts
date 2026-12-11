@@ -1034,6 +1034,7 @@ export interface operations {
         parameters: {
             query?: {
                 patient_id?: string;
+                include_preview?: boolean;
             };
             header?: never;
             path?: never;

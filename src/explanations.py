@@ -2,6 +2,7 @@
 from typing import Protocol
 from pydantic import BaseModel
 from src.llm.base import ProviderError
+from src.keyfit import field_label
 from src.rules import MET, NOT_MET, OUT, READY, UNKNOWN
 
 class Citations(BaseModel):
@@ -24,10 +25,13 @@ def why_status(verdict, rows, provider: CitationProvider | None = None):
         except ProviderError:
             pass
     if verdict == OUT:
-        reason = candidates[ids[0]].reason
+        reason = "Screened out: " + candidates[ids[0]].reason
     elif verdict == READY:
         reason = f"Ready for coordinator review: all {len(rows)} chart checks met."
     else:
         fields = {f for c in candidates.values() for f in c.missing_fields}
-        reason = f"Worth reviewing: {len(fields)} things to confirm."
+        names = ", ".join(field_label(f) for f in sorted(fields)[:3])
+        reason = f"Worth reviewing: {len(fields)} things to confirm" + (f" ({names})." if names else ".")
+        if not rows:
+            reason = "Needs information: no chart-checkable requirements have been identified."
     return {"text":reason,"source_ids":ids}
