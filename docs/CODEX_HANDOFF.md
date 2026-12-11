@@ -96,4 +96,12 @@ The initial JavaScript chunk exceeds Vite's 500 kB warning threshold. The instal
 
 Credentials, dependencies, model downloads, audits and sessions are local and ignored. Reviewer sheets are tracked. Keep automated tests isolated from actual observations.
 
-The four requested parts were committed locally, followed by final verification updates. This revision follows the user's instruction to keep changes local. Confirm the current request before pushing.
+The four requested parts and verification updates were committed and subsequently pushed at the user's request. Check current Git status and the active task before sharing further changes.
+
+## Live registry retrieval fix
+
+Live registry requests use the public API field name `DesignPrimaryPurpose`. The earlier `PrimaryPurpose` field caused HTTP 400 before screening began. Both trial search and single-study retrieval use the corrected field list.
+
+Retrieval failures now report the registry HTTP status or connection problem and write diagnostic logs. The screening view offers Retry screening and Back to chart actions, and stops its waiting narration after failure. Configuration errors are also caught inside the job boundary.
+
+Verification passed 21 Python tests, the frontend build, the existing journey browser workflows and the added failed-request/retry workflow. A real live rules-only P-005 job loaded and screened eight studies, and its recorded replay matched the original event log. Model-assisted generation was outside this verification.

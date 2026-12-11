@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
 import json
+import logging
 import os
 from threading import Lock
 from scripts.evaluate import evaluate, planner_benchmark
@@ -80,8 +81,8 @@ def update_job(identifier: str, **updates) -> None:
         jobs[identifier].update(updates)
 
 def execute_screen(identifier: str, request: ScreenRequest, incoming: dict) -> None:
-    settings = Settings.load("fixture", "keyword") if request.provider == "fixture" else Settings.load()
     try:
+        settings = Settings.load("fixture", "keyword") if request.provider == "fixture" else Settings.load()
         pack = snapshot()
         update_job(identifier, step="Retrieve", provider=provider(settings))
         if request.mode == "live":
@@ -103,12 +104,21 @@ def execute_screen(identifier: str, request: ScreenRequest, incoming: dict) -> N
                    run_id=report["run_id"], elapsed=report["pipeline_seconds"],
                    trials=[trial_card(row, indexed[row["nct_id"]]) for row in report["results"]],
                    worklist=missing_worklist(report["results"]))
-    except (requests.RequestException, ProviderError, ValueError) as error:
-        message = str(error) if isinstance(error, ProviderError) else "Screening could not finish. Retry the request."
+    except requests.RequestException as error:
+        logging.getLogger(__name__).exception("Live registry retrieval failed for screening job %s", identifier)
+        status = error.response.status_code if error.response is not None else None
+        message = (
+            f"ClinicalTrials.gov could not load live trials (HTTP {status}). Return to the chart to retry or choose Frozen snapshot."
+            if status else
+            "ClinicalTrials.gov could not be reached. Check your connection and retry, or choose Frozen snapshot."
+        )
+        update_job(identifier, state="error", error=message)
+    except (ProviderError, ValueError) as error:
+        logging.getLogger(__name__).exception("Screening configuration or data failed for job %s", identifier)
+        message = str(error) if isinstance(error, ProviderError) else "Screening configuration or data could not be processed. Return to the chart and retry."
         update_job(identifier, state="error", error=message)
     except Exception:
-        import logging
-        logging.getLogger(__name__).exception("Screen job failed")
+        logging.getLogger(__name__).exception("Screen job failed for job %s", identifier)
         update_job(identifier, state="error", error="Screening could not finish. Retry the request.")
 
 @app.post("/api/screen", response_model=Started, status_code=202)

@@ -56,7 +56,10 @@ export function Journey({workspace,job,working,step,setStep,choose,start,open,pl
   }
   function choosePatient(id:string){setReplay(undefined);setPaused(false);setCursor(0);choose(id);setStep(2)}
   return <div className="stack">
-    {problem&&<p role="alert">{problem}</p>}{error&&<p className="error-panel" role="alert">{error}</p>}
+    {problem&&<p role="alert">{problem}</p>}{error&&<section className="error-panel stack-tight" role="alert"><p>{error}</p><div className="row wrap">
+      <Button disabled={working} onClick={()=>{setPaused(false);setStep(3);void start()}}>Retry screening</Button>
+      {step===3&&<Button disabled={working} onClick={()=>setStep(2)}>Back to chart</Button>}
+    </div></section>}
     {step===1&&<section className="stack"><h2>Choose a patient</h2><p>Each example is a synthetic medical folder. Choose a story to see which studies need review.</p>
       <div className="featured-patients">{['P-001','P-005','P-010'].map(id=><article className="card stack" key={id}><span className="eyebrow">Synthetic patient {id}</span><h3>{id==='P-005'?'A complete record':id==='P-010'?'A test needs clarification':'A treatment history conflict'}</h3><p>{stories[id]}</p><Button tone="primary" onClick={()=>choosePatient(id)}>Read chart for {id}</Button></article>)}</div>
       <label>Other synthetic patients <select value="" onChange={e=>choosePatient(e.target.value)}><option value="" disabled>Choose another patient</option>{workspace.patients.filter(p=>!stories[p.id]).map(p=><option value={p.id} key={p.id}>{p.id} · {fieldName(p.condition)}</option>)}</select></label>
@@ -71,13 +74,13 @@ export function Journey({workspace,job,working,step,setStep,choose,start,open,pl
           <div className="row wrap">{summary.patient.facts.filter(f=>f.source===d.id).map((f,i)=><span className="tag" key={f.field+i} title={f.quote}>{fieldName(f.field)} · {String(f.value)} {f.unit}</span>)}{issues.map((i,n)=><span className="tag tag-unknown" key={n}>{fieldName(i.kind)}</span>)}</div></li>})}</ol></>}
     </section>}
     {step===3&&<section id="screening-events" className="stack">
-      <div className="row spread wrap"><h2>{replay?'Recorded screening':'Live screening'}</h2><div className="row wrap"><Button aria-pressed={paused} onClick={()=>{setPaused(!paused);setCursor(visible.length)}}>{paused?'Follow latest events':'Pause and explain'}</Button>
+      <div className="row spread wrap"><h2>{replay?'Recorded screening':'Live screening'}</h2><div className="row wrap"><Button disabled={!events.length} aria-pressed={paused} onClick={()=>{setPaused(!paused);setCursor(visible.length)}}>{paused?'Follow latest events':'Pause and explain'}</Button>
         {paused&&<Button disabled={cursor>=events.length} onClick={()=>setCursor(n=>n+1)}>Next event</Button>}
         {paused&&<Button onClick={()=>setCursor(0)}>First event</Button>}
         {job?.state==='complete'&&<Button onClick={()=>{setPaused(false);setReplay(undefined);setStep(4)}}>View shortlist</Button>}</div></div>
       {replay&&<p className="small muted">{replay.label}</p>}
       <div className="screening-grid"><section className="stack" aria-label="Studies loaded during screening">{loaded.map(e=><article className="card stack-tight" key={e.sequence}><span className="mono">{String(e.payload.nct_id)}</span><h3>{String(e.payload.title)}</h3><p>{String(e.payload.chart_criteria_count)} chart requirements loaded</p>{visible.some(v=>v.type==='trial_verdict'&&v.payload.nct_id===e.payload.nct_id)&&<span className="tag">Assessment recorded</span>}</article>)}</section>
-      <aside className="card stack event-narration" aria-label="Screening explanation"><span className="eyebrow">Actual pipeline events · {visible.length} of {events.length} received</span><h3>{current?describe(current):paused?'Select Next event to inspect the recorded work.':'Waiting for the first screening event.'}</h3>
+      <aside className="card stack event-narration" aria-label="Screening explanation"><span className="eyebrow">Actual pipeline events · {visible.length} of {events.length} received</span><h3>{error?'Screening stopped before completion.':current?describe(current):paused?'Select Next event to inspect the recorded work.':'Waiting for the first screening event.'}</h3>
         {current&&<><span className="small mono">{current.recorded_at}</span>{Boolean(current.payload.source_id)&&<span title={String(current.payload.source_id)}>Requirement {String(current.payload.source_id).replace(/^C0*/,'')}</span>}</>}
         {documents.map(d=><p key={d.id}>Found evidence in {d.title} · {d.date}</p>)}
         {Boolean(current?.payload.registry_quote)&&<blockquote>Registry · {String(current?.payload.registry_quote)}</blockquote>}

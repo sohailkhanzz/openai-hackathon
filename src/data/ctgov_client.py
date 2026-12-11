@@ -14,7 +14,7 @@ BASE = "https://clinicaltrials.gov/api/v2"
 FIELDS = ",".join((
     "NCTId", "BriefTitle", "OverallStatus", "Condition", "Phase",
     "EligibilityCriteria", "MinimumAge", "MaximumAge", "Sex",
-    "StudyType", "PrimaryPurpose", "HealthyVolunteers", "LastUpdatePostDate",
+    "StudyType", "DesignPrimaryPurpose", "HealthyVolunteers", "LastUpdatePostDate",
 ))
 DEFAULT_CONDITIONS = ("breast cancer", "type 2 diabetes", "asthma")
 

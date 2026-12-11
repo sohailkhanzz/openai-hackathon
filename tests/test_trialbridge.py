@@ -291,3 +291,56 @@ def test_authored_history_generation_and_expectations(tmp_path):
         validate(generated)
     result=agreement(load_snapshot(ROOT/"data/snapshots"))
     assert result["correct"]==result["n"]==42,result["disagreements"]
+
+def test_registry_field_selection_and_design_metadata(monkeypatch):
+    from src.data.ctgov_client import Registry,normalize
+    raw={"protocolSection":{
+        "identificationModule":{"nctId":"NCT12345678","briefTitle":"Registry request regression"},
+        "eligibilityModule":{"eligibilityCriteria":"Inclusion Criteria:\nAge ≥ 18 years"},
+        "designModule":{"studyType":"INTERVENTIONAL","designInfo":{"primaryPurpose":"TREATMENT"}}
+    }}
+    registry=Registry()
+    observed=[]
+    class Response:
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return {"studies":[raw]} if observed[-1][0].endswith("/studies") else raw
+    def get(url,params,timeout):
+        fields=set(params["fields"].split(","))
+        assert "DesignPrimaryPurpose" in fields
+        assert "PrimaryPurpose" not in fields
+        observed.append((url,params))
+        return Response()
+    monkeypatch.setattr(registry.session,"get",get)
+    found=list(registry.studies("type 2 diabetes"))
+    assert observed[0][1]["filter.overallStatus"]=="RECRUITING"
+    assert found==[raw]
+    study=normalize(registry.study("NCT12345678"))
+    assert study["primary_purpose"]=="TREATMENT" and study["study_type"]=="INTERVENTIONAL"
+
+def test_failed_live_job_reports_registry_status_and_can_retry(tmp_path,monkeypatch,caplog):
+    import requests
+    from src.web import api
+    settings=replace(Settings.load("fixture","keyword"),state=tmp_path)
+    monkeypatch.setattr(api.Settings,"load",lambda *args,**kwargs:settings)
+    response=requests.Response()
+    response.status_code=400
+    class RejectedRegistry:
+        def studies(self,*args):
+            raise requests.HTTPError("Unsupported field",response=response)
+    monkeypatch.setattr(api,"Registry",RejectedRegistry)
+    identifier="registry-failure-regression"
+    api.jobs[identifier]={"state":"running","step":"Retrieve","current":0,"total":0,"events":[]}
+    request=api.ScreenRequest(patient_id="P-005",mode="live",provider="fixture")
+    api.execute_screen(identifier,request,api.person("P-005"))
+    job=api.jobs[identifier]
+    assert job["state"]=="error" and not job["events"]
+    assert "ClinicalTrials.gov" in job["error"] and "HTTP 400" in job["error"]
+    assert "Live registry retrieval failed" in caplog.text
+    # Retrying with the frozen source completes through the same job executor.
+    request.mode="frozen"
+    api.jobs[identifier]={"state":"running","step":"Retrieve","current":0,"total":0,"events":[]}
+    api.execute_screen(identifier,request,api.person("P-005"))
+    assert api.jobs[identifier]["state"]=="complete"
+    assert len(api.jobs[identifier]["trials"])==8
