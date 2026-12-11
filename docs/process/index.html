@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TrialBridge works</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7fa;--paper:#fff;--ink:#17131f;--muted:#5c566a;--line:#e6e3ee;--accent:#7600b6;--soft:#f3e6ff;--teal:#09636b;--teal-bg:#e2f3f4}
+@media(prefers-color-scheme:dark){:root{--bg:#100e17;--paper:#1b1725;--ink:#f0ebf7;--muted:#bfb6d0;--line:#393047;--accent:#d396ff;--soft:#342147;--teal:#89dae1;--teal-bg:#182e34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+header{padding:48px 0 40px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,var(--soft),var(--bg) 73%)}
+.kicker{font-size:.79rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,p,ol{margin:0}h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:650;line-height:1.05;letter-spacing:-.045em;margin:.4rem 0 1rem}h2{font-size:1.55rem;letter-spacing:-.02em;line-height:1.25}h3{font-size:1.2rem;line-height:1.3}p{max-width:68ch}.lead{font-size:1.1rem;color:var(--muted)}
+.top-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin-top:1.35rem}
+.tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--teal-bg);color:var(--teal);border-radius:100px;padding:.2rem .7rem;font-size:.82rem;font-weight:650}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:36px;padding-block:32px 48px}
+nav{align-self:start;position:sticky;top:20px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:1rem}
+nav strong{display:block;margin-bottom:.55rem}nav ol{padding-left:1.25rem;font-size:.92rem}nav li{margin:.42rem 0}
+article{min-width:0;display:grid;gap:1rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.35rem;scroll-margin-top:1rem}
+.card h2,.card h3{margin-bottom:.6rem}.card p+p{margin-top:.65rem}.card p.note{color:var(--muted)}
+.card ol{padding-left:1.4rem}.card li{margin:.38rem 0}.card:target{outline:2px solid var(--accent)}
+.step-head{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:.75rem}
+.number{display:grid;place-items:center;min-width:2rem;height:2rem;border-radius:8px;background:var(--soft);color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.source{font-size:.86rem;border-top:1px solid var(--line);padding-top:.7rem;margin-top:.8rem}
+.pathway{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;list-style:none;padding:0!important}.pathway li{margin:0;display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem}.pathway li+li::before{content:"→";color:var(--muted)}.pathway span{border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem}
+footer{padding:1.15rem 0 2rem;color:var(--muted);border-top:1px solid var(--line);font-size:.88rem}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:1rem}.wrap{width:calc(100% - 28px)}nav{position:static}nav ol{columns:2;column-gap:1rem}nav li{break-inside:avoid}header{padding:32px 0}.card{padding:1rem}}
+@media(max-width:400px){nav ol{columns:1}}@media print{nav,.top-links{display:none}.layout{display:block}.card{break-inside:avoid;margin-bottom:1rem}header{padding-top:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">TrialBridge process guide</p>
+<h1>How TrialBridge works</h1>
+<p class="lead">TrialBridge helps a clinical trial coordinator compare a synthetic patient chart with public trial rules. It shows which rules appear to be met, why, and which evidence to check next. A coordinator makes the review decision.</p>
+<div class="top-links"><span class="tag">Synthetic patients only</span><a href="README.md">Markdown guide</a><a href="playwright-report/index.html">Playwright report</a></div>
+</div></header>
+<main class="wrap layout">
+<nav aria-label="Guide contents"><strong>In this guide</strong><ol><li><a href="#choose">Choose a patient and a trial source</a></li><li><a href="#retrieve">Find recruiting trials</a></li><li><a href="#read">Turn the rules into individual checks</a></li><li><a href="#match">Find evidence in the chart</a></li><li><a href="#verify">Check the facts and verify the quotes</a></li><li><a href="#shortlist">Put the results into a shortlist</a></li><li><a href="#plan">Work out what to look up next</a></li><li><a href="#review">Record the coordinator’s decision</a></li><li><a href="#measure">Check what worked</a></li><li><a href="#configure">Choose the provider for the run</a></li></ol></nav>
+<article aria-label="TrialBridge walkthrough">
+<section class="card" aria-labelledby="demo">
+<h2 id="demo">Try it in five minutes</h2>
+<ol><li>Open TrialBridge and select P-001 in Screening.</li><li>Choose Frozen snapshot and check Rules only for a demo without API calls. Click Screen patient.</li><li>Open a trial’s evidence and select a rule. Compare the original trial sentence with any chart excerpt and its status.</li><li>Open Lookup planner. Reveal the medication administration record, confirm the source, and see why the next lookup changes.</li><li>Open Review log to see saved coordinator actions, or Performance to see which results have been measured.</li></ol>
+<p class="source"><a href="../../README.md#run-the-react-workspace">Startup instructions</a> · <a href="../screenshots/light-1366-missing-information.png">Planner screenshot</a></p>
+<ul class="pathway" aria-label="Process overview"><li><span>Patient</span></li><li><span>Trials</span></li><li><span>Checks</span></li><li><span>Evidence</span></li><li><span>Coordinator review</span></li></ul>
+</section>
+<h2>The process, step by step</h2>
+<section class="card process-step" id="choose" aria-labelledby="choose-title">
+<div class="step-head"><span class="number" aria-hidden="true">01</span><h3 id="choose-title">Choose a patient and a trial source</h3></div>
+<p>A coordinator selects a synthetic patient, such as P-001, and clicks Screen patient. React shows the screens. FastAPI passes the request to the Python screening engine.</p><p class="note">Start with a frozen snapshot so a demo or benchmark can be repeated. Live registry mode retrieves current study records. Rules only works without a model API key and leaves complex checks open.</p>
+<p class="source">Where it happens: <a href="../../web/src/App.tsx">Screening workspace</a></p>
+</section>
+<section class="card process-step" id="retrieve" aria-labelledby="retrieve-title">
+<div class="step-head"><span class="number" aria-hidden="true">02</span><h3 id="retrieve-title">Find recruiting trials</h3></div>
+<p>The engine uses the patient’s condition to find candidate studies on ClinicalTrials.gov. Each study comes with an NCT ID, recruitment status and original eligibility text.</p><p class="note">The bundled snapshot has 24 recruiting studies across breast cancer, type 2 diabetes and asthma. The app also keeps two referenced registry records for the planner demo.</p>
+<p class="source">Where it happens: <a href="../../src/data/ctgov_client.py">Registry client</a></p>
+</section>
+<section class="card process-step" id="read" aria-labelledby="read-title">
+<div class="step-head"><span class="number" aria-hidden="true">03</span><h3 id="read-title">Turn the rules into individual checks</h3></div>
+<p>A trial may put several requirements in a paragraph or list. The engine keeps each original source line. Rules-only mode checks the patterns it understands, including receptor status, stage, age, sex and supported laboratory tests. An optional configured model can propose other interpretations.</p><p class="note">A condition that applies only to one study group cannot automatically rule out the whole trial. Unclear wording or scope stays open for review.</p>
+<p class="source">Where it happens: <a href="../../src/screening.py">Criteria interpretation</a></p>
+</section>
+<section class="card process-step" id="match" aria-labelledby="match-title">
+<div class="step-head"><span class="number" aria-hidden="true">04</span><h3 id="match-title">Find evidence in the chart</h3></div>
+<p>TrialBridge ranks excerpts from the synthetic chart by how closely they match a trial rule. Keyword search looks for overlapping words. An embedding model also looks for similar meanings. The hybrid option combines both rankings.</p><p class="note">MiniLM is the temporary local embedding model. It helps bring useful excerpts to the top. The full small synthetic chart remains available for the check.</p>
+<p class="source">Where it happens: <a href="../../src/embeddings.py">Evidence ranking</a></p>
+</section>
+<section class="card process-step" id="verify" aria-labelledby="verify-title">
+<div class="step-head"><span class="number" aria-hidden="true">05</span><h3 id="verify-title">Check the facts and verify the quotes</h3></div>
+<p>Python handles explicit comparisons it supports, such as an age limit or an ECOG range. The configured language model can assess harder criteria. Every displayed answered check needs text that can be found in the trial and chart sources.</p><p class="note">A check can be Met, Not met or Unknown. For example, the age portion of a rule requiring someone to be 18 or older is met when the synthetic chart records an age of 67. A missing value, unresolved conflict or failed quote check stays Unknown. Finding a quote proves the text exists. Whether it supports the conclusion is a separate review question.</p>
+<p class="source">Where it happens: <a href="../../src/rules.py">Rules and evidence checks</a></p>
+</section>
+<section class="card process-step" id="shortlist" aria-labelledby="shortlist-title">
+<div class="step-head"><span class="number" aria-hidden="true">06</span><h3 id="shortlist-title">Put the results into a shortlist</h3></div>
+<p>One verified global failure screens a study out. When every check is met it is ready for coordinator review. Other cases need information. Within each status, TrialBridge compares key fit, the number of different facts still needed and the share of checks resolved.</p><p class="note">Open NCT07455188 for P-001. The registry requires HER2-positive disease and the chart records HER2-negative disease. Decision path links to the decisive check. Expand a row to highlight both quotes in context. A separate labelled example shows a proposed quote being suppressed.</p>
+<p class="source">Where it happens: <a href="../../web/src/components/tb/TrialDetail.tsx">Trial evidence</a></p>
+</section>
+<section class="card process-step" id="plan" aria-labelledby="plan-title">
+<div class="step-head"><span class="number" aria-hidden="true">07</span><h3 id="plan-title">Work out what to look up next</h3></div>
+<p>Click a fact in the worklist to filter the shortlist. The decision tree highlights the path as records are revealed. In the guided P-001 replay, two notes disagree about the same treatment course. The planner shows how either interpretation affects two selected trial checks.</p><p class="note">Reveal the medication administration record and confirm it. If it confirms the metastatic setting, the next lookup is the progression assessment. The replay covers those two checks. A complete trial review still has other conditions.</p>
+<p class="source">Where it happens: <a href="../../src/planner.py">Two-lookup planner</a></p>
+</section>
+<section class="card process-step" id="review" aria-labelledby="review-title">
+<div class="step-head"><span class="number" aria-hidden="true">08</span><h3 id="review-title">Record the coordinator’s decision</h3></div>
+<p>The coordinator can accept a trial for further review, reject it, flag it or save a comment. The app stores that action in the local review log alongside the run and source versions.</p><p class="note">The audit also records the provider and results. If the registry criteria or recruitment status changes, Registry recheck can flag saved reviews that used the older record. Accept for review is a review action, not enrolment.</p>
+<p class="source">Where it happens: <a href="../../src/web/api.py">Reviews and registry recheck</a></p>
+</section>
+<section class="card process-step" id="measure" aria-labelledby="measure-title">
+<div class="step-head"><span class="number" aria-hidden="true">09</span><h3 id="measure-title">Check what worked</h3></div>
+<p>In Reviewer mode a named reviewer labels pairs, interpretations or references. Timed session uses the same randomized set for manual and assisted review and saves both times after both passes. Performance shows sample sizes, recall and labelled disagreements. The evaluation compares saved predictions with independently labelled cases and compares assisted review time with manual review time on the same cases. It also reports whether displayed quotes were found in their source.</p><p class="note">The planner resolved 16 of 16 selected checks versus 8 of 16 for a fixed lookup order in eight authored scenarios. That is a demo result. Clinical matching and time KPIs remain unmeasured until reviewers provide labels and timings.</p>
+<p class="source">Where it happens: <a href="../../scripts/evaluate.py">Evaluation script</a></p>
+</section>
+<section class="card process-step" id="configure" aria-labelledby="configure-title">
+<div class="step-head"><span class="number" aria-hidden="true">10</span><h3 id="configure-title">Choose the provider for the run</h3></div>
+<p>Gemini and local MiniLM were used during development. Rules only is available for an offline demonstration on the frozen data. The OpenAI configuration uses the same application with OpenAI for reasoning and, optionally, embeddings.</p><p class="note">An OpenAI submission run needs an approved API key set locally. The app keeps provider results separate. The submission report needs its own OpenAI run and reviewer inputs.</p>
+<p class="source">Where it happens: <a href="../../src/config.py">Provider settings</a></p>
+</section>
+<section class="card"><h2>Try the guided demo</h2><p>Open Overview and choose Start guided demo to follow P-001 from shortlist to coordinator review. For a ready candidate, select P-005 and open NCT05770687. Each of its seven checks has supporting evidence.</p><p><a href="../demo_script.md">Demo script</a> · <a href="../../reports/fixture/rule_coverage.md">Measured coverage per patient</a></p></section>
+</article></main>
+<footer><div class="wrap">TrialBridge is a pre-screening prototype. A coordinator reviews every result.</div></footer>
+</body></html>

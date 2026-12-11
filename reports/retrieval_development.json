@@ -1,0 +1,228 @@
+{
+    "retrieval":  {
+                      "keyword":  {
+                                      "recall_at_3":  {
+                                                          "value":  83.333,
+                                                          "n":  6,
+                                                          "unit":  "%"
+                                                      },
+                                      "seconds":  0.001,
+                                      "cases":  [
+                                                    {
+                                                        "case":  "E1",
+                                                        "top3":  [
+                                                                     "BASE",
+                                                                     "ONC-A",
+                                                                     "ONC-B"
+                                                                 ],
+                                                        "expected":  "CBC",
+                                                        "found":  false
+                                                    },
+                                                    {
+                                                        "case":  "E2",
+                                                        "top3":  [
+                                                                     "PERFORMANCE",
+                                                                     "BASE",
+                                                                     "ONC-A"
+                                                                 ],
+                                                        "expected":  "PERFORMANCE",
+                                                        "found":  true
+                                                    },
+                                                    {
+                                                        "case":  "E3",
+                                                        "top3":  [
+                                                                     "RX-END",
+                                                                     "BASE",
+                                                                     "ONC-A"
+                                                                 ],
+                                                        "expected":  "RX-END",
+                                                        "found":  true
+                                                    },
+                                                    {
+                                                        "case":  "E4",
+                                                        "top3":  [
+                                                                     "RX-LOG",
+                                                                     "ONC-B",
+                                                                     "RX-END"
+                                                                 ],
+                                                        "expected":  "RX-LOG",
+                                                        "found":  true
+                                                    },
+                                                    {
+                                                        "case":  "E5",
+                                                        "top3":  [
+                                                                     "PROGRESSION",
+                                                                     "RX-END",
+                                                                     "ONC-A"
+                                                                 ],
+                                                        "expected":  "PROGRESSION",
+                                                        "found":  true
+                                                    },
+                                                    {
+                                                        "case":  "E6",
+                                                        "top3":  [
+                                                                     "PERFORMANCE",
+                                                                     "BASE",
+                                                                     "ONC-A"
+                                                                 ],
+                                                        "expected":  "BASE",
+                                                        "found":  true
+                                                    }
+                                                ],
+                                      "events":  [
+
+                                                 ],
+                                      "fallback":  false
+                                  },
+                      "local":  {
+                                    "recall_at_3":  {
+                                                        "value":  66.667,
+                                                        "n":  6,
+                                                        "unit":  "%"
+                                                    },
+                                    "seconds":  0.153,
+                                    "cases":  [
+                                                  {
+                                                      "case":  "E1",
+                                                      "top3":  [
+                                                                   "PROGRESSION",
+                                                                   "CBC",
+                                                                   "ONC-A"
+                                                               ],
+                                                      "expected":  "CBC",
+                                                      "found":  true
+                                                  },
+                                                  {
+                                                      "case":  "E2",
+                                                      "top3":  [
+                                                                   "PROGRESSION",
+                                                                   "PERFORMANCE",
+                                                                   "ONC-B"
+                                                               ],
+                                                      "expected":  "PERFORMANCE",
+                                                      "found":  true
+                                                  },
+                                                  {
+                                                      "case":  "E3",
+                                                      "top3":  [
+                                                                   "PROGRESSION",
+                                                                   "PERFORMANCE",
+                                                                   "RX-END"
+                                                               ],
+                                                      "expected":  "RX-END",
+                                                      "found":  true
+                                                  },
+                                                  {
+                                                      "case":  "E4",
+                                                      "top3":  [
+                                                                   "PERFORMANCE",
+                                                                   "PROGRESSION",
+                                                                   "CBC"
+                                                               ],
+                                                      "expected":  "RX-LOG",
+                                                      "found":  false
+                                                  },
+                                                  {
+                                                      "case":  "E5",
+                                                      "top3":  [
+                                                                   "PROGRESSION",
+                                                                   "CBC",
+                                                                   "RX-END"
+                                                               ],
+                                                      "expected":  "PROGRESSION",
+                                                      "found":  true
+                                                  },
+                                                  {
+                                                      "case":  "E6",
+                                                      "top3":  [
+                                                                   "PROGRESSION",
+                                                                   "CBC",
+                                                                   "RX-END"
+                                                               ],
+                                                      "expected":  "BASE",
+                                                      "found":  false
+                                                  }
+                                              ],
+                                    "events":  [
+
+                                               ],
+                                    "fallback":  false
+                                },
+                      "local + keyword":  {
+                                              "recall_at_3":  {
+                                                                  "value":  100.0,
+                                                                  "n":  6,
+                                                                  "unit":  "%"
+                                                              },
+                                              "seconds":  0.031,
+                                              "cases":  [
+                                                            {
+                                                                "case":  "E1",
+                                                                "top3":  [
+                                                                             "PROGRESSION",
+                                                                             "CBC",
+                                                                             "ONC-A"
+                                                                         ],
+                                                                "expected":  "CBC",
+                                                                "found":  true
+                                                            },
+                                                            {
+                                                                "case":  "E2",
+                                                                "top3":  [
+                                                                             "PERFORMANCE",
+                                                                             "PROGRESSION",
+                                                                             "ONC-B"
+                                                                         ],
+                                                                "expected":  "PERFORMANCE",
+                                                                "found":  true
+                                                            },
+                                                            {
+                                                                "case":  "E3",
+                                                                "top3":  [
+                                                                             "RX-END",
+                                                                             "PROGRESSION",
+                                                                             "PERFORMANCE"
+                                                                         ],
+                                                                "expected":  "RX-END",
+                                                                "found":  true
+                                                            },
+                                                            {
+                                                                "case":  "E4",
+                                                                "top3":  [
+                                                                             "RX-LOG",
+                                                                             "ONC-B",
+                                                                             "PROGRESSION"
+                                                                         ],
+                                                                "expected":  "RX-LOG",
+                                                                "found":  true
+                                                            },
+                                                            {
+                                                                "case":  "E5",
+                                                                "top3":  [
+                                                                             "PROGRESSION",
+                                                                             "RX-END",
+                                                                             "ONC-B"
+                                                                         ],
+                                                                "expected":  "PROGRESSION",
+                                                                "found":  true
+                                                            },
+                                                            {
+                                                                "case":  "E6",
+                                                                "top3":  [
+                                                                             "PERFORMANCE",
+                                                                             "BASE",
+                                                                             "PROGRESSION"
+                                                                         ],
+                                                                "expected":  "BASE",
+                                                                "found":  true
+                                                            }
+                                                        ],
+                                              "events":  [
+
+                                                         ],
+                                              "fallback":  false
+                                          }
+                  },
+    "provider":  "gemini",
+    "snapshot_id":  "1a38b22140fb01a12a0a120e159039291cedefde5cf032c2af0a218cbcf19529"
+}

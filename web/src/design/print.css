@@ -1,0 +1,18 @@
+@page { size: A4; margin: 18mm; @bottom-right { content: counter(page) ' / ' counter(pages); font-family: monospace; font-size: 9pt; } }
+.print-report { display: none; }
+@media print {
+  html, body { background: oklch(1 0 0); color: oklch(.198 .025 304); }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .shell, .skip, [data-sonner-toaster], .dialog, .dialog-overlay { display: none!important; }
+  .print-report { display: grid; gap: 4mm; font-size: 10pt; color: oklch(.198 .025 304); }
+  .print-report header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; border-bottom: 1px solid oklch(.91 .014 302); }
+  .print-brand { color: oklch(.546 .296 307); font-size: 13pt; font-weight: 600; }
+  .print-report h1 { font-size: 21pt; } .print-report h2 { font-size: 13pt; }
+  .print-report header .eyebrow { color: oklch(.47 .043 304); }
+  .print-facts { display: flex; gap: 8mm; padding: 3mm 0; }
+  .print-facts dt { font-size: 9pt; } .print-facts dd { font-family: var(--font-mono); }
+  .print-trial { break-inside: avoid; display: grid; gap: 2mm; border: 1px solid oklch(.91 .014 302); padding: 3mm; border-radius: 2mm; }
+  .print-trial blockquote { border-left: 2px solid oklch(.51 .084 207); padding-left: 3mm; overflow-wrap: anywhere; }
+  .print-report footer { margin-top: 4mm; border-top: 1px solid oklch(.91 .014 302); padding-top: 3mm; font-size: 9pt; }
+  .print-report .badge { color: oklch(.27 .038 307); background: oklch(.95 .015 307); border-color: oklch(.85 .03 307); }
+}

@@ -1,0 +1,518 @@
+{
+  "source": "https://clinicaltrials.gov/api/v2",
+  "version": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-12-10T10:00:05"
+  },
+  "captured_at": "2026-12-10T17:21:16.178430+00:00",
+  "groups": {
+    "breast cancer": [
+      {
+        "nct_id": "NCT07455188",
+        "title": "A Study on the Efficacy and Safety of Switching Between Two Targeted Strategies, HP+Chemotherapy and HPy+Chemotherapy, After Treatment Progression in HER-2 Positive Advanced or Metastatic Breast Cancer",
+        "criteria": "Inclusion Criteria:\n\n1. Voluntarily signed the informed consent form with good compliance.\n2. Female, aged 18 years or older.\n3. Histologically confirmed diagnosis of HER2-positive advanced or metastatic breast cancer.\n4. Metastatic lesions confirmed by MRI/contrast-enhanced CT, with at least one measurable lesion according to RECIST 1.1 criteria.\n5. For patients previously treated with trastuzumab or tyrosine kinase inhibitors (TKIs) in the early-stage setting, recurrence must have occurred more than 1 year after the completion of prior treatment.\n6. ECOG performance status score of 0-2.\n7. Eligible patients meeting the treatment criteria specified in this study protocol may be included. This includes:Patients whose prior first-line and second-line treatments both align with the requirements of this protocol；Patients currently receiving second-line treatment whose prior first-line treatment aligns with the requirements of this protocol；The above populations may have previously received or not received trastuzumab and/or pertuzumab, small-molecule tyrosine kinase inhibitors (e.g., pyrotinib, etc.), and may include patients with brain metastases, among others.\n\n   \\-\n\nExclusion Criteria:\n\n1. Known allergy to the drugs involved in this trial or their excipients.\n2. Current or recent use of medications that may affect the metabolism or efficacy of pyrotinib or trastuzumab, such as strong CYP3A4 inhibitors (e.g., itraconazole, fluconazole, etc.), strong CYP3A4 inducers (e.g., rifampicin, efavirenz, etc.), or other drugs that may influence the plasma concentration of these two agents.\n3. Pregnant or lactating women.\n4. Major surgery within 4 weeks prior to the start of study drug administration, with incomplete recovery. Minor procedures such as tumor biopsy, thoracentesis, or venous catheter placement are permitted.\n5. Presence of severe systemic diseases and/or uncontrolled infections.\n6. Concurrent conditions considered by the investigator to pose a serious risk to patient safety or interfere with the patient's ability to complete the study (e.g., severe hypertension, diabetes, thyroid disorders, concurrent hepatitis B/C, or other active infections).\n7. History of other malignancies.\n8. Psychiatric illness, cognitive impairment, or inability to comply with the trial protocol and follow-up.\n9. Other conditions deemed by the investigator to render the participant unsuitable for inclusion.",
+        "status": "RECRUITING",
+        "updated": "2026-03-06",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "phase": [],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "FEMALE",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07455188",
+        "hash": "4120194c558790122821dc8b241b49588c1d3758ced377aaf406eed7680f531c"
+      },
+      {
+        "nct_id": "NCT07335081",
+        "title": "ctDNA in HER2+ EBC Neoadjuvant Treatment",
+        "criteria": "Inclusion Criteria:\n\n* histologically diagnosed with Stage II-III HER2+ breast cancer (primary diameter \\>2cm)\n* Eastern Cooperative Oncology Group (ECOG) performance status 0 or 1\n* Intact renal, hepatic, bone marrow and cardiac functions including baseline left ventricular ejection fraction (LVEF) ≥ 55% measured by echocardiography\n* No prior treatment\n\nExclusion Criteria:\n\n* Bilateral or metastatic breast cancer\n* History of other malignancies\n* Severe cardiovascular disease\n* Allergic to any of the regimens",
+        "status": "RECRUITING",
+        "updated": "2026-03-24",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "phase": [
+          "PHASE2"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": "70 Years",
+        "sex": "FEMALE",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07335081",
+        "hash": "7e5491a277adc68f65140fa772b190b029d0f91f27f32305af2d372e919665c7"
+      },
+      {
+        "nct_id": "NCT06874933",
+        "title": "Neoadjuvant Chemotherapy in Combination With Anlotinib and Benmelstobart for HR+/HER2- Breast Cancer (NEOTORCH-BREAST03)",
+        "criteria": "Inclusion Criteria:\n\n1. Female patients aged between 18 and 75 years old.\n2. With an Eastern Cooperative Oncology Group (ECOG) performance status score of 0 to 1.\n3. Patients with histologically or pathologically confirmed invasive ductal carcinoma of the breast, and simultaneously meeting the following conditions:\n\n   T1c (≥1 cm) - 4c N0-2; Histologically confirmed as grade 3 by the research center; Immunohistochemical staining results confirm ER+ (≥1%), HER2 negative (Her2/neu fluorescence in situ hybridization (FISH) ratio ≤ 1.8 or IHC 0 or 1+); and the combined positive score (CPS) is greater than or equal to 10 points. The PD-L1 antibody site detected in our center is 22C3.\n\n   Have not received any previous treatment.\n4. The functional levels of the major organs must meet the following requirements (no blood transfusion, and no use of drugs for increasing white blood cells or platelets within 2 weeks before screening):\n\n   1. Blood routine: Absolute neutrophil count (ANC) \\> 1.5×10⁹/L; platelet count (PLT) \\> 75× 10⁹/L; hemoglobin (Hb) \\> 90 g/L; lymphocyte count ≥ 1.5×10⁹/L.\n   2. Blood biochemistry: Total bilirubin (TBIL) \\< 1.5× the upper limit of normal (ULN); alanine aminotransferase (ALT) and aspartate aminotransferase (AST) \\< 1.5×ULN; alkaline phosphatase \\< 2.5×ULN; blood urea nitrogen/urea (BUN/UREA) and creatinine (Cr) \\< 1.5×ULN.\n   3. Echocardiogram: Left ventricular ejection fraction (LVEF) \\> 55%.\n   4. 12-lead electrocardiogram: The corrected QT interval using the Fridericia method (QTcF) \\< 470 msec.\n5. For premenopausal female patients or those who have not undergone surgical sterilization: Use an effective contraceptive method during the treatment period and for at least 6 months after the last administration of the study treatment.\n6. Voluntarily participate in this study, sign the informed consent form, have good compliance, and be willing to cooperate with the follow-up.\n\nExclusion Criteria:\n\n1. Stage IV breast cancer.\n2. Inflammatory breast cancer.\n3. Have previously received anti-tumor treatment or radiotherapy for any malignant tumor, excluding cured malignant tumors such as carcinoma in situ of the cervix, basal cell carcinoma, or squamous cell carcinoma.\n4. Simultaneously receiving anti-tumor treatment in other clinical trials, including but not limited to chemotherapy, endocrine therapy, biological therapy, bone-modifying drug therapy, or immune checkpoint inhibitor therapy.\n5. Having undergone a major surgical procedure unrelated to breast cancer within 4 weeks before the first administration of the study drug, or the patient has not fully recovered from such a surgical procedure.\n6. Severe heart diseases or disorders, including but not limited to the following diseases:\n\n   A confirmed history of heart failure or systolic dysfunction (left ventricular ejection fraction \\[LVEF\\] less than 50%).\n\n   High-risk uncontrolled arrhythmias, such as atrial tachycardia with a resting heart rate greater than 100 beats per minute (bpm), significant ventricular arrhythmias (such as ventricular tachycardia), or higher-degree atrioventricular block (i.e., Mobitz type II second-degree atrioventricular block or third-degree atrioventricular block).\n\n   Angina pectoris requiring treatment with anti-anginal drugs. Clinically significant valvular heart disease. Electrocardiogram (ECG) showing transmural myocardial infarction. Poorly controlled hypertension (systolic blood pressure greater than 180 mmHg and/or diastolic blood pressure greater than 100 mmHg after drug treatment).\n7. Uncontrolled active infections that require treatment; a history of immunodeficiency, including a positive HIV test result, or suffering from other acquired or congenital immunodeficiency diseases, or a history of organ transplantation.\n8. Patients with active chronic hepatitis B or active hepatitis C (excluding hepatitis B virus carriers, patients with stable hepatitis B after drug treatment \\[negative HBV-DNA test or \\< 50 IU/ml\\], and cured hepatitis C patients \\[negative HCV RNA test\\]).\n9. Have previously received immunotherapy and experienced immune-related adverse events such as immune-related pneumonia or myocarditis, which, as determined by the investigator, may affect the safety of the study drug.\n10. Known history of allergy to the components of this treatment regimen.\n11. Pregnant or lactating female patients, female patients of childbearing potential with a positive baseline pregnancy test result, or patients of childbearing age who are unwilling to use effective contraceptive measures throughout the trial period and within 6 months after the last administration of the study drug.\n12. Suffering from severe concomitant diseases or other comorbidities that may interfere with the planned treatment, or any other situation in which the investigator deems the patient unsuitable for participating in this study.",
+        "status": "RECRUITING",
+        "updated": "2025-08-12",
+        "conditions": [
+          "HR+/HER2- Breast Cancer"
+        ],
+        "phase": [
+          "PHASE2"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": "75 Years",
+        "sex": "FEMALE",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT06874933",
+        "hash": "60c00d9edfa5a57c60181104f2a4b075362258db548808636f0558324771781c"
+      },
+      {
+        "nct_id": "NCT06753357",
+        "title": "Breast Cancer Rehabilitation Needs and Service Uptake",
+        "criteria": "Inclusion Criteria:\n\n1. Female patients\n2. Age 21yrs old and above\n3. Histological diagnosis of breast cancer at any stage (or clinical consensus at a Tumour Board meeting, for example if the condition is metastatic and biopsy is not indicated for any reason)\n4. Started treatment (surgical, medical, radiotherapeutic, or otherwise) with curative or palliative intent\n5. Speak English, Mandarin, or Malay, or Tamil, and are able to understand a verbally-translated version of the questionnaire\n6. Able to provide informed consent\n\nExclusion Criteria:\n\n1. Unable to answer the questionnaire for any reasons such as cognitive impairment or sensory dysfunction\n2. Declined participation",
+        "status": "RECRUITING",
+        "updated": "2026-10-29",
+        "conditions": [
+          "Breast Cancer",
+          "Cancer Survivorship",
+          "Health Attitude"
+        ],
+        "phase": [],
+        "minimum_age": "21 Years",
+        "maximum_age": null,
+        "sex": "FEMALE",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT06753357",
+        "hash": "82b37dce8e1cdf7c60f62ebbc149c6dec106610651fd8821d61cab358dc2736b"
+      },
+      {
+        "nct_id": "NCT02102165",
+        "title": "AURORA: Aiming to Understand the Molecular Aberrations in Metastatic Breast Cancer.",
+        "criteria": "Inclusion Criteria:\n\n1. Female or male ≥ 18 years with diagnosis of locally recurrent/advanced BC not amenable to treatment with curative intent or MBC who have not received more than 1 line of systemic therapy (any type) in the metastatic setting.\n\n   Under protocol 4.0, eligible patients will be limited to locally recurrent/advanced breast cancer not amenable to treatment with curative intent or MBC with:\n   * histopathology-confirmed TNBC as defined by ER \\<1% and HER2 negative following ASCO-CAP guidelines\n   * ILC (either based on ILC morphology or negative E-cadherin expression confirmed by IHC). Mixed ILC/invasive ductal carcinoma are not eligible for the ILC cohort.\n   * late relapse BC (any subtype). Late relapse is defined as a patient with a radiologic or histologic confirmation of advanced or MBC relapse \\> 10 years from the primary BC diagnosis.\n2. Written informed consent prior to registration into the program.\n3. Eastern Cooperative Oncology Group (ECOG) Performance Status 0 or 1.\n4. Availability of primary tumor tissue for research purposes.\n5. Patient must have a metastatic lesion accessible for biopsy and must agree with the biopsy procedure.\n\n   1. Up until protocol 3.0, up to 100 patients with bone-only metastasis have been included without a metastatic biopsy, if plasma samples have been collected at screening, and if the patient met all other eligibility criteria.\n   2. In protocol 4.0, metastatic tumor biopsies from bone lesions will be accepted provided that the chosen site of biopsy was not previously irradiated.\n   3. Brain tissue is accepted if it is obtained through surgical excision not planned for AURORA, but as part of the routine clinical practice.\n6. The biopsy of the metastatic lesion must be conducted either at the initial diagnosis of the BC relapse before the initiation of 1st line systemic therapy or at the 1st disease progression before initiation of a second line systemic treatment. There is no restriction in the type of therapeutic modality considered as 1st line systemic treatment, which can consist of any type of treatment administered after the diagnosis of the advanced BC relapse till the 1st disease progression thereafter.\n7. Biopsies obtained during routine clinical practice are accepted if both formalin-fixed paraffin-embedded (FFPE) and Frozen Tissue (FT) blocks were collected concurrently from the same metastatic lesion and if collected at the pre-specified timelines for AURORA.\n8. Availability of a whole blood, serum and plasma samples collected at the time of screening.\n9. Patient agrees to provide blood samples at regular intervals, from the screening as well as during the follow-up phase of the program.\n\nExclusion Criteria:\n\n1. The patient has received more than 1 line of systemic therapy (any type) in the metastatic setting.\n2. Patients who have received prior palliative radiotherapy to the only site that is accessible to biopsy.\n3. Presence of severe hematopoietic, renal, and/or hepatic dysfunction, including but not restricted to albumin \\< 3 g/dl.\n4. Known increased risk of hemorrhage during biopsy procedure, as evaluated by the treating physician.\n5. Previous or current malignancies of other histologies within the last 5 years, with the exception of in situ carcinoma of the cervix, and adequately treated basal cell or squamous cell carcinoma of the skin.",
+        "status": "RECRUITING",
+        "updated": "2026-08-06",
+        "conditions": [
+          "Metastatic Breast Cancer"
+        ],
+        "phase": [
+          "NA"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT02102165",
+        "hash": "3190a82b50d59c16b5f1a2a26638da9e1c44e2bbe21403b3078f77c82b5fc05b"
+      },
+      {
+        "nct_id": "NCT07299409",
+        "title": "First-Line Sacituzumab Govitecan in Advanced Untreated Triple-Negative Breast Cancer Patients.",
+        "criteria": "Inclusion Criteria:\n\nParticipants must meet all the following criteria to be eligible for participation in this study:\n\n1. Willing and able to provide informed consent.\n2. Age \\>18 years old at the time of informed consent and has signed informed consent before any trial related activities are conducted according to local guidelines.\n3. For participants of child-bearing potential (menstruation within \\<2 years): negative serum pregnancy test within 14-days prior to enrollment and must be willing to use Health Canada-approved effective contraception methods (e.g., hormonal contraceptives, intrauterine device or system, tubal ligation, or double barrier method) starting 1 week prior to study treatment, throughout the study, and for 6 months following the last dose of SG.\n4. For participants considered not of child-bearing potential (postmenopausal): must meet one of the following criteria at the time of study entry:\n\n   i. Prior bilateral oophorectomy ii. Age \\> 60 iii. Age \\< 60 with \\>12 months of spontaneous amenorrhea (not due to chemotherapy, tamoxifen, toremifene, or ovarian suppression) and laboratory confirmation of postmenopausal FSH and estradiol levels per local postmenopausal reference ranges iv. Ovarian suppression with gonadotropin-releasing hormone (GnRH) agonist (e.g., goserelin) initiated \\>28 days before Cycle 1 Day 1\n5. Advanced (locoregionally recurrent and non-operable, or metastatic) triple-negative breast cancer patients not amenable to curative therapy (surgery and/or radiotherapy), including those who are PDL1 negative (combined positive score \\[cps\\] \\<10), immuno-oncology therapy ineligible, or who had early-relapse after neoadjuvant therapy and not eligible for immuno-oncology in the first-line setting.\n6. Histologically and/or cytologically confirmed diagnosis of estrogen-receptor negative breast cancer by local laboratory testing (based on most recently analyzed biopsy).\n7. HER2-negative breast cancer (based on most recently analyzed biopsy) defined as negative in situ hybridization test or an immunohistochemistry (IHC) status of 0, 1+ or 2+. If IHC is 2+, a negative in situ hybridization (FISH, CISH, SISH) test is required by local laboratory testing, as defined in the relevant American Society of Clinical Oncology / College of American Pathologists Guidelines.\n8. Not previously received systemic therapy in the advanced setting.\n9. Participants can have measurable or non-measurable disease by CT or MRI as per RECIST Version 1.1 criteria as evaluated locally. Tumour lesions situated in a previously irradiated area are considered measurable if unequivocal progression has been documented in such lesions since radiation. All radiology studies must be performed within 28-days of Day 1 Cycle 1.\n10. Eastern Cooperative Oncology Group (ECOG) performance status 0-1.\n11. Life expectancy \\> 3 months.\n12. Acceptable bone marrow and organ function defined by the following laboratory values without transfusion or growth factor support within 2 weeks of treatment initiation:\n\n    a. Absolute neutrophil count \\> 1.0 x 109/L i. Platelets \\> 100 x 109/L ii. Hemoglobin \\> 90 g/dL iii. Potassium, sodium, calcium (corrected for serum albumin), and magnesium within normal limits.\n\n    iv. INR \\< 1.5 v. Serum creatinine \\<1.5 x upper limit of normal (ULN) or calculated (Cockroft-Gault) or measured creatinine clearance ≥50 mL/min/1.73 m2 b. In absence of liver metastases, ALT and AST should be below \\<3.0 x ULN. If the participant has liver metastases, ALT and AST should be \\< 5.0 x ULN.\n\n    c. In absence of liver metastases, total serum bilirubin \\< ULN; If the participant has liver metastases, total bilirubin \\< 3.0 x ULN with direct bilirubin \\< 1.5 x ULN.\n13. Consents to allow access and provision of pre- and post-treatment biopsy specimens for study purposes.\n14. Able to communicate with the Investigator and comply with the requirements of the study procedures.\n15. Controlled brain metastasis (as per clinical determination) is allowed in the study at least 4 weeks before treatment. Controlled brain metastasis is defined as asymptomatic brain metastasis or no longer requiring high doses of corticosteroids (\\>10 mg Dexamethasone per day) for central nervous system (CNS) symptom management. Anticonvulsants and stable corticosteroids dose can be included in the study.\n\nWaivers to the inclusion criteria will NOT be allowed.\n\nExclusion Criteria:\n\nParticipants are excluded from the study if any of the following criteria apply:\n\n1. Are within 4 weeks of participating in any other type of medical research judged by the Investigator to not be scientifically or medically compatible with this study.\n2. Tumour not accessible or not safe to perform biopsies.\n3. Has a known hypersensitivity to SG, irinotecan or its active metabolite SN-38.\n4. Has received prior antibody-drug conjugate containing a topoisomerase 1 inhibitor.\n5. Has a history of significant cardiovascular diseases, such as congestive heart failure greater than New York Heart Association (NYHA) Class II, unstable angina, myocardial infarction, serious cardiac arrhythmia, clinically significant electrocardiogram (ECG) findings or any other clinically significant cardiovascular condition, as determined by the Investigator.\n6. Has a history or evidence of any condition or laboratory abnormality that would place the participant at undue risk, as determined by the Investigator.\n7. Currently active Hepatitis B virus (HBV) or active Hepatitis C virus (HCV).\n\n   1. For participants with a history of HBV infection, a hepatitis B core antibody test should be conducted at screening. If positive, hepatitis B DNA testing will be performed and if active HBV infection is ruled out, the participant may be eligible.\n   2. Those who are HCV antibody positive with undetectable HCV viral load may be eligible.\n8. Has an active human immunodeficiency virus (HIV) infection (e.g., with detectable viral load).\n\n   a. Participants positive for HIV-1 or 2 with a history of Kaposi sarcoma and/or Multicentric Castleman Disease.\n9. Has not had resolution of all acute toxic effects of prior anti-cancer therapy to CTCAE version 5.0 grade \\<1 (except toxicities not considered a safety risk for the participant at Investigator's discretion, e.g. grade 2 peripheral neuropathy from prior chemotherapy).\n10. Have an active second malignancy. Participants with a history of malignancy that has been completely treated, with no evidence of active cancer for 3 years prior to enrollment, or participants with surgically cured tumours with low risk of recurrence (e.g., non-melanoma skin cancer, histologically confirmed complete excision of carcinoma in situ, or similar) are allowed to enroll.\n11. Have known, untreated, active central nervous system (CNS) metastases. Participants with previously treated brain metastases may participate provided they have stable CNS disease, defined as no longer symptomatic from brain metastasis or no longer requires higher doses of corticosteroids (\\>10mg Dexamethasone per day) for CNS symptom management. Anticonvulsants and stable corticosteroids dose can be included in the study. Screening for brain metastasis is not required for enrollment.\n12. Pregnancy or breast feeding.\n13. Has inadequate hematologic, renal and hepatic function as outlined above in inclusion criteria.\n14. Has a pre-existing condition with uncontrolled diarrhea, chronic inflammatory bowel disease (Ulcerative colitis, Crohn's Disease), or gastrointestinal perforation within 6-months prior to enrollment.\n15. Has active serious infection requiring antibiotics.\n16. Have other concurrent medical or psychiatric conditions that, in the Investigator's opinion, may confound study interpretation or prevent completion of study procedures and follow-up examinations.\n17. Received a live vaccine within 30 days prior to enrollment.\n18. Current and/or prior use of systemic anticancer therapies, aside from the study drug. High-dose systemic corticosteroids (\\>20mg of prednisone or its equivalent) is not allowed within 2 weeks of Cycle 1 Day 1. Premedication with corticosteroids or the use of corticosteroids for treatment-related adverse events are permitted.\n19. Persons of child-bearing potential (i.e., menstruation within \\< 2 years) who are unable or unwilling to use Health Canada approved highly effective methods of contraception (hormonal contraceptives, intrauterine device or system, vasectomy, tubal ligation, or double-barrier method), or abstinence during the treatment period and for 6 months following last dose of study drug.",
+        "status": "RECRUITING",
+        "updated": "2026-10-06",
+        "conditions": [
+          "Advanced Triple Negative Breast Cancer",
+          "Breast Cancer Metastatic",
+          "Breast Cancer"
+        ],
+        "phase": [
+          "PHASE2"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07299409",
+        "hash": "54bbb9e38443c0f78ed9f461b82ebe40a615cc3b2438c34bfdebcf3026d72d0f"
+      },
+      {
+        "nct_id": "NCT07023887",
+        "title": "Prospective Study of EXErcise Regimens After Treatment for Breast Cancer for Hypertrophy and Conditioning",
+        "criteria": "Inclusion Criteria:\n\n1. Age 20-89 years\n2. Women prescribed exercise as a Standard of Care\n3. Women with a biopsy proven diagnosis of ductal carcinoma in situ (DCIS) or invasive carcinoma of the breast\n4. Women must have undergone treatment for breast cancer, including one or more of the following: surgery, radiation therapy, chemotherapy, immunotherapy, or hormonal therapy.\n5. Women undergoing active chemotherapy are not allowed on study. Immunotherapy or targeted agent usage is allowed.\n6. Women with \\> 6 months of resistance training experience under expert guidance by a CSCS\n\nExclusion Criteria:\n\n1. Any current treatment with cytotoxic chemotherapy for breast cancer\n2. Inability to safely engage in group sessions of resistance training as deemed by study Pl\n3. Severe arthritic, joint, cardiovascular, or musculoskeletal condition deemed by Pl to be unsafe to engage in resistance training\n4. Beta blocker or GLP-1 inhibitor medications\n5. Pregnant women\n6. Males",
+        "status": "RECRUITING",
+        "updated": "2026-09-30",
+        "conditions": [
+          "Cancer",
+          "Breast Cancer"
+        ],
+        "phase": [],
+        "minimum_age": "20 Years",
+        "maximum_age": "89 Years",
+        "sex": "FEMALE",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07023887",
+        "hash": "5147efed7d7200431fe759ca426b418fb01838ed0ea985335aa6652a708b6635"
+      },
+      {
+        "nct_id": "NCT07140172",
+        "title": "Axillary Radiotherapy or Axillary Lymph Node Dissection in Patients With Clinically Node- Positive Breast Cancer Undergoing Upfront Tailored Axillary Surgery",
+        "criteria": "Inclusion Criteria at screening:\n\n* Written informed consent according to ICH/GCP regulations prior to any trial specific procedures.\n* Patients ≥ 18 years of age.\n* Node-positive breast cancer (histologically or cytologically proven both in primary tumor and in lymph node) American Joint Committee on Cancer/ International Union Against Cancer (AJCC/UICC) stage II-III (all molecular subtypes allowed).\n* Node-positivity detected by imaging and non-palpable (iN+) and confirmed by pathology.\n* Node-positivity palpable (cN1-3) and confirmed by pathology.\n* Occult breast cancer is allowed, if biopsy-proven axillary lymphatic metastasis is present.\n* Eligible for primary ALND or SLN procedure and either:\n\n  * Newly diagnosed.\n  * Isolated in-breast recurrence or second ipsilateral breast cancer after previous breast conserving surgery and sentinel procedure and at least 3 years disease free and no prior axillary dissection or axillary RT.\n* Upfront surgery setting.\n* Most suspicious axillary lymph node clipped. (If clipping is not part of the routine, this should be done after consent of the patient as a study procedure.)\n* Ability to complete the QoL questionnaires.\n* WHO performance status 0-2\n* Adequate condition for general anesthesia, breast cancer surgery and radiotherapy.\n* Adult patients (≥18 years of age).\n* Women of child-bearing potential are using effective contraception (condom, diaphragm, intrauterine device), are not pregnant or lactating and agree not to become pregnant during trial treatment (until end of RT) and thereafter during the time recommended by the guidelines - also for adjuvant systemic therapies. A negative pregnancy test before registration is required for all women of child-bearing potential.\n* Men agree not to father a child during trial treatment and for 6 months afterward.\n\nExclusion criteria at screening:\n\n* Stage IV breast cancer.\n* Clinical N3c breast cancer without axillary disease (clinical N3a and clinical N3b are allowed).\n* Clinical N2b breast cancer (clinical N2a is allowed).\n* Contralateral breast cancer within 3 years.\n* Prior axillary surgery (except prior sentinel node procedure in case of in-breast recurrence).\n* Prior regional radiotherapy.\n* Neoadjuvant treatment with the exception of bridging therapy given for less than 3 months.\n* History of hematologic or primary solid tumor malignancy, unless in remission for at least 3 years from pre-registration with the exception of adequately treated cervical carcinoma in situ or localized non-melanoma skin cancer.\n* Any other serious underlying medical, psychiatric, psychological, familial or geographical condition, which in the judgment of the investigator may interfere with the planned staging, treatment and follow-up, affect patient compliance or place the patient at high risk from treatment-related complications.\n\nExclusion criteria at randomization (intraoperatively):\n\n* Absence of clip in the specimen radiography.\n* Palpable disease left behind in the axilla after TAS.\n* No SLN identified in the axilla.",
+        "status": "RECRUITING",
+        "updated": "2026-10-14",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "phase": [
+          "NA"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07140172",
+        "hash": "499c671b7de570c8a60c4bc3efe38082b12b861ada4f732e521a848a2df2c59a"
+      }
+    ],
+    "type 2 diabetes": [
+      {
+        "nct_id": "NCT06003634",
+        "title": "OASIS: Peer Support for T2DM in Appalachia (Peer Coaches)",
+        "criteria": "Inclusion Criteria:\n\n* Age greater than or equal to 55 years\n* Resident in Rural Kentucky\n* Positive diagnosis of Type 2 Diabetes Mellitus\n* HbA1c less than 7.5 for peer coaches\n* Passing score on cognitive assessment administered by study personnel\n* English Speaking\n\nExclusion Criteria:\n\n* Age less than 55 years\n* Not a resident of a Rural Kentucky County\n* No Type 2 Diabetes Mellitus Diagnosis\n* Cognitive Impairment\n* Non-English Speaking",
+        "status": "RECRUITING",
+        "updated": "2026-06-17",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phase": [
+          "NA"
+        ],
+        "minimum_age": "55 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT06003634",
+        "hash": "b62ad1a158142e0db8da2e37c84c0a893035ea1732e328669f14c4d737a25fb9"
+      },
+      {
+        "nct_id": "NCT05695092",
+        "title": "Anti-Gravity Muscle Strength and Risk of Diabetic Foot Ulcer in Type 2 Diabetes Mellitus",
+        "criteria": "Inclusion Criteria\n\n* Diagnosed case of type 2 diabetes mellitus.\n* Both male and female participants with ages 40-70 years.\n* Patients with and without diabetic neuropathy, recent HbA1c results (\\>6.5%), and stable antidiabetic therapy.\n\nExclusion Criteria\n\n* Patients with type 1 diabetes mellitus.\n* Patient with history of neurological or musculoskeletal disorders.\n* Presence of acute diabetic complications.\n* Current or recent use of systemic corticosteroids, chemotherapy, or drugs affecting muscle strength.\n* Patient with severe comorbidities.\n* Inability to perform or complete anti-gravity muscle testing due to amputation, severe contractures, or immobility.\n* Pregnant or lactating women.\n* Mental illness with medical treatment that could have negatively influenced daily life actions.\n* Patients unwilling or unable to provide informed consent or cooperate with study procedures.",
+        "status": "RECRUITING",
+        "updated": "2026-12-07",
+        "conditions": [
+          "Type 2 Diabetes Mellitus (T2DM)",
+          "Diabetic Foot Ulcer (DFU)",
+          "Peripheral Neuropathy",
+          "Peripheral Arterial Disease(PAD)"
+        ],
+        "phase": [],
+        "minimum_age": "40 Years",
+        "maximum_age": "70 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT05695092",
+        "hash": "462fcb1fd02248aa712e6d5d88b85b4362442e9d95a72d620d3a7911667ab899"
+      },
+      {
+        "nct_id": "NCT05770687",
+        "title": "SGLT2 Inhibitors on Clinical Outcomes and Left Ventricular Remodeling in Type 2 Diabetic Patients with Acute Myocardial Infarction, a Prospective, Multi-center Registry Study",
+        "criteria": "Inclusion Criteria:\n\n* Acute myocardial infarction who were treated with percutaneous coronary intervention\n* Type 2 diabetes mellitus\n* Started SGLT2 inhibitors \\<1 month before/after PCI\n\nExclusion Criteria:\n\n* Type 1 diabetes mellitus\n* Insulin / GLP-1 analogue users\n* Previous users of SGLT2 inhibitors\n* Pregnancy",
+        "status": "RECRUITING",
+        "updated": "2025-01-03",
+        "conditions": [
+          "Myocardial Infarction",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phase": [],
+        "minimum_age": "19 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT05770687",
+        "hash": "0ccb261a0e6df033bd5f288d1a79c7e2c6de017f6e216336fce1fad51a6427ea"
+      },
+      {
+        "nct_id": "NCT07509671",
+        "title": "The Treatment of Painful Diabetic Neuropathy With Diet",
+        "criteria": "Inclusion Criteria:\n\n* Definitive diagnosis of type II diabetes mellitus (HgA1c ≥ 6.5) or pre-diabetes (HgA1c 5.7-6.4)\n* objective documentation of peripheral neuropathy on EMG/NCS testing defined as a sural-to-radial amplitude ratio of 0.21 or less\n* presence of painful neuropathy in addition to decreased sensation\n* with pain rated ≥4/10 on a 0-10 numerical rating scale (NRS)\n* age 18 years or older\n* ability to provide informed consent\n* ability to attend follow-up visits.\n\nExclusion Criteria:\n\n* Potential causes of neuropathy other than type II diabetes mellitus (as listed below)\n* type I diabetes\n* vitamin B12 deficiency\n* folate deficiency\n* thyroid dysfunction,\n* other nutritional deficiencies\n* autoimmune disorders\n* inflammatory disorders\n* HIV/AIDS\n* exposure to metals or toxins\n* multiple myeloma,\n* moderate to severe lumbar stenosis with neurogenic claudication",
+        "status": "RECRUITING",
+        "updated": "2026-04-30",
+        "conditions": [
+          "Painful Diabetic Neuropathy (PDN)",
+          "Peripheral Neuropathy With Type 2 Diabetes",
+          "Vegan Diet"
+        ],
+        "phase": [
+          "NA"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07509671",
+        "hash": "f8e3047abc4f1684032560df3899625fb0536bb73900620b4c4d71d2c76f49a0"
+      },
+      {
+        "nct_id": "NCT05427084",
+        "title": "Canagliflozin Targeting Vascular Inflammation",
+        "criteria": "Inclusion Criteria:\n\n* 1\\) Stable CAD (over 60 days post-myocardial infarction).\n* 2\\) Diabetes\n* 3\\) given informed consent.\n\nExclusion Criteria:\n\n1. severe LV dysfunction (EF\\<50%);\n2. decompensated heart failure;\n3. active infection (e.g. pneumonia, active skin infections, and on antibiotics);\n4. active inflammatory conditions (e.g. rheumatoid arthritis, chronic inflammatory bowel disease, SLE, systemic anti-inflammatory therapy (e.g. prednisone, methotrexate));\n5. pregnancy (all women of child bearing potential will have a negative BHCG test;\n6. breastfeeding;\n7. Women of childbearing potential who refuse to use two forms of contraception (this includes at least one form of highly effective and one effective method of contraception) throughout the study OR men capable of fathering a child who refuse to use contraception.\n8. glomerular filtration rate (GFR) \\<50 ml/min/1.72m2;\n9. Use of p-glycoprotein inhibitor (e.g. cyclosporine, verapamil, or quinidine) or a strong CYP3A4 inhibitor (e.g. ritonavir, clarithromycin, or ketoconazole);\n10. Hemoglobin \\< 105(women) \\<110 (men) g/L; WBC \\< 3.0x 10(9)/L, platelet count\\< 110x 10(9)/L;\n11. Patient with a history of cirrhosis, chronic active hepatitis or severe hepatic disease or with alanine aminotransferase (ALT) levels greater than 3 times the upper limit of normal.\n12. unable to give informed consent;",
+        "status": "RECRUITING",
+        "updated": "2026-05-06",
+        "conditions": [
+          "Diabetes Type 2",
+          "Coronary Artery Disease"
+        ],
+        "phase": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT05427084",
+        "hash": "b0066befdd9bc653d9f320947c641814c131e54aa013020d053b6aeac642b81f"
+      },
+      {
+        "nct_id": "NCT06958302",
+        "title": "The Relation Between Diabetic Neuropathy and Muscle Mass in Type 2 Diabetes Mellitus Patients",
+        "criteria": "Inclusion Criteria:\n\n* The study group consisted of patients diagnosed with Type 2 diabetes mellitus aged ≥45 years old\n\nExclusion Criteria:\n\n* Type 1 DM, gestational diabetes mellitus\n* Severe cardiopulmonary disease, significant/previous neurological disorder (e.g., ischemic stroke, Parkinson disease) causing difficulty during daily activities (e.g., walking), visual deficit, and psychiatric problem\n* Other neuropathy-associated factors such as: alcohol, nutrition, poisoning and drug addiction\n* Patients with renal diseases, malignancy and autoimmune diseases\n* Patients on long term use of Steroids",
+        "status": "RECRUITING",
+        "updated": "2025-05-06",
+        "conditions": [
+          "Diabetic Neuropathy",
+          "Sarcopenia"
+        ],
+        "phase": [],
+        "minimum_age": "45 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT06958302",
+        "hash": "bfc0672c87a2e1e5704e3589f8e6578050539f5fb6a31c5d6ab6031854c57c67"
+      },
+      {
+        "nct_id": "NCT05960656",
+        "title": "SGLTi, Hepatic Glucose Production and Ketogenesis",
+        "criteria": "Patients with T2D\n\nInclusion Criteria:\n\n* Ages 30-75\n* BMI (Body Mass Index) 21-45 kg/m2\n* HbA1c = 7.0-11%\n* eGFR (estimated glomerular filtration rate)\\> 60 ml/min/1.73m2\n* Blood Pressure (BP)≤160/90 mmHg\n* Participants must be in general good health based on medical history, physical exam, screening blood chemistries, CBC (Complete Blood Count), TSH/T4 (thyroid/thyroxine hormone), EKG (electrocardiogram), and urinalysis (UA)\n* Stable body weight (±1.5 kg) over the last 3 months and must not participate in an excessively heavy exercise program\n* Patients treated with diet, Sulfonylureas, Metformin, or Sulfonylureas/Metformin (Sulfo/MET)\n* Participants receiving a Glucagon like peptide -1 receptor agonist (GLP1-RA) must be on a stable dose for at least three months prior to study enrollment.\n* Participants receiving a Dipeptidyl peptidase 4 inhibitors (DPP-4 inhibitor) must be on a stable dose for at least two months prior to study enrollment.\n* SGLT2 inhibitors must be discontinued at least two months prior to study enrollment.\n* Statin therapy is permissible if the dose has been stable for at least 3 months\n\nEXCLUSION CRITERIA\n\nAn individual who meets any of the following criteria will be excluded from participation in this study:\n\n* Patients treated with Thiazolidinediones (TZDs), or Insulin are excluded.\n* Patients taking medications other than Sulfonylureas/Metformin (SU/MET), stable dose of GLP1-RA and DPP4i known to affect glucose metabolism are excluded. Patients taking SGLT2i within 2 months of screening visit will be excluded from participating in this study, however they may be asked whether they would agree to discontinue the medication for two months to become eligible. (Please see clarification below.) \\*\n* Subjects with evidence of proliferative retinopathy or estimated glomerular filtration rate (eGFR) \\< 60 are excluded\n* Women of childbearing potential are excluded unless they are taking/using appropriate contractive medications/devices \\* Only participants who are taking SGLT2 inhibitors during the prescreening period will be asked to discontinue the medication at least two months prior to the screening visit. If they agree, they will return for an HbA1c measurement four weeks after stopping the SGLT2 inhibitor.\n\nIf their HbA1c rises to greater than 10%, treatment will be initiated with either metformin, a DPP-4 inhibitor, or a sulfonylurea. We do not anticipate any adverse effects during this initial period, provided the HbA1c remains below 10%.\n\nHbA1c will be measured using a fingerstick test, which requires only a minimal amount of blood. No compensation will be provided during this phase.\n\nAfter two months of medication discontinuation, participants will return for a screening visit. If they meet all eligibility criteria, they will be enrolled in the study and payment done by protocol.",
+        "status": "RECRUITING",
+        "updated": "2026-07-17",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "phase": [
+          "PHASE1"
+        ],
+        "minimum_age": "30 Years",
+        "maximum_age": "75 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT05960656",
+        "hash": "9b9775b084bf0e6064aff7f4a9982e22c7aebc432c2fbb6c66ec51415babb1ff"
+      },
+      {
+        "nct_id": "NCT05156736",
+        "title": "Pakistan Study of Premature Coronary Atherosclerosis in Young Adults",
+        "criteria": "Inclusion Criteria:\n\n* Native Pakistani\n* Men aged 35-60 years \\& women aged 35-65 years\n* Willing to consent to participation\n\nExclusion Criteria:\n\neGFR \\< 60 ml/min/1.73m2\n\nPregnant women\n\nHistory of stroke or MI (CABG or PCI)\n\nHistory of Peripheral arterial disease\n\nWeight more than 102 Kg\n\nAny active malignancy\n\nKnown contraindication from contrast used in cardiac CTA\n\nExpected migration from residential area within 5 years",
+        "status": "RECRUITING",
+        "updated": "2023-04-07",
+        "conditions": [
+          "Atherosclerotic Plaque",
+          "Diabetes Mellitus, Type 2",
+          "Hypertension",
+          "Stroke"
+        ],
+        "phase": [],
+        "minimum_age": "35 Years",
+        "maximum_age": "65 Years",
+        "sex": "ALL",
+        "healthy_volunteers": true,
+        "url": "https://clinicaltrials.gov/study/NCT05156736",
+        "hash": "aa20dd75136f864bfef64f369a0d0171808d6052cda65b89af9b2e7f2c25f359"
+      }
+    ],
+    "asthma": [
+      {
+        "nct_id": "NCT07589439",
+        "title": "Dose-Ranging Study of LQ036 Single-Domain Antibody Nebulization Solution in Poorly Controlled Asthma",
+        "criteria": "Inclusion Criteria:\n\n* Outpatients, aged 12 to 75 years inclusive, male or female, with body mass index (BMI) between 18 and 30 kg/m² inclusive. For participants aged 12 to 17 years, body weight must be ≥30 kg.\n* Diagnosed with bronchial asthma according to the 2025 Global Initiative for Asthma (GINA) guidelines prior to screening, with a documented history of asthma for ≥12 months.\n* For at least 3 months prior to screening, the participant has used inhaled corticosteroids (ICS) combined with at least one controller medication, and has maintained a stable treatment regimen and dosage for at least 1 month prior to screening. Low, medium, and high maintenance doses of ICS are defined according to the 2025 GINA guidelines (if multiple nebulized or combined administration methods are used, doses are to be combined).\n* At screening, pre-bronchodilator FEV₁ is ≥40% and \\<80% of the predicted normal value. For participants on low-dose ICS, pre-bronchodilator FEV₁ is ≥40% and \\<85% of the predicted normal value.\n* At screening, Asthma Control Questionnaire-5 (ACQ-5) score ≥1.5.\n* At screening, a positive bronchodilator reversibility test (increase in FEV₁ of ≥12% and an absolute increase of ≥200 mL, 15-30 minutes after inhalation of 400 μg salbutamol). If the reversibility test does not reach the positive threshold, one additional test is permitted within 7 days (excluding the day of the initial test). Alternatively, documented evidence of a positive bronchodilator reversibility test within 2 years prior to screening is acceptable.\n* At screening, blood eosinophil (EOS) count ≥150 cells/μL or fractional exhaled nitric oxide (FeNO) ≥25 ppb.\n* Experienced ≥1 severe exacerbation within the 12 months prior to screening (not required for participants on low-dose ICS).\n* Participants fully understand the purpose, nature, methods, and possible adverse reactions of the study, voluntarily agree to participate, and sign the informed consent form before any study procedures begin.\n* At randomization, pre-bronchodilator FEV₁ has increased by ≤20% from the screening value, and remains ≥40% and \\<80% of the predicted normal value (for participants on low-dose ICS, pre-bronchodilator FEV₁ is ≥40% and \\<85% of the predicted normal value).\n* At randomization, ACQ-5 score ≥1.5.\n* During the run-in period, participant compliance with run-in medication and background medication is ≥80% and ≤120%, compliance with daily diary completion is ≥80%, and there are complete data for at least 4 days within the 7 days prior to randomization.\n\nExclusion Criteria:\n\n* Life-threatening asthma, defined as an asthma episode requiring intubation within 1 year prior to screening or during the run-in period, and/or a history of hypercapnia, respiratory arrest, hypoxic seizures, asthma-related syncopal episodes, etc.\n* Experienced a severe asthma exacerbation within 1 month prior to screening.\n* History of allergy to biologics, or known hypersensitivity to any component of the investigational product.\n* Use of biologics (including but not limited to anti-IgE, anti-IL-5, anti-IL-5 receptor, anti-IL-4/13 receptor, anti-TSLP monoclonal antibodies, etc.) and/or systemic immunosuppressants (including but not limited to methotrexate, cyclosporine, mycophenolate mofetil, tacrolimus, penicillamine, sulfasalazine, hydroxychloroquine, azathioprine, cyclophosphamide) for inflammatory diseases within 8 weeks or 5 half-lives (whichever is longer) prior to screening.\n* Received intravenous immunoglobulin (IVIG) or allergen-specific immunotherapy (SIT) within 3 months prior to screening.\n* Received systemic corticosteroids (excluding topical, ophthalmic, or intranasal corticosteroids), antibiotics, antifungals, antivirals, antiparasitic drugs, non-selective beta-blockers, or herbal medicines with anti-asthmatic effects within 1 month prior to screening or during the run-in period.\n* Received live or attenuated vaccine within 3 months prior to screening, or plan to receive live or attenuated vaccine during the study period.\n* Underwent bronchial thermoplasty within 12 months prior to screening.\n* Underwent major surgery within 8 weeks prior to screening, or plans to undergo surgery requiring general anesthesia or hospitalization for \\>1 day during the study period.\n* In the investigator's judgment, presence of respiratory diseases other than asthma, including but not limited to chronic obstructive pulmonary disease (COPD), asthma-COPD overlap syndrome (ACOS), or any other significant lung disease (e.g., active pneumonia, idiopathic pulmonary fibrosis, pneumothorax, atelectasis, pulmonary fibrosis, bronchopulmonary dysplasia, bronchiectasis, etc.), that may place the participant at undue risk or affect the evaluation of study results.\n* Based on imaging and investigator judgment, presence of active tuberculosis or non-tuberculous mycobacterial infection, untreated latent tuberculosis, or history of incompletely treated tuberculosis.\n* Active autoimmune disease or autoimmune disease requiring immunosuppressive therapy, such as rheumatoid arthritis, inflammatory bowel disease, primary biliary cirrhosis, systemic lupus erythematosus, multiple sclerosis, etc.\n* Blood EOS \\>1500 cells/μL at screening, or other systemic diseases that may cause elevated peripheral blood EOS count (e.g., hypereosinophilic syndrome, eosinophilic granulomatosis with polyangiitis, eosinophilic esophagitis, etc.), which in the investigator's judgment may affect the evaluation of the drug.\n* Known or suspected immunodeficiency, including history of invasive opportunistic infection (e.g., histoplasmosis, listeriosis, coccidioidomycosis, pneumocystosis, aspergillosis) even if resolved; or presence of unusually frequent, recurrent, or prolonged infections suggestive of an immunocompromised state.\n* Known parasitic infection, or suspected or high-risk parasitic infection in the investigator's judgment.\n* Active infection (e.g., upper respiratory tract infection) within 1 month prior to screening or during the run-in period, or acute infection requiring systemic anti-infective therapy.\n* History of lymphoproliferative disease or malignancy (participants with basal cell carcinoma, localized squamous cell carcinoma of the skin, or cervical carcinoma in situ are eligible if they have completed curative treatment and have had no evidence of recurrence for at least 12 months prior to signing informed consent), or other medical history that in the investigator's judgment may affect the evaluation of the drug.\n* Presence of any other severe and/or uncontrolled disease or treatment that, in the investigator's judgment, may affect the evaluation of the drug, including but not limited to: severe neurological disease, severe mental disorder, uncontrolled diabetes mellitus, uncontrolled hypertension, major cardiovascular disease, corrected QT interval prolongation (male \\>450 ms, female \\>470 ms, Fridericia's formula), or persistent arrhythmia.\n* Current smoker or cessation of smoking for \\<6 months; or former smoker with a smoking history of ≥10 pack-years (pack-years = \\[cigarettes per day / 20\\] × years of smoking).\n* Positive serology for hepatitis B surface antigen (HBsAg), hepatitis C virus (HCV) antibody, human immunodeficiency virus antibody, or Treponema pallidum antibody at screening (participants with positive HBsAg but HBV-DNA below the lower limit of detection, or positive HCV antibody but HCV-RNA below the lower limit of detection, are eligible).\n* Participants with severe liver or kidney dysfunction, such as aspartate aminotransferase (AST) or alanine aminotransferase (ALT) \\>3 × upper limit of normal (ULN), or serum creatinine \\>1.5 × ULN.\n* Pregnant or breastfeeding women; women planning to become pregnant during the study or within 3 months after the end of the study; fertile women or men who, in the investigator's judgment, cannot use medically accepted reliable contraception from signing informed consent until 3 months after the last dose of study drug; positive pregnancy test result at screening or before randomization for fertile women.\n* Participation in another clinical study of a drug or device within 3 months prior to signing informed consent, with use of investigational drug/device; or still within the follow-up period of another clinical study or within 5 half-lives of the investigational drug (whichever is longer) at the time of signing informed consent.\n* History of blood donation or significant blood loss, blood transfusion, or use of blood products within 3 months prior to screening.\n* Known or suspected non-compliance, drug abuse, substance abuse, or alcohol abuse (daily pure alcohol intake \\>40 g for males, \\>20 g for females).\n* Any condition that, in the investigator's judgment, makes the participant unsuitable for participation in this clinical trial.",
+        "status": "RECRUITING",
+        "updated": "2026-06-25",
+        "conditions": [
+          "Asthma"
+        ],
+        "phase": [
+          "PHASE2"
+        ],
+        "minimum_age": "12 Years",
+        "maximum_age": "75 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07589439",
+        "hash": "fad53c7b9902848fa65e1dec7cc291f4e2a8db51bc28192c9629f5c5e289f469"
+      },
+      {
+        "nct_id": "NCT06951867",
+        "title": "Tezspire Cardiac Events PASS",
+        "criteria": "Inclusion Criteria:\n\n* patients with a diagnosis of asthma receiving tezepelumab or high-intensity SOC treatment for severe asthma at any point during the study inclusion period.\n\nExclusion Criteria for both exposed and unexposed groups include:\n\n* \\<12 months of data availability prior to index date,\n* age \\<12 years at index date,\n* history of congenital heart disease or heart transplant outcome-specific exclusion criterion applied for each objective will include the presence of non-fatal myocardial infarction or stroke and the specific outcome of interest in the 180 days prior to index date\n* for comparative analysis, an additional exclusion criterion will be considered, i.e. exposure to non-tezepelumab biologics on index date or within the 5-half-life clearance period of the biologic\n* matching criteria (including, among other variables, the type and duration of SOC exposure in the 12 months before index date and propensity score \\[PS\\] matching) will be applied to ensure exposed and unexposed patients' comparability",
+        "status": "RECRUITING",
+        "updated": "2026-09-18",
+        "conditions": [
+          "Cardiovascular Events",
+          "MACE"
+        ],
+        "phase": [],
+        "minimum_age": "12 Years",
+        "maximum_age": "130 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT06951867",
+        "hash": "e722ef991e95b55df36d2e20da7d1ef374a989618f2bc945b6d5949228147ad2"
+      },
+      {
+        "nct_id": "NCT06713512",
+        "title": "InvEstigating oeStrogen Signalling and the Effect upoN the exTracelluar Matrix In pAtients With Obstructive Lung Disease",
+        "criteria": "Inclusion Criteria:\n\n1. Men and women aged \\&gt; 18 years.\n2. For female participants: pre-menopausal, peri-menopausal and post-menopausal women can all be included.\n3. Participants willing and able to give informed consent for participation in the study.\n4. Healthy controls \\&lt;10 pack year history (participants without Asthma or COPD).\n\nExclusion Criteria:\n\n1. Known or suspected current pulmonary tuberculosis, HIV (human immunodeficiency virus), Hepatitis B Virus, Hepatitis C Virus.\n2. Alcohol or recreational drug abuse, is defined as when the use is harmful as per NHS definition.\n3. History of psychiatric, medical, or surgical disorders.\n4. Pregnant\n5. Unable to provide written informed consent\n6. History of advanced medical conditions with an expected prognosis of \\&lt; 3 years.\n7. Patients with a history of active cancer.\n8. Patients on long term oxygen (ambulatory oxygen).",
+        "status": "RECRUITING",
+        "updated": "2024-12-03",
+        "conditions": [
+          "Chronic Obstructive Lung Disease",
+          "Respiratory Ilness",
+          "Estrogen Deficiency",
+          "Asthma"
+        ],
+        "phase": [],
+        "minimum_age": "18 Years",
+        "maximum_age": "99 Years",
+        "sex": "ALL",
+        "healthy_volunteers": true,
+        "url": "https://clinicaltrials.gov/study/NCT06713512",
+        "hash": "90ace9039aae58800a26b89b2bbf4aa7459701cb96d98ce8a806077df5ac2f21"
+      },
+      {
+        "nct_id": "NCT07705737",
+        "title": "Rademikibart IV for Acute Asthma and COPD Exacerbation",
+        "criteria": "Inclusion Criteria - Asthma cohort\n\n* Body weight of ≥40 kg and BMI ≤45 kg/m2 at SV1a.\n* Physician-diagnosed asthma\n* Currently receiving treatment with low, medium, to high dose ICS in combination with at least 1 additional asthma controller medication.\n* Must have experienced at least 1 asthma exacerbation requiring the use of systemic corticosteroids.\n* Participants in a stable condition, must have a historical peripheral blood eosinophil count of ≥250 cells/μL and/or FeNO ≥ 25 ppb.\n* Current acute asthma exacerbation requiring an urgent healthcare visit for treatment.\n* Peripheral blood eosinophil count of ≥300 cells/µL as part of the assessment of an index acute asthma exacerbation.\n* Requires systemic corticosteroid as SoC in the urgent healthcare setting to treat the current acute asthma exacerbation.\n* FEV1 ≥30% predicted.\n\nExclusion Criteria - Asthma cohort\n\n* Regular use of immunosuppressive medication.\n* Unstable ischemic heart disease, cardiomyopathy, heart failure, uncontrolled hypertension.\n* Current or former smoker, with a smoking history of ≥5 pack-years if \\<30 years old or ≥10 pack-years if ≥30 years old\n* COPD and other clinically significant pulmonary disease other than asthma.\n* Known or suspected history of immunosuppression.\n* History of known immunodeficiency disorder or hepatitis B or C.\n* History of alcohol abuse and/or drug abuse.\n* Recent history of cancer except basal cell carcinoma or in situ carcinoma of the cervix or other malignancies treated with apparent success with curative therapy.\n* Female participant who is pregnant, lactating or breast-feeding.\n* Recent receipt of any marketed nonbiologic drug that modulates type 2 cytokines.\n* Recent receipt of any marketed biologic drug or any investigational biologic for asthma or other diseases.\n* Recent live, attenuated vaccinations or planned live, attenuated vaccinations during the trial.\n* Participants that have been recently treated with bronchial thermoplasty.\n* Recent receipt of any investigational nonbiologic drug.\n* A recent chest X-ray or computed tomography with findings that are inconsistent for an asthmatic population.\n\nInclusion Criteria - COPD cohort\n\n* Body weight of ≥45 kg and BMI ≤45 kg/m2\n* Physician-diagnosed COPD\n* Must have experienced at least 1 COPD exacerbation requiring the use of systemic corticosteroids.\n* Participants in a stable condition must have a historical peripheral blood eosinophil count of ≥250 cells/μL and/or FeNO ≥ 25 ppb.\n* Current or former smoker with a history of smoking of ≥10 pack-years.\n* Current acute COPD exacerbation requiring an urgent healthcare visit for treatment.\n* Peripheral blood eosinophil count of ≥300 cells/μL as part of the assessment of the index acute COPD exacerbation.\n* Requires systemic corticosteroids as standard of care treatment in the urgent healthcare setting for the current acute COPD exacerbation.\n\nExclusion Criteria - COPD cohort\n\n* Regular use of immunosuppressive medication 12 weeks or 5 half-lives prior to approximately 12 weeks or 5 half-lives, whichever is longer.\n* Current diagnosis or a history of asthma, according to the Global Initiative for Asthma; or participants with a current diagnosis or history of Asthma COPD Overlap Syndrome.\n* Other respiratory disorders that might compromise the safety of the participant or affect the interpretation of the results.\n* Unstable ischemic heart disease, cardiomyopathy, heart failure, uncontrolled hypertension. Cardiac arrhythmias including paroxysmal atrial fibrillation.\n* Transient ischemic attack or stroke \\<6 months from Screening Visit; hospitalization for any cardiovascular or cerebrovascular event \\<6 months from Screening Visit.\n* Known or suspected history of immunosuppression.\n* History of known immunodeficiency disorder or hepatitis B or C.\n* History of alcohol abuse and/or drug abuse.\n* Recent history of cancer except basal cell carcinoma or in situ carcinoma of the cervix treated with apparent success.\n* Chronic treatment with long-term oxygen therapy or nocturnal oxygen therapy required for \\>15 hours a day.\n* Participants on long-term macrolide.\n* Current acute COPD exacerbation for which SoC was started \\>48 hours prior to Screening.\n* A recent chest X-ray or computed tomography scan reveals evidence of clinically significant abnormalities or pulmonary infection.\n* Female participant who is pregnant, lactating or breast-feeding.\n* Receipt of any marketed nonbiologic drug that modulates type 2 cytokines 30 days or 5 half-lives prior to SV1b, whichever is longer.\n* Receipt of any marketed or any investigational biologic for COPD or other diseases within 16 weeks or 5 half-lives, whichever is longer.\n* Live, attenuated vaccinations within 4 weeks prior to screening or planned live, attenuated vaccinations during the trial.\n\nThe above inclusion and exclusion criteria are not intended to contain all considerations relevant to a patient's potential participation in a clinical trial.",
+        "status": "RECRUITING",
+        "updated": "2026-11-04",
+        "conditions": [
+          "Asthma Acute",
+          "COPD Exacerbation Acute"
+        ],
+        "phase": [
+          "PHASE2"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": "85 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07705737",
+        "hash": "ad0f67696e9a22ceb2e7de3cf3fad3a18761fa7d765fcbe49eba368e12489964"
+      },
+      {
+        "nct_id": "NCT05222529",
+        "title": "Pharmacokinetics, Pharmacodynamics, Safety and Tolerability of Glycopyrronium (Bromide) in Children (6 to Less Than 12 Years) With Asthma",
+        "criteria": "Inclusion Criteria:\n\n* Confirmed diagnosis of asthma for at least 6 months\n* Signed informed consent by parent(s)/legal guardian(s) and assent by the pediatric participant (depending on local requirements)\n* Participant on stable dose of inhaled low-to-medium dose ICS with one additional controller for at least 4 weeks prior to run-in\n* Pre-Bronchodilator FEV1 ≥60% to ≤90% of predicted normal at beginning of Run-in and randomization. If FEV1 eligibility criteria are not met at -45min pre-dose of the End of Run-in (Visit 30), the visit can be rescheduled once within 5 days from the previous attempt.\n* FEV1 reversibility, done using up to 4 puffs of SABA (up to 400μg salbutamol or 360μg albuterol) at Run-in visit (Visit 20): increase \\> and/or = 12% (performed according to American Thoracic Society (ATS)/European Respiratory Society (ERS) 2019 guidelines). All participants must perform a reversibility test at start of Run-in. If reversibility is not demonstrated at Run-in, it may be attempted at up to two ad hoc, unscheduled separate visits within 5 days from previous attempt. If reversibility is still not demonstrated after repeated assessment participants must be screen failed\n* Demonstrated acceptable inhaler use technique for Diskus/Accuhaler (prior to run-in) and Breezhaler (prior to randomization) and able to complete spirometry procedures prior to randomization.\n* A parent/legal guardian must be designated to complete all e-Diary entries and attend all clinic visits with the participant.\n* Parents/legal guardian must be willing and able to assist the child with the procedures outlined in the protocol, e.g. compliance with study medication, completion of electronic participant diary\n* Female participants of child-bearing potential, who might become sexually active, must be informed of the need to prevent pregnancy during the study using effective contraceptive methods. The decision on the contraceptive method should be reviewed at least every 3 months to evaluate the individual need and compatibility of the method chosen.\n\nExclusion Criteria:\n\n* Systemic corticosteroid use for any reason within 3 months of Run-in\n* Participants on low to medium mono ICS alone\n* Participants requiring six or more puffs of rescue medication per day on more than two consecutive days in the four weeks prior to Screening (Visit 1) and/or in the four weeks prior to the Run-in visit\n* Participants who have had an asthma attack/exacerbation requiring a) systemic corticosteroids (SCS) or b) hospitalization or c) emergency room visit, within 3 months prior to Screening (Visit 1), or more than 3 separate exacerbations in the 12 months preceding the Screening visit\n* Participants with a known narrow-angle glaucoma, bladder dysfunction, bladder outlet obstruction or any other conditions where anticholinergic treatment is contraindicated prior to Screening (Visit 1)\n* Participants with a history of long QT syndrome or whose corrected QT interval (QTc) measured at start of Run-in and confirmed at Baseline (prior to randomization) (Fridericia method) is prolonged (\\> 450 msec for boys and girls) and confirmed by a central assessor (these patients should not be rescreened)\n* Suspected or documented active infections (bacterial, viral, fungal, mycobacterial or other, including active SARS-CoV-2, tuberculosis or atypical mycobacterial disease) of the upper or lower respiratory tract, sinus or middle ear that is not resolved within 6 weeks of Screening (Visit 1)\n* History of Type I diabetes or uncontrolled Type II diabetes\n* Participants who are sexually active at screening\n* Hemoglobin levels outside normal ranges at Run-in (Visit 20)\n* Female patients of childbearing potential (e.g., are menstruating) who do not agree to abstinence or, if they become sexually active during study participation, do not agree to the use of contraception as defined in the inclusion criteria.\n\nAdditional protocol-defined inclusion / exclusion criteria may apply.",
+        "status": "RECRUITING",
+        "updated": "2026-11-10",
+        "conditions": [
+          "Asthma"
+        ],
+        "phase": [
+          "PHASE2"
+        ],
+        "minimum_age": "6 Years",
+        "maximum_age": "11 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT05222529",
+        "hash": "2b13e70c97bdb1ea3c5b2e04624936573296481c380427c8fa24876968efb6bd"
+      },
+      {
+        "nct_id": "NCT07666490",
+        "title": "BETRI-Prospective: Asthma Control in Single Inhaler ICS/LABA/LAMA (87/5/9 pMDI [BDP/FF/GB - 100/6/12.5 μg]) vs Single Inhaler ICS/LABA (200/6 pMDI [BDP/FF - 200/6 μg])",
+        "criteria": "Inclusion Criteria:\n\n1 . Study participant's written informed consent obtained prior to any study related procedure.\n\n2\\. Male or female study participants aged ≥18 years old. 3. Physician confirmed documented asthma diagnosis as per current clinical practice.\n\n4\\. Stable asthma treatment prior randomisation: At least 3 months on any medium strength (MS) ICS/LABA regular treatment.\n\n5\\. Poor asthma control at randomisation (ACQ-5 ≥1.5 and at least 1 exacerbation in the previous year).\n\n6\\. Women with childbearing potential (WOCBP) and with fertile male partners: they and/or their partner must be willing to use a highly effective birth control method from the signature of the informed consent and until the last visit.\n\n7\\. Study participants must have a cooperative attitude and the ability to be trained to use the patient app correctly, to be able to perform the required outcomes measurements (e.g. ePRO completion) and the ability to understand the risks involved.\n\nNote: Study participants with asthma diagnosis and no clinically relevant concurrent COPD diagnosis upon clinical judgement can be included. Study participants on maintenance and reliever therapy (MART) can be included if the ICS dosage does not exceed 400 µg/day of beclometasone or equivalent.\n\nExclusion Criteria: The presence of any of the following will exclude a study participant from study enrolment:\n\n1. Participation in another interventional clinical trial.\n2. Pregnant or breastfeeding women at the moment of enrolment.\n3. Other chronic respiratory disease: Lung Cancer, known alpha1-antitrypsin deficiency, active tuberculosis, clinically significant bronchiectasis, interstitial lung disease, pulmonary hypertension, or any other uncontrolled/clinically significant diseases (according to investigator's judgement).\n4. Contraindication for LAMA use.\n5. Study participants on biological therapies for asthma.\n6. For France only: Individuals under court protection (including protected adults) and individuals not affiliated to a social security system are excluded from participation in this study (Country/Region-Specific Differences - France), in accordance with Articles L.1121-6, L.1121-8, and L.1121-8-1 of the French Public Health Code.",
+        "status": "RECRUITING",
+        "updated": "2026-07-31",
+        "conditions": [
+          "Asthma"
+        ],
+        "phase": [
+          "PHASE4"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": null,
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07666490",
+        "hash": "3bfc193bef73d6edcb9914653601e3e537de1c32885780072c98d345371bc0a8"
+      },
+      {
+        "nct_id": "NCT07224061",
+        "title": "Promoting Asthma Management Guidelines With Technology-Based Intervention and Care Coordination in Clinics and Schools",
+        "criteria": "Inclusion Criteria:\n\n* Physician-diagnosed asthma documented in EHR\n* Persistent asthma, not on controller medications or uncontrolled asthma despite therapy (with any one of the following per age-specific guidelines: in past month, \\>2 days/week with symptoms, \\>2 days/week using rescue medication, \\>2 days/month with nighttime symptoms, or \\>2 episodes/year that required systemic corticosteroids\n* Age 4 to 12 years, inclusive, attending pre-kindergarten through 7th grade in public / charter / private schools in New York City (the Bronx primarily) and also schools in lower Hudson Valley (Eastchester, Westchester, Rockland, Yonkers)\n* Caregiver is able to speak and understand either English or Spanish. Participants unable to read will be eligible as all surveys will be administered verbally by research personnel\n* Consent from primary caregiver and assent from child (age ≥7 years). If there are eligible siblings with exact same asthma severity/control screening results, one child will be randomly selected to participate, otherwise the sibling with worse asthma symptoms will be selected.\n* Presence of a phone to conduct surveys and smartphone, iPad or computer to electronically complete and e-sign MAF\n\nExclusion Criteria:\n\n* Family plans to leave school or city within 6 months\n* Significant medical conditions (e.g., congenital heart disease, cystic fibrosis, or other chronic lung disease)\n* Children in foster care or other situations in which consent cannot be obtained from a legal guardian\n* Participation in concurrent asthma intervention study\n* Severe developmental delay (e.g., severe autism) precluding completion of asthma control questionnaire",
+        "status": "RECRUITING",
+        "updated": "2026-04-29",
+        "conditions": [
+          "Asthma in Children"
+        ],
+        "phase": [
+          "NA"
+        ],
+        "minimum_age": "4 Years",
+        "maximum_age": "12 Years",
+        "sex": "ALL",
+        "healthy_volunteers": false,
+        "url": "https://clinicaltrials.gov/study/NCT07224061",
+        "hash": "28f6ec5ed81ff3e6150caeb850919526f885dcbc73f1943f8d29645ba05baebd"
+      },
+      {
+        "nct_id": "NCT07851623",
+        "title": "Evaluation of Safety, Side Effects, and How the Drug, Inhaled CHF10136, Is Absorbed, Modified and Removed From the Body in Healthy Adults and Adults With Asthma",
+        "criteria": "INCLUSION CRITERIA\n\nFor PART 1 - SAD\n\n* Healthy male or female participant ≥18 and ≤55 years of age\n* Body mass index (BMI) ≥18 and ≤30 kg/m2 at screening and weight at least 50 kg;\n* Good physical and mental status, determined via assessment of medical history at screening and physical examination at screening and prior to randomisation;\n* Spirometry measurements within normal limits at screening and prior to randomisation based on the American Thoracic Society (ATS)/European Respiratory Society (ERS) interpretative strategies for spirometry. The forced expiratory volume in the first second (FEV1) must be \\>80% of predicted normal value and the FEV1/Forced Vital Capacity (FVC) ratio must be \\>0.7.\n* Male and Female participants willing and able to comply with study procedures\n\nFor PART 2 - MAD\n\n* Male or female participants ≥18 and ≤55 years of age at screening\n* BMI ≥18 and ≤32 kg/m2 at screening and weight at least 50 kg;\n* Physician-diagnosed asthma for at least 6 months and before the age of 50 years. Documented evidence of one of the confirmed variable expiratory airflow criteria, as per the GINA 2026 guidelines, is required within 10 years prior to screening.\n* Not currently receiving regular maintenance therapy for asthma, with no changes to treatment within \\<4 weeks prior to screening, and no exposure to ICS in the 12 weeks prior to screening including ICS reliever therapy;\n* Pre-bronchodilator FEV1 ≥70% of predicted at the screening visit and prior to randomisation;\n* Male and Female participants willing and able to comply with study procedures\n\nFor PART 3 - REPEATED DOSE\n\n* Male or female participants ≥18 and ≤65 years of age at screening\n* BMI ≥18 and ≤35 kg/m2 at screening and weight at least 50 kg;\n* Physician-diagnosed asthma for at least 6 months and before the age of 50 years. Documented evidence of one of the confirmed variable expiratory airflow criteria, as per the GINA 2026 guidelines, is required within 10 years prior to screening.\n* On a stable asthma treatment regimen of medium to high dose Inhaled Corticosteroids/Long-Acting Beta2-Agonists(ICS/LABA) (as defined by GINA 2026 guidelines) with no changes to treatment within 12 weeks prior to screening.\n* Pre-bronchodilator FEV1 ≥40% and ≤90% of predicted at the screening visit and prior to randomisation;\n* Asthma Control Questionnaire - 6 Items (ACQ-6) score of 0.5 to 3.0 at screening and prior to randomisation;\n* Male and Female participants willing and able to comply with study procedures\n\nEXCLUSION CRITERIA:\n\nFor PART 1 - SAD\n\n* Participation in another clinical study where investigational drug was received less than 90 days or 5 half-lives prior to screening, whichever is longer;\n* Clinically relevant respiratory, cardiac, hepatic, gastrointestinal, renal, endocrine, haematologic, metabolic, neurological or psychiatric disorders that may interfere with successful completion of this protocol, according to the Investigator's judgment;\n* Clinically relevant abnormal laboratory values at screening suggesting an unknown disease and requiring further clinical investigation or which may impact the safety of the participant or the evaluation of the results of the study, according to the Investigator's judgment.\n* Positive hepatitis panel and/or positive HIV test at the screening visit.\n* Presence of any current infection, previous infection that resolved less than 7 days prior to screening or prior to randomisation or other latent or chronic infections (e.g. recurrent sinusitis, genital or ocular herpes, urinary tract infection);\n* History of malignancy within 5 years of screening (non-melanoma skin cancer is permitted if adequately treated for 12 months prior to screening);\n* Abnormal liver enzymes at screening or prior to randomisation (alanine aminotransferase \\[ALT\\] or aspartate aminotransferase \\[AST\\] or total bilirubin: \\>1.0 × upper limit of normal \\[ULN\\]).\n* Known intolerance and/or hypersensitivity to the Investigational Medicinal Product (IMP) or to any of the excipients contained in the formulation used in the study;\n* For females only: pregnant or lactating women, where pregnancy is defined as the state of a female after conception and until termination of the gestation.\n\nFor PART 2 - MAD\n\n* Participation in another clinical study where investigational drug was received less than 90 days or 5 half-lives prior to screening, whichever is longer;\n* Clinically relevant and uncontrolled respiratory disorders, including high-risk and non-persistent asthma; clinically relevant, uncontrolled, cardiac, hepatic, gastrointestinal, renal, endocrine, haematologic, metabolic, neurological or psychiatric disorders that may interfere with successful completion of this protocol, according to the Investigator's judgment;\n* History of any clinically significant respiratory disorders including but not limited to chronic obstructive pulmonary disease, idiopathic pulmonary fibrosis, alpha-1 antitrypsin deficiency, bronchiectasis, sarcoidosis, pulmonary hypertension or interstitial lung disease;\n* Clinically relevant abnormal laboratory values at screening suggesting an unknown disease and requiring further clinical investigation or which may impact the safety of the participant or the evaluation of the results of the study, according to the Investigator's judgment.\n* Positive hepatitis panel and/or positive HIV test at the screening visit.\n* Presence of any current infection, previous infection that resolved less than 7 days prior to screening or prior to randomisation or other latent or chronic infections (e.g. recurrent sinusitis, genital or ocular herpes, urinary tract infection);\n* Lower respiratory tract infection not resolved within 8 weeks prior to screening and/or randomisation, as determined by the Investigator;\n* Asthma exacerbation requiring medication or visit to the emergency department, including increase in Short-Acting Beta-Agonists (SABA) use, within 8 weeks of screening or during the study;\n* Use of inhaled or systemic corticosteroids within 12 weeks of screening or prior to randomisation;\n* Use of any asthma controller medication within 4 weeks of screening or prior to randomisation (including, but not limited to, LABA, leukotriene antagonists, xanthines, anti-cholinergics);\n* History of malignancy within 5 years of screening (non-melanoma skin cancer is permitted if adequately treated for 12 months prior to screening);\n* Abnormal liver enzymes at screening or prior to randomisation (ALT or AST or total bilirubin:\\>1.0 × upper limit of normal \\[ULN\\]).\n* For females only: pregnant or lactating women, where pregnancy is defined as the state of a female after conception and until termination of the gestation.\n\nFor PART 3 - REPEATED DOSE\n\n* Participation in another clinical study where investigational drug was received less than 90 days or 5 half-lives prior to screening, whichever is longer;\n* Clinically relevant and uncontrolled respiratory disorders, including high-risk and non-persistent asthma; clinically relevant, uncontrolled, cardiac, hepatic, gastrointestinal, renal, endocrine, haematologic, metabolic, neurological or psychiatric disorders that may interfere with successful completion of this protocol, according to the Investigator's judgment;\n* History of any clinically significant respiratory disorders including but not limited to chronic obstructive pulmonary disease, idiopathic pulmonary fibrosis, alpha-1 antitrypsin deficiency, bronchiectasis, sarcoidosis, pulmonary hypertension or interstitial lung disease;\n* Clinically relevant abnormal laboratory values at screening suggesting an unknown disease and requiring further clinical investigation or which may impact the safety of the participant or the evaluation of the results of the study, according to the Investigator's judgment.\n* Positive hepatitis panel and/or positive HIV test at the screening visit.\n* Presence of any current infection, previous infection that resolved less than 7 days prior to screening or prior to randomisation or other latent or chronic infections (e.g. recurrent sinusitis, genital or ocular herpes, urinary tract infection);\n* Asthma exacerbation or lower respiratory tract infection requiring medication or visit to the emergency department within 4 weeks prior to screening and/or prior to randomisation;\n* Use of systemic corticosteroids within 8 weeks of screening or prior to randomisation;\n* History of malignancy within 5 years of screening;\n* For females only: pregnant or lactating women, where pregnancy is defined as the state of a female after conception and until termination of the gestation;",
+        "status": "RECRUITING",
+        "updated": "2026-10-13",
+        "conditions": [
+          "Asthma",
+          "Healthy Volunteers"
+        ],
+        "phase": [
+          "PHASE1"
+        ],
+        "minimum_age": "18 Years",
+        "maximum_age": "65 Years",
+        "sex": "ALL",
+        "healthy_volunteers": true,
+        "url": "https://clinicaltrials.gov/study/NCT07851623",
+        "hash": "550f8b125bbb1a2a5d88fc19b5e1f36911baae0b26a2383a4d3b345ec7a60949"
+      }
+    ]
+  },
+  "historical_examples": [
+    {
+      "nct_id": "NCT06377852",
+      "title": "The CDK4/6 Inhibitor Dosing Knowledge (CDK) Study",
+      "criteria": "Inclusion Criteria:\n\n1. Hormone receptor positive (HR+) HER2 negative metastatic breast cancer. Cut-off values for positive/negative staining should be as per standard practice in accordance with ASCO/CAP (American Society of Clinical Oncology/College of American Pathologists) guidelines. Verification of histology is preferred at the time of recurrence and where not possible or necessary in the judgment of the treating physician, the study will accept histology from the initial diagnosis.\n2. Candidate for planned endocrine therapy in combination with 1st use of palbociclib or ribociclib, in the metastatic setting. The planned endocrine partner can be an aromatase inhibitor (letrozole, anastrozole, exemestane) or fulvestrant, selected through patient/provider choice.\n3. Aged 60 years or older\n4. Adequate bone marrow and organ function. Laboratory values must be within normal institutional limits, or within ranges as indicated below, or demonstrate minor abnormalities that are deemed clinically non-significant by the investigator.\n\n   * Absolute neutrophil count ≥ 1,000/µL\n   * Total bilirubin ≤ 1.5 x institutional upper limit of normal (ULN) (participants with documented Gilbert's disease are allowed total bilirubin up to 5X ULN)\n   * AST (SGOT)/ALT (SGPT) \\<3 x institutional ULN, or ≤ 5 x ULN for subjects with documented metastatic disease to the liver.\n5. Baseline QTc ≤ 480 ms (only for ribociclib patients)\n6. Ability to understand and the willingness to provide informed consent. Note: Remote consent is allowed per institutional guidelines.\n\nExclusion Criteria:\n\n1. Previous treatment with a CDK4/6 inhibitor for metastatic breast cancer, or previous treatment within the past 12 months with a CDK4/6 inhibitor in the neo/adjuvant breast cancer setting.\n2. Received greater than 60 days (in the metastatic setting) of the specific endocrine therapy agent planned as partner to the CDK4/6 inhibitor in the study at the time of randomization.\n3. Known history of intolerance or allergy to the planned agents used in this trial.\n4. Uncontrolled intercurrent illness that, as evaluated by the treating clinician, would hinder compliance with study requirements.\n5. Concurrent therapy with other investigational agents or anticancer therapy beyond aromatase inhibitors or fulvestrant. Note: radiation is allowed at any time.\n6. Rapidly progressive brain metastases. Note: only applies to patients with known brain metastases. Brain imaging not required for enrollment.\n7. Active or chronic Hepatitis B or C are eligible provided they meet liver function laboratory criteria and are not on medication with a known interaction with the study agents.\n8. Current use of drugs that have known potential to prolong the QT interval (e.g., antiarrhythmic drugs), for patients on ribociclib. Note: If concomitant use cannot be avoided, monitor ECG when initiating, during concomitant use, and as clinically indicated. Refer to crediblemeds.org as a resource.\n9. Prior or concurrent malignancies that are undergoing active treatment.",
+      "status": "RECRUITING",
+      "updated": "2026-11-02",
+      "conditions": [
+        "Metastatic Breast Cancer"
+      ],
+      "phase": [
+        "PHASE3"
+      ],
+      "minimum_age": "60 Years",
+      "maximum_age": null,
+      "sex": "ALL",
+      "healthy_volunteers": false,
+      "url": "https://clinicaltrials.gov/study/NCT06377852",
+      "hash": "208d19192bac30e930c173442871ad32ba483031d2966e2a78c975947c35d5f4"
+    },
+    {
+      "nct_id": "NCT07137871",
+      "title": "Clinical Trial of Avasopasem in Patients With Metastatic Hormone Receptor Positive Breast Cancer With Progression on a CDK 4/6 Inhibitor and Hormonal Therapy",
+      "criteria": "Inclusion Criteria:\n\n* Histologically confirmed diagnosis of HR+, HER2 negative metastatic breast cancer.\n* Estrogen receptor (ER) and/or progesterone receptor (PR) expression positivity is defined as at least 10% of tumor cells nuclei positive by immunohistochemistry in the sample on testing.\n* HER2 negative: defined as IHC staining of 0 or 1+. If HER2 overexpression is equivocal by IHC, defined as 2+, the tumor must be non-gene amplified by FISH (ratio \\<2 and HER2 copy number \\<4).\n* Progression on treatment with a CDK 4/6 inhibitor and hormonal therapy in the metastatic setting\n\n  * The CDK 4/6 inhibitor must be ribociclib or abemaciclib. Patients on palbociclib are not eligible.\n  * Patient may have been on palbociclib previously but must have been stable on ribociclib or abemaciclib for at least three months prior to enrolling. In this case, the switch from palbociclib to either ribociclib or abemaciclib must have been of toxicity management and not progression of disease.\n  * Hormonal therapy is defined as an aromatase inhibitor (anastrozole, letrozole, exemestane) or fulvestrant.\n  * Patients on tamoxifen are not eligible.\n  * Both men and pre/perimenopausal women must be on ovarian suppression with a luteinizing hormone-releasing hormone (LHRH) agonist.\n* Patients must have measurable disease based on RECIST 1.1 criteria.\n* Females of child-bearing potential (FOCBP) who engage in intercourse must agree to use adequate contraception (e.g., hormonal or an intrauterine device \\[IUD\\] or barrier method of birth control; abstinence) prior to study entry, for the duration of study participation, and for 3 weeks following completion of therapy.\n\nNOTE: A FOCBP is any woman who meets the following criteria:\n\n* Has not undergone a hysterectomy, bilateral tubal ligation, or bilateral oophorectomy\n* Has had menses at any time in the preceding 12 consecutive months (and therefore has not been naturally postmenopausal for \\> 12 months)\n\n  * FOCBP must have a negative serum pregnancy test within 7 days prior to registration.\n  * Patients must be ≥ 18 years of age at the time of signing consent.\n  * Patients must have an estimated life expectancy of at least 12 weeks.\n  * Patients must exhibit an ECOG performance status of 0 or 1.\n  * Patients must have adequate organ and bone marrow function as defined below:\n\n    * Leukocytes (WBC) ≥ 3,000/mcL\n    * Absolute neutrophil count (ANC) ≥ 1000/mcL\n    * Hemoglobin (Hgb) ≥ 7 g/dL\n    * Platelets (PLT) ≥ 100,000/mcL\n    * Total bilirubin \\< 1.5 x Institutional upper limit of normal (ULN); ≤ 3.0 x ULN for patients with Gilbert's syndrome\n    * AST (SGOT)/ALT (SGPT) \\< 3 x institutional ULN, or \\< 5 x ULN if liver metastasis present\n    * Creatinine \\< 1.5 Institutional ULN\n  * Patients with treated brain metastases are eligible if follow-up brain imaging at least 6 weeks after central nervous system (CNS)-directed therapy shows no evidence of progression.\n  * Patients must have sufficient samples available to meet Menarini Silicon Biosystems (MSB) specimen requirements.\n  * Patients with known history or current symptoms of cardiac disease, should have a clinical risk assessment of cardiac function using the New York Heart Association Functional Classification. To be eligible for this trial, patients should be class 2B or better.\n  * Patients must have the ability to understand and the willingness to sign a written informed consent document.\n\nExclusion Criteria:\n\n* Patients who have any systemic therapy in the metastatic setting except hormonal therapy in combination with a CDK 4/6 inhibitor. Previously palliative targeted radiation therapy is allowed. Bone targeting agents such as bisphosphonates and rank ligand inhibitors for metastatic breast cancer to the bone is also allowed prior and during this trial.\n* Patients with untreated new or progressive brain metastases or leptomeningeal disease\n* Use of concomitant nitrates and PDE5 inhibitors.\n* Use of potent CYP3A4 inhibitors or inducers and not able to discontinue two weeks prior to enrolling onto the trial.\n* Any other illness or condition that the treating investigator feels would interfere with study compliance or would compromise the patient's safety or study endpoints. Note: Patients with HIV or infectious hepatitis must exhibit well controlled disease with stable treatment regimen (where applicable) that in the opinion of the treating physician should not preclude them from participating in the study.\n* Patients who are currently pregnant or breast feeding.\n* Patients with a history of another invasive malignancy within 2 years of registration with the exception of local squamous cell or basal cell carcinoma of the skin.",
+      "status": "RECRUITING",
+      "updated": "2026-11-04",
+      "conditions": [
+        "Breast Cancer Metastatic"
+      ],
+      "phase": [
+        "PHASE1"
+      ],
+      "minimum_age": "18 Years",
+      "maximum_age": null,
+      "sex": "ALL",
+      "healthy_volunteers": false,
+      "url": "https://clinicaltrials.gov/study/NCT07137871",
+      "hash": "36cebe63c98955475da6dd22b1c187fa11fc1cd391d805aa9205722a97800d5f"
+    }
+  ],
+  "snapshot_id": "1a38b22140fb01a12a0a120e159039291cedefde5cf032c2af0a218cbcf19529"
+}

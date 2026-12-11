@@ -1,0 +1,53 @@
+# TrialBridge handoff for the next engineer and Codex
+
+The application uses a React/TypeScript frontend and FastAPI backend. Follow [setup](SETUP.md) on a new machine. Open the repository root in Codex so it reads [AGENTS.md](../AGENTS.md).
+
+## First message to Codex
+
+Paste this into your new Codex session after cloning.
+
+> Read AGENTS.md, docs/SETUP.md and docs/CODEX_HANDOFF.md. Inspect Git status, set up the documented dependencies, and start the React/FastAPI application in rules-only mode. Verify that Overview loads, P-001 screens out of NCT07455188 with the HER2 reason, P-005 has seven checks met for review on NCT05770687, and the planner changes its second lookup after confirming the medication record. Run the appropriate checks and report the result. Preserve the product guarantees and existing reviewer data.
+
+## Implemented behavior
+
+- Explainable ranking uses verdict tier, key-fit matches, distinct blocking categories and resolved share.
+- Each chart has 8-10 dated synthetic documents. P-001 retains the conflicting treatment-setting notes and sealed replay sources. Examples include an old renal result and an incompatible FEV1 unit.
+- Trial detail exposes decision paths, expanded source text, exact-quote verification and a labelled suppression demonstration.
+- The planner shows its bounded decision tree and a cross-trial worklist that filters the shortlist.
+- Reviewer mode records pair labels, criterion interpretation and reference relevance. Timed sessions randomize the trial order and which review mode comes first.
+- Overview, a guided tour, performance diagnostics and a printable report support the demonstration.
+
+## Evidence and remaining work
+
+The last feature verification passed 14 Python tests, the frontend build, 40 visual/accessibility checks and three browser workflows. The visual run initially required reviewer-label and keyboard-scroll corrections, which passed on rerun. Check current files and rerun tests appropriate to any new changes.
+
+The fixture coverage report records 10 to 94 resolved eligibility-text lines across ten patients. That reflects both rule expansion and richer charts. Registry age metadata is additional. Keyword retrieval recorded 32/36 expected documents in the top three. The planner resolved 16 selected checks across eight authored scenarios, with a fixed-order result of 8/16. See [fixture report](../reports/fixture/kpi_report.md) and [coverage report](../reports/fixture/rule_coverage.md).
+
+Independent reviewers still need to produce clinical labels, semantic-reference assessments and paired timings. A qualifying OpenAI submission run also needs the team's approved key. Keep unmeasured KPIs explicit. The current UI performance view evaluates the fixture track. Provider-specific submission evaluation is available through the CLI.
+
+The build emits a warning about the main JavaScript chunk exceeding 500 kB. The existing provider wiring was assigned separately by the project owner. Ask for the next task's scope before changing it.
+
+## Files and commands
+
+| Change | Primary files |
+| --- | --- |
+| Eligibility and ranking | `src/keyfit.py`, `src/rules.py`, `src/screening.py` |
+| Cited status explanation | `src/explanations.py` |
+| UI and routes | `web/src/App.tsx`, `web/src/components/tb/` |
+| API contracts | `src/web/contracts.py`, `src/web/api.py`, `web/src/api/generated.ts` |
+| Review and timing storage | `src/web/measurement.py`, `data/gold/*.csv` |
+| Replay and planner | `src/planner.py`, `src/scenarios.py` |
+| Evaluation | `scripts/evaluate.py`, `scripts/rule_coverage.py` |
+| Demo and process | `docs/demo_script.md`, `docs/process/` |
+
+Follow the verification commands in setup. Generate `web/openapi.json` from the backend before running `npm run api`. Keep theme changes in the existing design tokens. Preserve unsupported source lines as unresolved.
+
+## State on a fresh clone
+
+`.venv`, `web/node_modules`, model downloads, `.env`, `.trialbridge` audits/reviews/sessions and frontend build output are local. Install dependencies and generate new audit runs as needed. The tracked fixture reports and public snapshots provide a repeatable starting point. The report under `docs/process/playwright-report/` describes the offline process-guide checks.
+
+Reviewer sheets are tracked. Automated measurement tests use temporary copies. The coordinator review workflow writes a synthetic QA comment into ignored local state. Coordinate edits to reviewer sheets between teammates before pushing.
+
+## Share changes
+
+Inspect `git status` and the staged diff, run relevant checks, commit with a clear message and push when the user requests it. Fetch the remote before integrating teammates' commits. Preserve their work when resolving conflicts. The submission ZIP command is `python -m scripts.package_submission --team "Your Team"` and requires actual OpenAI evidence tied to the frozen snapshot.

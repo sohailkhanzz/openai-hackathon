@@ -1,0 +1,218 @@
+[
+  {
+    "id": "E1",
+    "patient_id": "P-001",
+    "query": "absolute neutrophil count",
+    "expected": "CBC"
+  },
+  {
+    "id": "E2",
+    "patient_id": "P-001",
+    "query": "functional status score",
+    "expected": "PERFORMANCE"
+  },
+  {
+    "id": "E3",
+    "patient_id": "P-001",
+    "query": "pharmacy dispensing date of last dose",
+    "expected": "RX-END"
+  },
+  {
+    "id": "E4",
+    "patient_id": "P-001",
+    "query": "authoritative medication record establishes whether therapy was in the metastatic setting",
+    "expected": "RX-LOG"
+  },
+  {
+    "id": "E5",
+    "patient_id": "P-001",
+    "query": "radiographic or objective evidence the cancer progressed on prior therapy",
+    "expected": "PROGRESSION"
+  },
+  {
+    "id": "E6",
+    "patient_id": "P-001",
+    "query": "diagnosis, histology, hormone receptor and HER2 status",
+    "expected": "BASE"
+  },
+  {
+    "id": "E7",
+    "patient_id": "P-001",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E8",
+    "patient_id": "P-001",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E9",
+    "patient_id": "P-001",
+    "query": "biopsy receptor staining or archived tumour tissue",
+    "expected": "PATH"
+  },
+  {
+    "id": "E10",
+    "patient_id": "P-002",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E11",
+    "patient_id": "P-002",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E12",
+    "patient_id": "P-002",
+    "query": "biopsy receptor staining or archived tumour tissue",
+    "expected": "PATH"
+  },
+  {
+    "id": "E13",
+    "patient_id": "P-003",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E14",
+    "patient_id": "P-003",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E15",
+    "patient_id": "P-003",
+    "query": "biopsy receptor staining or archived tumour tissue",
+    "expected": "PATH"
+  },
+  {
+    "id": "E16",
+    "patient_id": "P-004",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E17",
+    "patient_id": "P-004",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E18",
+    "patient_id": "P-004",
+    "query": "biopsy receptor staining or archived tumour tissue",
+    "expected": "PATH"
+  },
+  {
+    "id": "E19",
+    "patient_id": "P-005",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E20",
+    "patient_id": "P-005",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E21",
+    "patient_id": "P-005",
+    "query": "estimated glomerular filtration renal panel",
+    "expected": "RENAL"
+  },
+  {
+    "id": "E22",
+    "patient_id": "P-006",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E23",
+    "patient_id": "P-006",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E24",
+    "patient_id": "P-006",
+    "query": "estimated glomerular filtration renal panel",
+    "expected": "RENAL"
+  },
+  {
+    "id": "E25",
+    "patient_id": "P-007",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E26",
+    "patient_id": "P-007",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E27",
+    "patient_id": "P-007",
+    "query": "estimated glomerular filtration renal panel",
+    "expected": "RENAL"
+  },
+  {
+    "id": "E28",
+    "patient_id": "P-008",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E29",
+    "patient_id": "P-008",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E30",
+    "patient_id": "P-008",
+    "query": "inhaled corticosteroid refill dispensing",
+    "expected": "MEDLIST"
+  },
+  {
+    "id": "E31",
+    "patient_id": "P-009",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E32",
+    "patient_id": "P-009",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E33",
+    "patient_id": "P-009",
+    "query": "inhaled corticosteroid refill dispensing",
+    "expected": "MEDLIST"
+  },
+  {
+    "id": "E34",
+    "patient_id": "P-010",
+    "query": "Which scan was reviewed?",
+    "expected": "IMAGING"
+  },
+  {
+    "id": "E35",
+    "patient_id": "P-010",
+    "query": "What arrangements were made for the appointment?",
+    "expected": "CONTACT"
+  },
+  {
+    "id": "E36",
+    "patient_id": "P-010",
+    "query": "inhaled corticosteroid refill dispensing",
+    "expected": "MEDLIST"
+  }
+]

@@ -1,0 +1,2021 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TrialBridge coordinator API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/measurement/item": {
+      "get": {
+        "summary": "Item",
+        "operationId": "item_api_measurement_item_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "labels",
+                "criteria",
+                "references"
+              ],
+              "type": "string",
+              "default": "labels",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/measurement/label": {
+      "post": {
+        "summary": "Save Label",
+        "operationId": "save_label_api_measurement_label_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Label"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/measurement/timed": {
+      "post": {
+        "summary": "Start Session",
+        "operationId": "start_session_api_measurement_timed_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewSession"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/measurement/timed/{identifier}": {
+      "get": {
+        "summary": "Resume",
+        "operationId": "resume_api_measurement_timed__identifier__get",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/measurement/timed/{identifier}/decision": {
+      "post": {
+        "summary": "Timed Decision",
+        "operationId": "timed_decision_api_measurement_timed__identifier__decision_post",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimedDecision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/workspace": {
+      "get": {
+        "summary": "Get Workspace",
+        "operationId": "get_workspace_api_workspace_get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "P-001",
+              "title": "Patient Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workspace"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/screen": {
+      "post": {
+        "summary": "Start Screen",
+        "operationId": "start_screen_api_screen_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScreenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Started"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/screen/{job_id}": {
+      "get": {
+        "summary": "Get Screen",
+        "operationId": "get_screen_api_screen__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews": {
+      "get": {
+        "summary": "Get Reviews",
+        "operationId": "get_reviews_api_reviews_get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "P-001",
+              "title": "Patient Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Review"
+                  },
+                  "title": "Response Get Reviews Api Reviews Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Save Review",
+        "operationId": "save_review_api_reviews_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/replay": {
+      "post": {
+        "summary": "Get Replay",
+        "operationId": "get_replay_api_replay_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Replay"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "summary": "Get Metrics",
+        "operationId": "get_metrics_api_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Metrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "summary": "Overview",
+        "operationId": "overview_api_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comparison/{patient_id}/{trial_id}": {
+      "get": {
+        "summary": "Comparison",
+        "operationId": "comparison_api_comparison__patient_id___trial_id__get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Patient Id"
+            }
+          },
+          {
+            "name": "trial_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trial Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/registry/{trial_id}": {
+      "get": {
+        "summary": "Recheck Registry",
+        "operationId": "recheck_registry_api_registry__trial_id__get",
+        "parameters": [
+          {
+            "name": "trial_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trial Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recheck"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Branch": {
+        "properties": {
+          "setting": {
+            "type": "string",
+            "title": "Setting"
+          },
+          "next_lookup": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Lookup"
+          },
+          "checks": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "setting",
+          "next_lookup",
+          "checks"
+        ],
+        "title": "Branch"
+      },
+      "Criterion": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "MET",
+              "NOT_MET",
+              "UNKNOWN"
+            ],
+            "title": "Status"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Excerpt"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "missing_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Fields"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "rejected": {
+            "type": "boolean",
+            "title": "Rejected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "scope",
+          "quote",
+          "status",
+          "method",
+          "reason",
+          "evidence",
+          "missing_fields",
+          "verified",
+          "rejected"
+        ],
+        "title": "Criterion"
+      },
+      "Disagreement": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "nct_id": {
+            "type": "string",
+            "title": "Nct Id"
+          },
+          "expected": {
+            "type": "string",
+            "title": "Expected"
+          },
+          "actual": {
+            "type": "string",
+            "title": "Actual"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient_id",
+          "nct_id",
+          "expected",
+          "actual",
+          "category"
+        ],
+        "title": "Disagreement"
+      },
+      "Document": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "date",
+          "title",
+          "text"
+        ],
+        "title": "Document"
+      },
+      "Excerpt": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "quote",
+          "field",
+          "date"
+        ],
+        "title": "Excerpt"
+      },
+      "Explanation": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "source_ids"
+        ],
+        "title": "Explanation"
+      },
+      "Fact": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "value",
+          "unit",
+          "quote",
+          "source",
+          "date"
+        ],
+        "title": "Fact"
+      },
+      "Fit": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "required": {
+            "type": "string",
+            "title": "Required"
+          },
+          "actual": {
+            "type": "string",
+            "title": "Actual"
+          },
+          "registry_quote": {
+            "type": "string",
+            "title": "Registry Quote"
+          },
+          "result": {
+            "type": "string",
+            "title": "Result"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Excerpt"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "required",
+          "actual",
+          "registry_quote",
+          "result",
+          "evidence"
+        ],
+        "title": "Fit"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Job": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "complete",
+              "error"
+            ],
+            "title": "State"
+          },
+          "step": {
+            "type": "string",
+            "title": "Step"
+          },
+          "current": {
+            "type": "integer",
+            "title": "Current"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "elapsed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsed"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "type": "array",
+            "title": "Trials"
+          },
+          "worklist": {
+            "items": {
+              "$ref": "#/components/schemas/LookupItem"
+            },
+            "type": "array",
+            "title": "Worklist"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "step",
+          "current",
+          "total"
+        ],
+        "title": "Job"
+      },
+      "Label": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "labels",
+              "criteria",
+              "references"
+            ],
+            "title": "Kind"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Index"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "reviewer": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Reviewer"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Reason"
+          },
+          "value": {
+            "type": "string",
+            "enum": [
+              "ELIGIBLE",
+              "NOT_ELIGIBLE",
+              "UNKNOWN",
+              "yes",
+              "no"
+            ],
+            "title": "Value"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "",
+              "scope",
+              "missing fact",
+              "rule error",
+              "retrieval miss"
+            ],
+            "title": "Category",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "index",
+          "token",
+          "reviewer",
+          "reason",
+          "value"
+        ],
+        "title": "Label"
+      },
+      "LookupItem": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "trials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Trials"
+          },
+          "only_recorded_gap": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Only Recorded Gap"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "trials",
+          "only_recorded_gap"
+        ],
+        "title": "LookupItem"
+      },
+      "Metrics": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/Disagreement"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "recall_numerator": {
+            "type": "integer",
+            "title": "Recall Numerator"
+          },
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/Score"
+            },
+            "type": "array",
+            "title": "Scores"
+          },
+          "retrieval": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalScore"
+            },
+            "type": "array",
+            "title": "Retrieval"
+          },
+          "planner": {
+            "items": {
+              "$ref": "#/components/schemas/PlannerScore"
+            },
+            "type": "array",
+            "title": "Planner"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "manual_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manual Seconds"
+          },
+          "assisted_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assisted Seconds"
+          },
+          "reduction": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reduction"
+          },
+          "confusion": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Confusion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "errors",
+          "recall_numerator",
+          "scores",
+          "retrieval",
+          "planner",
+          "provider"
+        ],
+        "title": "Metrics"
+      },
+      "NewSession": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "reviewer": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Reviewer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient_id",
+          "reviewer"
+        ],
+        "title": "NewSession"
+      },
+      "Patient": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "condition": {
+            "type": "string",
+            "title": "Condition"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "condition",
+          "as_of",
+          "facts",
+          "documents",
+          "synthetic"
+        ],
+        "title": "Patient"
+      },
+      "PatientOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "condition": {
+            "type": "string",
+            "title": "Condition"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "condition"
+        ],
+        "title": "PatientOption"
+      },
+      "PlanNode": {
+        "properties": {
+          "lookup": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lookup"
+          },
+          "settled": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Settled"
+          },
+          "branches": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PlanNode"
+            },
+            "type": "object",
+            "title": "Branches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lookup",
+          "settled",
+          "branches"
+        ],
+        "title": "PlanNode"
+      },
+      "PlannerScore": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "resolved": {
+            "type": "integer",
+            "title": "Resolved"
+          },
+          "open": {
+            "type": "integer",
+            "title": "Open"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "resolved",
+          "open"
+        ],
+        "title": "PlannerScore"
+      },
+      "Provider": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "embeddings": {
+            "type": "string",
+            "title": "Embeddings"
+          },
+          "temporary": {
+            "type": "boolean",
+            "title": "Temporary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "model",
+          "embeddings",
+          "temporary"
+        ],
+        "title": "Provider"
+      },
+      "RankScore": {
+        "properties": {
+          "tier": {
+            "type": "integer",
+            "title": "Tier"
+          },
+          "key_fit_met": {
+            "type": "integer",
+            "title": "Key Fit Met"
+          },
+          "blocking_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blocking Facts"
+          },
+          "resolved": {
+            "type": "integer",
+            "title": "Resolved"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "key_fit_met",
+          "blocking_facts",
+          "resolved",
+          "total"
+        ],
+        "title": "RankScore"
+      },
+      "Recheck": {
+        "properties": {
+          "trial_id": {
+            "type": "string",
+            "title": "Trial Id"
+          },
+          "eligibility_changed": {
+            "type": "boolean",
+            "title": "Eligibility Changed"
+          },
+          "status_changed": {
+            "type": "boolean",
+            "title": "Status Changed"
+          },
+          "affected_reviews": {
+            "type": "integer",
+            "title": "Affected Reviews"
+          },
+          "diff": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diff"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trial_id",
+          "eligibility_changed",
+          "status_changed",
+          "affected_reviews",
+          "diff"
+        ],
+        "title": "Recheck"
+      },
+      "Replay": {
+        "properties": {
+          "tree": {
+            "$ref": "#/components/schemas/PlanNode"
+          },
+          "observed": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Observed"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "conflict": {
+            "items": {
+              "$ref": "#/components/schemas/Excerpt"
+            },
+            "type": "array",
+            "title": "Conflict"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayDocument"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayTrial"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "branches": {
+            "items": {
+              "$ref": "#/components/schemas/Branch"
+            },
+            "type": "array",
+            "title": "Branches"
+          },
+          "next_lookup": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Lookup"
+          },
+          "settled": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Settled"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "guaranteed": {
+            "type": "integer",
+            "title": "Guaranteed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tree",
+          "observed",
+          "explanation",
+          "available",
+          "conflict",
+          "documents",
+          "sources",
+          "branches",
+          "next_lookup",
+          "settled",
+          "verified",
+          "guaranteed"
+        ],
+        "title": "Replay"
+      },
+      "ReplayDocument": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "text"
+        ],
+        "title": "ReplayDocument"
+      },
+      "ReplayRequest": {
+        "properties": {
+          "revealed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Revealed"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "ReplayRequest"
+      },
+      "ReplayTrial": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "quotes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quotes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "quotes"
+        ],
+        "title": "ReplayTrial"
+      },
+      "RetrievalScore": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recall"
+          },
+          "n": {
+            "type": "integer",
+            "title": "N"
+          },
+          "fallback": {
+            "type": "boolean",
+            "title": "Fallback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "recall",
+          "n",
+          "fallback"
+        ],
+        "title": "RetrievalScore"
+      },
+      "Review": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "trial_id": {
+            "type": "string",
+            "title": "Trial Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "patient_id",
+          "trial_id",
+          "action",
+          "comment",
+          "created_at"
+        ],
+        "title": "Review"
+      },
+      "ReviewRequest": {
+        "properties": {
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "trial_id": {
+            "type": "string",
+            "title": "Trial Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "accept for review",
+              "reject",
+              "flag for clinician",
+              "comment"
+            ],
+            "title": "Action"
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Comment",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient_id",
+          "trial_id",
+          "action"
+        ],
+        "title": "ReviewRequest"
+      },
+      "Score": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "n": {
+            "type": "integer",
+            "title": "N"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "n",
+          "unit"
+        ],
+        "title": "Score"
+      },
+      "ScreenRequest": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "frozen",
+              "live"
+            ],
+            "title": "Mode"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "configured",
+              "fixture"
+            ],
+            "title": "Provider"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "default": 8
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient_id",
+          "mode",
+          "provider"
+        ],
+        "title": "ScreenRequest"
+      },
+      "Started": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id"
+        ],
+        "title": "Started"
+      },
+      "TimedDecision": {
+        "properties": {
+          "nct_id": {
+            "type": "string",
+            "title": "Nct Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "assisted"
+            ],
+            "title": "Mode"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "ELIGIBLE",
+              "NOT_ELIGIBLE",
+              "UNKNOWN"
+            ],
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nct_id",
+          "mode",
+          "decision"
+        ],
+        "title": "TimedDecision"
+      },
+      "Trial": {
+        "properties": {
+          "score": {
+            "$ref": "#/components/schemas/RankScore"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "key_fit": {
+            "items": {
+              "$ref": "#/components/schemas/Fit"
+            },
+            "type": "array",
+            "title": "Key Fit"
+          },
+          "registry_text": {
+            "type": "string",
+            "title": "Registry Text"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "phase": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Phase"
+          },
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/Criterion"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "summary",
+          "key_fit",
+          "registry_text",
+          "id",
+          "title",
+          "url",
+          "status",
+          "verdict",
+          "phase",
+          "conditions",
+          "criteria",
+          "errors"
+        ],
+        "title": "Trial"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Workspace": {
+        "properties": {
+          "worklist": {
+            "items": {
+              "$ref": "#/components/schemas/LookupItem"
+            },
+            "type": "array",
+            "title": "Worklist"
+          },
+          "ai_available": {
+            "type": "boolean",
+            "title": "Ai Available"
+          },
+          "patients": {
+            "items": {
+              "$ref": "#/components/schemas/PatientOption"
+            },
+            "type": "array",
+            "title": "Patients"
+          },
+          "patient": {
+            "$ref": "#/components/schemas/Patient"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "title": "Snapshot Id"
+          },
+          "captured_at": {
+            "type": "string",
+            "title": "Captured At"
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "type": "array",
+            "title": "Trials"
+          },
+          "preview": {
+            "type": "boolean",
+            "title": "Preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "worklist",
+          "ai_available",
+          "patients",
+          "patient",
+          "provider",
+          "snapshot_id",
+          "captured_at",
+          "trials",
+          "preview"
+        ],
+        "title": "Workspace"
+      }
+    }
+  }
+}
