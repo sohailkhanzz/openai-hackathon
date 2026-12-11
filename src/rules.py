@@ -64,7 +64,7 @@ class Comparison:
 
 FIELDS = {"age", "sex", "ecog", "hba1c", "egfr", "anc", "fev1_percent",
           "treatment_setting", "prior_progression", "diagnosis", "prior_therapy",
-          "medications", "comorbidities", "labs", "stage", "timing", "hr", "er", "pr", "her2"}
+          "medications", "comorbidities", "labs", "stage", "timing", "hr", "er", "pr", "her2", "lvef", "headache_days"}
 
 def verifies(quote: str, source: str) -> bool:
     return bool(quote and quote.strip()) and quote in source
@@ -91,7 +91,7 @@ def verified_facts(chart: dict, field_name: str, entity: str = "") -> list[dict]
     facts = [f for f in chart["facts"] if f["field"] == field_name and (
         not entity or entity == f.get("entity")
     ) and verifies(f["quote"], docs.get(f["doc_id"], ""))]
-    if field_name in {"anc", "egfr", "hba1c", "fev1_percent"}:
+    if field_name in {"anc", "egfr", "hba1c", "fev1_percent", "lvef"}:
         # Demonstration freshness policy. A protocol-specific visit/window needs separate review.
         today = date.fromisoformat(chart["as_of"])
         limit = 90 if field_name == "hba1c" else 30
@@ -157,7 +157,7 @@ def logic(expression: list[str], values: dict[str, str]) -> str:
     return stack[0] if len(stack) == 1 else UNKNOWN
 
 AGE = re.compile(r"^(?:[\-*•]\s*)?(?:age(?:d)?\s*:?\s*)?(?P<op>≥|>=|>|≤|<=|<)?\s*(?P<n>[0-9]+)\s*(?P<unit>years?|months?)\s*(?P<suffix>of age|of age or older|or older|or younger|and older)?\s*\.?$", re.I)
-NUMERIC = re.compile(r"^(?:[\-*•]\s*)?(?P<name>ECOG(?: performance status)?|HbA1c|FEV1|ANC|eGFR)\s*(?P<op>≥|>=|>|≤|<=|<|=)\s*(?P<n>[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>% predicted|%|10\^9/L|/mm³|/mm3|/µL|mL/min/1\.73 m2)?\s*\.?$", re.I)
+NUMERIC = re.compile(r"^(?:[\-*•]\s*)?(?P<name>ECOG(?: performance status)?|HbA1c|FEV1|ANC|eGFR|LVEF)\s*(?P<op>≥|>=|>|≤|<=|<|=)\s*(?P<n>[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>% predicted|%|10\^9/L|/mm³|/mm3|/µL|mL/min/1\.73 m2)?\s*\.?$", re.I)
 SEX = re.compile(r"^(?:[\-*•]\s*)?(?:participants:\s*)?(?P<sex>female|male)(?: participants| sex)? only\.?$", re.I)
 
 def exact_comparison(quote: str) -> Comparison | None:

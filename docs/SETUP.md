@@ -1,6 +1,6 @@
 # Set up TrialBridge from GitHub
 
-Install Git, Python 3.11 and Node.js 22.12 or newer. The clone includes source code, the public frozen registry, synthetic charts and sample reports. The initial dependency install requires internet access.
+Install Git, Python 3.11 and Node.js 22.12 or newer. The clone includes source code, versioned public registry captures, synthetic charts and sample reports. The initial dependency install requires internet access.
 
 ## Windows PowerShell
 
@@ -12,7 +12,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m scripts.start_workspace
 ```
 
-Using the environment's Python directly also works when PowerShell blocks activation scripts. The launcher installs frontend packages from `web/package-lock.json` on first use. Open http://127.0.0.1:5173/ and choose **Start guided demo**. FastAPI runs at http://127.0.0.1:8000/docs.
+Using the environment's Python directly also works when PowerShell blocks activation scripts. The launcher installs frontend packages from `web/package-lock.json` on first use. Open http://127.0.0.1:5173/ and choose **Start a new live screening**. FastAPI runs at http://127.0.0.1:8000/docs.
 
 ## macOS or Linux
 
@@ -26,9 +26,11 @@ python3.11 -m venv .venv
 
 Leave the launcher running. Ctrl+C stops the frontend and any API process the launcher started. An API already running before launch is reused. Restart it after backend code changes.
 
-## Use the frozen demo
+## Run a new live screening
 
-The default UI selects Rules only and Frozen snapshot. Both work without an API key. A `.env` file is optional. If the machine already has model-provider variables and you want all local runs to use fixture settings, set these in a repository `.env` file, or in the shell before launch.
+The default UI selects **Rules only** and **Live ClinicalTrials.gov**. It fetches current recruiting studies when you press **Fetch live trials and start new screening**. Both work without an AI key. Choose from 32 synthetic patients across nine conditions using Condition, Situation or search. Use **Browse all 32 patients** to see every case.
+
+The source receipt shows a new run ID, start time and registry retrieval time. **Open recorded replay** shows saved events under a **RECORDED REPLAY** banner. Select **Saved registry capture** for an offline demonstration or to reproduce the named examples below. A `.env` file is optional. If the machine already has model-provider variables and you want all local runs to use fixture settings, set these in a repository `.env` file, or in the shell before launch.
 
 ```dotenv
 LLM_PROVIDER=fixture
@@ -36,6 +38,8 @@ EMBEDDING_PROVIDER=keyword
 ```
 
 The configuration reads environment variables, the repository `.env` and a parent-directory `.env`. Existing shell values take precedence. Restart after changing configuration.
+
+For repeatable named examples, select Saved registry capture first.
 
 1. P-001 and NCT07455188 show a HER2 mismatch and a labelled suppressed-quote example.
 2. P-005 and NCT05770687 show seven checks met for coordinator review.
@@ -70,6 +74,12 @@ npm run shots
 ```
 
 Playwright starts localhost services if needed and reuses existing ones. Screenshots live in `docs/screenshots/`, and the PDF sample is `output/pdf/patient-prescreen.pdf`. Review intended image changes before committing them.
+
+The plain-language [user guide PDF](../output/pdf/trialbridge-user-guide.pdf) covers each screen and the live/replay distinction. Regenerate it from the repository root after installing `requirements-visual-qa.txt`.
+
+```bash
+python -m scripts.build_user_guide
+```
 
 ## Reproduce fixture measurements
 

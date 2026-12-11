@@ -4,9 +4,17 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const created = '2026-12-10T12:30:00+00:00';
+const created = '2026-12-11T12:30:00+00:00';
 test.beforeEach(async ({ page }, info) => {
   await page.clock.setFixedTime(new Date(created));
+  // Normalize only transient run metadata in screenshot fixtures.
+  await page.route('**/api/screen/*',async route=>{
+    const response=await route.fetch();
+    const data=await response.json();
+    if(data.run_id)data.run_id='11111111-1111-1111-1111-111111111111';
+    if(data.created_at)data.created_at=created;
+    await route.fulfill({response,json:data});
+  });
   await page.addInitScript(theme => {
     localStorage.setItem('tb-theme',theme);
     localStorage.setItem('tb-density','comfortable');
@@ -30,7 +38,8 @@ async function shot(page:Page,name:string) {
 async function shortlist(page:Page) {
   await page.goto('/?view=workspace');
   await page.getByRole('button',{name:'Read chart for P-001'}).click();
-  await page.getByRole('button',{name:'Screen against 8 recruiting trials'}).click();
+  await page.getByRole('combobox',{name:'Trial source',exact:true}).selectOption('frozen');
+  await page.getByRole('button',{name:'Screen the saved registry capture'}).click();
   await page.getByRole('button',{name:'View shortlist',exact:true}).click();
   await expect(page.getByText('8 screened',{exact:true})).toBeVisible();
 }
@@ -101,7 +110,7 @@ test('exported PDF first page', async ({page},info) => {
 
 
 test('overview and guided demo entry',async({page})=>{
-  await page.goto('/');await expect(page.getByRole('button',{name:'Start guided demo'})).toBeVisible();await shot(page,'overview.png');
+  await page.goto('/');await expect(page.getByRole('button',{name:'Start a new live screening'})).toBeVisible();await shot(page,'overview.png');
 });
 test('reviewer workspace',async({page})=>{
   await page.goto('/?view=reviewer');await expect(page.getByLabel('Assessment',{exact:true})).toBeVisible();await shot(page,'reviewer.png');

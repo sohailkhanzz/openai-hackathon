@@ -410,6 +410,9 @@ export interface components {
         };
         /** Job */
         Job: {
+            registry_source?: components["schemas"]["RegistrySource"] | null;
+            /** Created At */
+            created_at?: string | null;
             /** Events */
             events?: components["schemas"]["ScreeningEvent"][];
             /**
@@ -538,6 +541,14 @@ export interface components {
         };
         /** PatientOption */
         PatientOption: {
+            /** Story */
+            story: string;
+            /** Age */
+            age?: number | null;
+            /** Sex */
+            sex: string;
+            /** Tags */
+            tags: string[];
             /** Id */
             id: string;
             /** Condition */
@@ -611,6 +622,18 @@ export interface components {
             affected_reviews: number;
             /** Diff */
             diff: string[];
+        };
+        /** RegistrySource */
+        RegistrySource: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "live" | "frozen";
+            /** Retrieved At */
+            retrieved_at?: string | null;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
         };
         /** Replay */
         Replay: {
@@ -717,6 +740,7 @@ export interface components {
         };
         /** SavedReplay */
         SavedReplay: {
+            registry_source?: components["schemas"]["RegistrySource"] | null;
             /** Run Id */
             run_id: string;
             /** Created At */
@@ -1361,7 +1385,9 @@ export interface operations {
     };
     recheck_registry_api_registry__trial_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                run_id?: string | null;
+            };
             header?: never;
             path: {
                 trial_id: string;

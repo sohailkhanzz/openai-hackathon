@@ -46,11 +46,12 @@ export function App() {
   const [patient,setPatient] = useState(query.get('patient') || 'P-001');
   const [workspace,setWorkspace] = useState<Workspace>();
   const [selected,setSelected] = useState(query.get('trial') || '');
-  const [source,setSource] = useState<'frozen'|'live'>('frozen');
+  const [source,setSource] = useState<'frozen'|'live'>('live');
   const [fixture,setFixture] = useState(true);
   const [filter,setFilter]=useState('');
   const [tour,setTour]=useState(-1);
   const [journeyStep,setJourneyStep]=useState(1);
+  const [replayLabel,setReplayLabel]=useState<string>();
   const [job,setJob] = useState<Job>();
   const [jobId,setJobId] = useState('');
   const [working,setWorking] = useState(false);
@@ -120,7 +121,7 @@ export function App() {
   ] as const;
   function goTour(i:number) {
     const step=tourSteps[i];if(!step){setTour(-1);return;}
-    if(i===0){if(patient!=='P-001')changePatient('P-001');setJob(undefined);setJobId('');setFixture(true);setFilter('');}
+    if(i===0){if(patient!=='P-001')changePatient('P-001');setJob(undefined);setJobId('');setFixture(true);setSource('live');setFilter('');}
     if(i<4)setJourneyStep(i+1);
     if(i===2&&!job)void start();
     setSelected('NCT07455188');setTour(i);navigate(step[0]);
@@ -199,7 +200,7 @@ export function App() {
               <><div className="skeleton skeleton-heading" /><div className="grid-workspace"><div className="stack"><div className="skeleton skeleton-card" /><div className="skeleton skeleton-card" /></div><div className="skeleton skeleton-panel" /></div></>}
           </div>}
           {usable && <>
-            {!isDesign&&<TrustStrip workspace={usable} job={job} />}
+            {!isDesign&&<TrustStrip workspace={usable} job={job} selectedSource={source} replayLabel={replayLabel} />}
             {isDesign ? <Design workspace={usable} /> : <>
               {tour>=0&&<aside className="card tour row spread wrap" aria-label="Guided tour"><div><strong>Guided demo · {tour+1} of {tourSteps.length}</strong><p>{tourSteps[tour]?.[1]}</p></div><div className="row"><Button onClick={()=>setTour(-1)}>Skip tour</Button><Button tone="primary" disabled={working} onClick={()=>goTour(tour+1)}>{tour===tourSteps.length-1?'Finish tour':'Next step'}</Button></div></aside>}
               {view==='overview'&&<Overview start={()=>goTour(0)}/>}
@@ -209,7 +210,7 @@ export function App() {
                 <JourneySteps step={journeyStep}/>
                 <Journey workspace={usable} job={job} working={working} step={journeyStep} setStep={setJourneyStep}
                   choose={changePatient} start={start} open={open} planner={()=>navigate('planner')} filter={filter} clearFilter={()=>setFilter('')}
-                  source={source} setSource={setSource} fixture={fixture} setFixture={setFixture} error={error}/>
+                  source={source} setSource={value=>{setSource(value);setJob(undefined);setJobId('');setError('')}} onReplay={setReplayLabel} fixture={fixture} setFixture={setFixture} error={error}/>
               </>}
               {(view==='evidence'||view==='planner')&&<JourneySteps step={view==='planner'?5:6}/>}
               {view === 'evidence' && (currentTrial
@@ -218,7 +219,7 @@ export function App() {
               {view === 'planner' && <Planner rows={job?.state==='complete'?job.worklist??[]:[]} filter={field=>{setFilter(field);setJourneyStep(4);navigate('workspace')}} />}
               {view === 'metrics' && <Suspense fallback={<div className="skeleton skeleton-panel" />}><Performance /></Suspense>}
               {view === 'audit' && <ReviewTimeline patient={patient} pulse={reviewPulse} job={job} />}
-              {view === 'registry' && <RegistryRecheck key={patient} trials={trials} />}
+              {view === 'registry' && <RegistryRecheck key={patient} trials={trials} runId={job?.run_id} />}
             </>}
           </>}
         </main>
@@ -228,7 +229,7 @@ export function App() {
         </footer>
       </div>
     </div>
-    {usable && <Printable patient={usable.patient} workspace={usable} trials={trials} />}
+    {usable && <Printable patient={usable.patient} workspace={usable} trials={trials} registrySource={job?.registry_source} runId={job?.run_id} />}
     <Modal open={about} change={setAbout} title="About TrialBridge">
       <p>Built by Accenture team RoboHive. Powered by OpenAI for submission. Prototype for PQR Pharma. Synthetic data only.</p>
       <div className="row wrap"><label htmlFor="density">Interface density</label><select id="density" value={density} onChange={event=>setDensity(event.target.value)}>

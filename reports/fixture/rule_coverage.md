@@ -36,3 +36,15 @@ New fixtures have no observed pre-change baseline. Counts below include only cha
 | P-018 | 14 |
 | P-019 | 14 |
 | P-020 | 14 |
+| P-021 | 1 |
+| P-022 | 1 |
+| P-023 | 2 |
+| P-024 | 2 |
+| P-025 | 1 |
+| P-026 | 1 |
+| P-027 | 1 |
+| P-028 | 1 |
+| P-029 | 2 |
+| P-030 | 2 |
+| P-031 | 2 |
+| P-032 | 2 |

@@ -644,6 +644,23 @@
               "type": "string",
               "title": "Trial Id"
             }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
           }
         ],
         "responses": {
@@ -1022,6 +1039,27 @@
       },
       "Job": {
         "properties": {
+          "registry_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RegistrySource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
           "events": {
             "items": {
               "$ref": "#/components/schemas/ScreeningEvent"
@@ -1413,6 +1451,32 @@
       },
       "PatientOption": {
         "properties": {
+          "story": {
+            "type": "string",
+            "title": "Story"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "sex": {
+            "type": "string",
+            "title": "Sex"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -1424,6 +1488,9 @@
         },
         "type": "object",
         "required": [
+          "story",
+          "sex",
+          "tags",
           "id",
           "condition"
         ],
@@ -1617,6 +1684,45 @@
           "diff"
         ],
         "title": "Recheck"
+      },
+      "RegistrySource": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "frozen"
+            ],
+            "title": "Mode"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "RegistrySource"
       },
       "Replay": {
         "properties": {
@@ -1906,6 +2012,16 @@
       },
       "SavedReplay": {
         "properties": {
+          "registry_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RegistrySource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "run_id": {
             "type": "string",
             "title": "Run Id"

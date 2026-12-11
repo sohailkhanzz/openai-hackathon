@@ -273,7 +273,7 @@ def test_authored_history_generation_and_expectations(tmp_path):
     spec=json.loads((ROOT/"data/patient_histories.json").read_text(encoding="utf-8"))
     generated=generate(spec)
     assert generated==generate(spec)
-    assert len(generated)==20 and sum(p["condition"]=="breast cancer" for p in generated)==14
+    assert len(generated)==32 and sum(p["condition"]=="breast cancer" for p in generated)==14
     validate(generated)
     for pid in ("P-001","P-005"):
         original=next(p["preserved_chart"] for p in spec["patients"] if p["patient_id"]==pid)
@@ -344,3 +344,86 @@ def test_failed_live_job_reports_registry_status_and_can_retry(tmp_path,monkeypa
     api.execute_screen(identifier,request,api.person("P-005"))
     assert api.jobs[identifier]["state"]=="complete"
     assert len(api.jobs[identifier]["trials"])==8
+
+def test_live_source_provenance_is_saved_and_each_request_fetches_again(tmp_path,monkeypatch):
+    import json
+    from datetime import datetime,timezone
+    from fastapi.testclient import TestClient
+    from src.web import api
+    settings=replace(Settings.load("fixture","keyword"),state=tmp_path)
+    monkeypatch.setattr(api.Settings,"load",lambda *args,**kwargs:settings)
+    calls=[]
+    class LiveRegistry:
+        def studies(self,condition):
+            calls.append(condition)
+            return iter([{"protocolSection":{
+                "identificationModule":{"nctId":"NCT12345678","briefTitle":"Provenance regression"},
+                "statusModule":{"overallStatus":"RECRUITING"},
+                "eligibilityModule":{"eligibilityCriteria":"Inclusion Criteria:\nAge ≥ 18 years."}
+            }}])
+    monkeypatch.setattr(api,"Registry",LiveRegistry)
+    before=datetime.now(timezone.utc).isoformat()
+    ids=[]
+    for index in range(2):
+        key=f"provenance-{index}"
+        api.jobs[key]={"state":"running","step":"Retrieve","current":0,"total":0,"events":[]}
+        api.execute_screen(key,api.ScreenRequest(patient_id="P-005",mode="live",provider="fixture"),api.person("P-005"))
+        job=api.jobs[key]
+        assert job["state"]=="complete"
+        assert job["registry_source"]["mode"]=="live"
+        assert job["registry_source"]["retrieved_at"] >= before
+        assert job["created_at"] >= job["registry_source"]["retrieved_at"]
+        ids.append(job["run_id"])
+        audit=json.loads((tmp_path/"runs/fixture"/(job["run_id"]+".json")).read_text(encoding="utf-8"))
+        assert audit["registry_source"]==job["registry_source"]
+        replay=TestClient(api.app).get("/api/runs/"+job["run_id"]+"/replay").json()
+        assert replay["registry_source"]==job["registry_source"] and replay["label"].startswith("Replay of run ")
+    assert len(calls)==2 and ids[0]!=ids[1]
+
+def test_expanded_patient_catalogue_and_general_condition_checks():
+    from fastapi.testclient import TestClient
+    from src.web.api import app
+    from src.web.presentation import patients,preview_cards
+    from src.rules import exact_requirements,verified_facts
+    from src.screening import assess_trial
+    from src.embeddings import EvidenceRanker
+    from src.llm.cache import CachedLLM
+    client=TestClient(app)
+    workspace=client.get("/api/workspace?include_preview=false").json()
+    assert len(workspace["patients"])==32
+    conditions={p["condition"] for p in workspace["patients"]}
+    assert len(conditions)==9
+    assert all(p["story"] and p["tags"] and p["age"] is not None for p in workspace["patients"])
+    for identifier in ("P-021","P-023","P-025","P-027","P-029","P-031"):
+        summary=client.get("/api/patients/"+identifier+"/summary")
+        assert summary.status_code==200 and len(summary.json()["patient"]["documents"])>=12
+        assert preview_cards(identifier)
+    assert any(i["kind"]=="unit" for i in client.get("/api/patients/P-028/summary").json()["issues"])
+    assert any(i["kind"]=="conflict" for i in client.get("/api/patients/P-026/summary").json()["issues"])
+    rule=exact_requirements("LVEF >= 40%")[0]
+    assert compare(rule,verified_facts(visible_chart(patients()["P-029"]),"lvef"))==NOT_MET
+    p=visible_chart(patients()["P-025"])
+    trial={"nct_id":"test","title":"Rheumatoid arthritis study","url":"https://example.test",
+           "criteria":"Inclusion Criteria:\nRheumatoid arthritis.","hash":"test","status":"RECRUITING"}
+    settings=Settings.load("fixture","keyword")
+    check=assess_trial(trial,p,CachedLLM(None,settings.state),EvidenceRanker(settings))["checks"][0]
+    assert check["result"]==MET and check["patient_sources"]
+
+def test_recheck_uses_the_study_version_from_a_live_run(monkeypatch):
+    from fastapi.testclient import TestClient
+    from src.web import api
+    from src.data.ctgov_client import normalize
+    raw={"protocolSection":{
+        "identificationModule":{"nctId":"NCT12345678","briefTitle":"Live record outside the saved capture"},
+        "statusModule":{"overallStatus":"RECRUITING"},
+        "eligibilityModule":{"eligibilityCriteria":"Inclusion Criteria:\nAge ≥ 18 years."}
+    }}
+    study=normalize(raw)
+    monkeypatch.setattr(api,"stored_run",lambda identifier:{"trial_sources":{study["nct_id"]:study}})
+    class Registry:
+        def study(self,identifier):
+            assert identifier==study["nct_id"]
+            return raw
+    monkeypatch.setattr(api,"Registry",Registry)
+    response=TestClient(api.app).get("/api/registry/NCT12345678?run_id=11111111-1111-1111-1111-111111111111")
+    assert response.status_code==200 and not response.json()["eligibility_changed"]

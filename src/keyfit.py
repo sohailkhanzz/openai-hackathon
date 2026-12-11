@@ -8,7 +8,7 @@ ALTERNATIVE = re.compile(r"\b(?:or|unless|except|if|either|without|previous|prio
 MARKER = re.compile(r"\b(HER-?2|HR|ER|PR|estrogen[- ]receptor|progesterone[- ]receptor|hormone[- ]receptor)\s*(?:[- ]?(positive|negative|low)\b|([+-])(?=\W|$))", re.I)
 ALIASES = {"estrogen-receptor": "er", "progesterone-receptor": "pr", "hormone-receptor": "hr", "her-2": "her2"}
 SETTING = re.compile(r"\b(early[- ]stage|neoadjuvant|adjuvant|advanced|metastatic|stage (?:ii-iii|iv))\b", re.I)
-CONDITION = re.compile(r"\b(breast cancer|asthma|type (?:2|ii) diabetes(?: mellitus)?|T2DM)\b", re.I)
+CONDITION = re.compile(r"\b(breast cancer|lung cancer|colorectal cancer|rheumatoid arthritis|chronic kidney disease|heart failure|migraine|asthma|type (?:2|ii) diabetes(?: mellitus)?|T2DM)\b", re.I)
 SHARED_STAGE = re.compile(r"histologically confirmed diagnosis of HER2-positive advanced or metastatic breast cancer\.?", re.I)
 PUNCT = re.compile(r"^\s*(?:\d+[.)]\s*|[*-]\s*)")
 
@@ -69,12 +69,12 @@ def key_check(span, facts, safe):
     route = clause.lower().rstrip(".") == "histologically and/or cytologically confirmed diagnosis of estrogen-receptor negative breast cancer by local laboratory testing (based on most recently analyzed biopsy)"
     if not shared and not route and ALTERNATIVE.search(clause):
         return None, []
-    if not re.search(r"\b(?:diagnos\w*|histolog\w*|patients? with|stage|breast cancer|asthma|diabetes|HER2)\b", clause, re.I):
+    if not (CONDITION.search(clause) or re.search(r"\b(?:diagnos\w*|histolog\w*|patients? with|stage|breast cancer|asthma|diabetes|HER2)\b", clause, re.I)):
         return None, []
     items = [("her2","positive")] if shared else list(dict.fromkeys(tokens(clause)))
     signals = [s for key,val in items if (s := signal(key,val,quote,facts))]
     setting_only = re.fullmatch(r"(?:(?:patients with|confirmed diagnosis of) )?(?:early[- ]stage|advanced|metastatic|stage (?:II-III|IV)) breast cancer\.?",clause,re.I)
-    simple = setting_only or re.fullmatch(r"(?:diagnosed case of |positive diagnosis of |physician-diagnosed |physician-diagnosed asthma documented in EHR$|patients with )?(?:type 2 diabetes(?: mellitus)?|asthma|breast cancer|(?:HER2|HR|ER|PR)[- ]?(?:positive|negative|low)(?: breast cancer)?)\.?",clause,re.I)
+    simple = setting_only or re.fullmatch(r"(?:diagnosed case of |positive diagnosis of |physician-diagnosed |physician-diagnosed asthma documented in EHR$|patients with )?(?:type 2 diabetes(?: mellitus)?|asthma|breast cancer|lung cancer|colorectal cancer|rheumatoid arthritis|chronic kidney disease|heart failure|migraine|(?:HER2|HR|ER|PR)[- ]?(?:positive|negative|low)(?: breast cancer)?)\.?",clause,re.I)
     # A contradicted necessary component can fail a line. Passing it cannot clear other predicates.
     for s in signals:
         if s["result"] == NOT_MET and (simple or shared or route and s["field"] == "er" or re.fullmatch(
@@ -142,7 +142,7 @@ def context_signals(trial, facts):
 GAPS = {"her2":r"her-?2", "hr":r"hormone receptor|\bHR[+-]", "stage":r"metastatic|stage|neoadjuvant",
         "prior_therapy":r"prior|previous|first.line", "labs":r"renal|hepatic|marrow|chemistr|blood|laboratory",
         "consent":r"consent", "ecog":r"ECOG", "age":r"\bage|years old", "medications":r"medication|insulin",
-        "comorbidities":r"history|disorder|infection", "pregnancy":r"pregnan", "diagnosis":r"diagnos|histolog"}
+        "comorbidities":r"history|disorder|infection", "pregnancy":r"pregnan", "diagnosis":r"diagnos|histolog|lung cancer|colorectal cancer|rheumatoid|kidney|heart failure|migraine"}
 
 def age_metadata(trial,chart):
     from src.rules import Comparison, compare

@@ -1,4 +1,5 @@
 """Local API for the TrialBridge coordinator workspace."""
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
 import json
@@ -22,7 +23,7 @@ from src.screening import record_review, screen
 from src.web.contracts import (
     PatientSummary, SavedReplay, Job, Metrics, Recheck, Replay, ReplayRequest, Review, ReviewRequest, ScreenRequest, Started, Workspace,
 )
-from src.web.patient_summary import summarize_patient
+from src.web.patient_summary import summarize_patient, patient_option
 from src.web.presentation import all_studies, patient_view, patients, preview_cards, provider, snapshot, trial_card
 
 app = FastAPI(title="TrialBridge coordinator API", version="1.0.0")
@@ -67,9 +68,9 @@ def review_view(record: dict) -> dict:
 def get_workspace(patient_id: str = "P-001", include_preview: bool = True):
     current = person(patient_id)
     data = snapshot()
-    return {"patients": [{"id": p["patient_id"], "condition": p["condition"]} for p in patients().values()],
+    return {"patients": [patient_option(p) for p in patients().values()],
             "patient": patient_view(current), "provider": provider(Settings.load()),
-            "captured_at": data["captured_at"], "snapshot_id": data["snapshot_id"],
+            "captured_at": data.get("group_captured_at",{}).get(current["condition"],data["captured_at"]), "snapshot_id": data["snapshot_id"],
             "trials": preview_cards(patient_id) if include_preview else [], "preview": include_preview,
             "ai_available": bool((Settings.load().llm_provider == "openai" and os.getenv("OPENAI_API_KEY")) or
                                  (Settings.load().llm_provider == "gemini" and os.getenv("GEMINI"))),
@@ -88,17 +89,22 @@ def execute_screen(identifier: str, request: ScreenRequest, incoming: dict) -> N
         if request.mode == "live":
             studies = [normalize(raw) for raw in islice(Registry().studies(incoming["condition"]), request.count)]
             sid = "live-" + digest(studies)
+            retrieved_at = datetime.now(timezone.utc).isoformat()
         else:
             studies = pack["groups"][incoming["condition"]]
             sid = pack["snapshot_id"]
-        update_job(identifier, step="Rank", total=min(len(studies), request.count))
+            retrieved_at = pack.get("group_captured_at",{}).get(incoming["condition"],pack["captured_at"])
+        registry_source = {"mode":request.mode,"retrieved_at":retrieved_at,"snapshot_id":sid}
+        update_job(identifier, step="Rank", total=min(len(studies), request.count),registry_source=registry_source)
         def record_event(event):
             with job_lock:
                 jobs[identifier]["events"].append(event)
                 jobs[identifier]["run_id"] = event["run_id"]
+                if event["type"] == "run_started":
+                    jobs[identifier]["created_at"] = event["payload"]["started_at"]
         report = screen(visible_chart(incoming), studies, sid, settings, request.count,
                         progress=lambda step, i, total: update_job(identifier, step=step, current=i, total=total),
-                        event_sink=record_event)
+                        event_sink=record_event,registry_source=registry_source)
         indexed = {entry["nct_id"]: entry for entry in studies}
         update_job(identifier, state="complete", step="Shortlist", current=len(report["results"]),
                    run_id=report["run_id"], elapsed=report["pipeline_seconds"],
@@ -108,9 +114,9 @@ def execute_screen(identifier: str, request: ScreenRequest, incoming: dict) -> N
         logging.getLogger(__name__).exception("Live registry retrieval failed for screening job %s", identifier)
         status = error.response.status_code if error.response is not None else None
         message = (
-            f"ClinicalTrials.gov could not load live trials (HTTP {status}). Return to the chart to retry or choose Frozen snapshot."
+            f"ClinicalTrials.gov could not load live trials (HTTP {status}). Return to the chart to retry or choose Saved registry capture."
             if status else
-            "ClinicalTrials.gov could not be reached. Check your connection and retry, or choose Frozen snapshot."
+            "ClinicalTrials.gov could not be reached. Check your connection and retry, or choose Saved registry capture."
         )
         update_job(identifier, state="error", error=message)
     except (ProviderError, ValueError) as error:
@@ -126,7 +132,7 @@ def start_screen(request: ScreenRequest):
     incoming = person(request.patient_id)
     identifier = str(uuid4())
     with job_lock:
-        jobs[identifier] = {"state": "running", "step": "Retrieve", "total": 0, "current": 0, "events": []}
+        jobs[identifier] = {"state": "running", "step": "Retrieve", "total": 0, "current": 0, "events": [], "registry_source":{"mode":request.mode}}
     workers.submit(execute_screen, identifier, request, incoming)
     return {"job_id": identifier}
 
@@ -155,6 +161,7 @@ def replay_run(run_id: UUID):
     trials = [trial_card(row,studies[row["nct_id"]]) for row in run["results"] if row["nct_id"] in studies]
     return {"run_id":run["run_id"],"created_at":run["created_at"],
             "label":f"Replay of run {run['run_id']} recorded {run['created_at']}",
+            "registry_source":run.get("registry_source"),
             "events":run["events"],"trials":trials,"worklist":missing_worklist(run["results"])}
 
 
@@ -243,6 +250,7 @@ def overview():
     example = next(t for t in preview_cards("P-001") if t["id"] == "NCT07455188")
     decisive = next(c for c in example["criteria"] if c["status"] == "NOT_MET")
     return {"scores":scores,"snapshot_id":report["snapshot_id"],"provider":report["provider"],
+            "patient_count":len(patients()),"condition_count":len({p["condition"] for p in patients().values()}),
             "retrieval_hits":sum(c["found"] for c in report["retrieval"]["keyword"]["cases"]),
             "retrieval_n":report["retrieval"]["keyword"]["recall_at_3"]["n"],
             "example":{"trial_id":example["id"],"registry_quote":decisive["quote"],
@@ -265,10 +273,10 @@ def comparison(patient_id: str, trial_id: str):
     return {"rules":baseline,"assisted":trial_card(result,t),"provider":settings.llm_provider}
 
 @app.get("/api/registry/{trial_id}", response_model=Recheck)
-def recheck_registry(trial_id: str):
-    original = all_studies().get(trial_id)
+def recheck_registry(trial_id: str, run_id: UUID | None = None):
+    original = stored_run(run_id).get("trial_sources",{}).get(trial_id) if run_id else all_studies().get(trial_id)
     if not original:
-        raise HTTPException(404, "Registry record not in snapshot")
+        raise HTTPException(404, "The study is unavailable in the selected run or saved capture")
     try:
         current = normalize(Registry().study(trial_id))
     except requests.RequestException:

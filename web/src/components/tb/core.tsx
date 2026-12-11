@@ -158,14 +158,24 @@ export function PatientPanel({ patient, showPlanner }: { patient: Patient; showP
   </aside>;
 }
 
-export function TrustStrip({ workspace, job }: { workspace: Workspace; job?: Job }) {
-  const provider = job?.provider;
-  return <div className="trust row wrap" aria-label="Screening provenance">
-    <span className="row"><span className={`dot ${provider?.temporary ? 'dot-unknown' : ''}`} />{provider?.name === 'openai' ? 'OpenAI' : provider?.temporary ? 'Gemini · Temporary provider' : 'Rules-only screening'}</span>
-    <span className="row"><ShieldCheck size={14} strokeWidth={1.5} aria-hidden="true" />Evidence verifier on</span>
-    <span className="row"><FlaskConical size={14} strokeWidth={1.5} aria-hidden="true" />Synthetic data</span>
-    <span>Snapshot <span className="mono">{workspace.captured_at.slice(0,10)}</span></span>
-  </div>;
+export function displayTime(value:string) {
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?'Time unavailable':date.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});
+}
+export function TrustStrip({workspace,job,selectedSource='live',replayLabel}:{workspace:Workspace;job?:Job;selectedSource?:'live'|'frozen';replayLabel?:string}){
+  const registry=job?.registry_source;
+  const mode=registry?.mode??selectedSource;
+  const status=replayLabel?'RECORDED REPLAY':job?.state==='running'?'SCREENING NOW':job?.state==='complete'?'NEW RUN COMPLETE':job?.state==='error'?'RUN STOPPED':'READY FOR A NEW RUN';
+  const date=registry?.retrieved_at??(mode==='frozen'?workspace.captured_at:undefined);
+  return <section className="trust stack-tight" aria-label="Screening provenance">
+    <div className="row wrap"><strong className={replayLabel?'badge badge-unknown':'badge badge-clinical'}>{status}</strong>
+      <span>{replayLabel?'Recorded source · ':''}{mode==='live'?'Live ClinicalTrials.gov':'Saved registry capture'}</span>
+      <span>Synthetic patient records</span><span>Exact quote verification on</span>
+      {job?.provider&&<span>{job.provider.name==='fixture'?'Rules-only checks':job.provider.name+'-assisted checks'}</span>}
+      {date&&<time dateTime={date}>{mode==='live'?'Retrieved':'Captured'} {displayTime(date)}</time>}
+    </div>
+    {replayLabel?<p className="small">{replayLabel}</p>:job?.created_at?<p className="small muted">Run {job.run_id} · Started {displayTime(job.created_at)}</p>:<p className="small muted">{mode==='live'?'The app will fetch current recruiting studies and create a new run when you start screening.':'This source is a saved registry capture for offline demonstrations.'}</p>}
+  </section>;
 }
 
 const steps = ['Retrieve', 'Rank', 'Read criteria', 'Verify evidence', 'Shortlist'];

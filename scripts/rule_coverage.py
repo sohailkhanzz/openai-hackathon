@@ -1,6 +1,7 @@
 """Compare verified eligibility lines with the pre-change frozen baseline."""
 import json
 from src.config import ROOT
+from src.data.ctgov_client import load_snapshot
 from src.web.presentation import patients, preview_cards, snapshot
 
 # IDs observed before changing either the parser or the synthetic charts.
@@ -67,7 +68,10 @@ SNAPSHOT = "1a38b22140fb01a12a0a120e159039291cedefde5cf032c2af0a218cbcf19529"
 
 def measure():
     if snapshot()["snapshot_id"] != SNAPSHOT:
-        raise ValueError("The baseline applies to the December 10 frozen registry only")
+        base=load_snapshot(ROOT/"data/snapshots/2026-12-10/trials-172116-1a38b221.json")
+        current={t["nct_id"]:t["hash"] for group in snapshot()["groups"].values() for t in group}
+        if base["snapshot_id"] != SNAPSHOT or any(current.get(t["nct_id"]) != t["hash"] for group in base["groups"].values() for t in group):
+            raise ValueError("The original benchmark source records have changed")
     measurements = []
     for pid in BASELINE:
         cards = preview_cards(pid)

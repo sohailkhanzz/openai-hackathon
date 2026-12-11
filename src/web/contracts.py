@@ -81,6 +81,10 @@ class Patient(BaseModel):
     synthetic: bool
 
 class PatientOption(BaseModel):
+    story: str
+    age: int | None = None
+    sex: str
+    tags: list[str]
     id: str
     condition: str
 
@@ -122,7 +126,13 @@ class ScreeningEvent(BaseModel):
     run_id: str
     payload: dict[str, Any]
 
+class RegistrySource(BaseModel):
+    mode: Literal["live","frozen"]
+    retrieved_at: str | None = None
+    snapshot_id: str | None = None
+
 class SavedReplay(BaseModel):
+    registry_source: RegistrySource | None = None
     run_id: str
     created_at: str
     label: str
@@ -144,6 +154,8 @@ class PatientSummary(BaseModel):
     story: str
 
 class Job(BaseModel):
+    registry_source: RegistrySource | None = None
+    created_at: str | None = None
     events: list[ScreeningEvent] = Field(default_factory=list)
 
     state: Literal["running", "complete", "error"]

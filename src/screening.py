@@ -258,7 +258,8 @@ def assess_trial(trial: dict, chart: dict, llm: CachedLLM, ranker: EvidenceRanke
 def screen(chart: dict, studies: list[dict], snapshot_id: str, settings: Settings,
            ranked_limit: int | None = None,
            progress: Callable[[str, int, int], None] | None = None,
-           event_sink: Callable[[dict], None] | None = None) -> dict:
+           event_sink: Callable[[dict], None] | None = None,
+           registry_source: dict | None = None) -> dict:
     if chart.get("synthetic") is not True or "sealed" in chart:
         raise ValueError("Screen a visible synthetic chart only")
     from src.scenarios import treatment_conflict
@@ -278,7 +279,8 @@ def screen(chart: dict, studies: list[dict], snapshot_id: str, settings: Setting
         events.append(event)
         if event_sink:
             event_sink(event)
-    emit("run_started",patient_id=chart["patient_id"],trial_count=len(trials),provider=settings.llm_provider)
+    emit("run_started",patient_id=chart["patient_id"],trial_count=len(trials),provider=settings.llm_provider,
+         started_at=created_at,registry_source=registry_source)
     results = []
     for index, trial in enumerate(trials):
         if progress is not None:
@@ -291,6 +293,7 @@ def screen(chart: dict, studies: list[dict], snapshot_id: str, settings: Setting
     results.sort(key=rank_key)
     run = {
         "run_id": run_id, "created_at": created_at, "events": events,
+        "registry_source":registry_source,
         "snapshot_id": snapshot_id, "patient_id": chart["patient_id"], "synthetic_chart": chart,
         "chart_hash": digest(chart), "prompt_version": PROMPT_VERSION,
         "llm_provider": settings.llm_provider, "llm_model": settings.llm_model,

@@ -1,11 +1,12 @@
+import type {components} from '../../api/generated';
 import type { Patient, Trial, Workspace } from '../../api/client';
-import { Badge, BrandMark, EligibilityRibbon, documentName, fieldName, unitName } from './core';
+import { Badge, BrandMark, EligibilityRibbon, documentName, fieldName, unitName, displayTime } from './core';
 
-export function Printable({ patient, workspace, trials }: { patient: Patient; workspace: Workspace; trials: Trial[] }) {
+export function Printable({ patient, workspace, trials, registrySource, runId }: { patient: Patient; workspace: Workspace; trials: Trial[];registrySource?:components['schemas']['RegistrySource']|null;runId?:string|null }) {
   return <article className="print-report">
     <header><div className="print-brand row"><BrandMark size={20} />TrialBridge</div>
-      <div className="eyebrow mono">Snapshot {workspace.captured_at.slice(0,10)} UTC</div></header>
-    <h1>Patient pre-screen report</h1>
+      <div className="eyebrow mono">{!registrySource?'Registry not yet retrieved':registrySource.mode==='live'?'Live registry':'Saved registry capture'} {registrySource?.retrieved_at?displayTime(registrySource.retrieved_at):'Retrieval time unavailable'}</div></header>
+    <h1>Patient pre-screen report</h1>{runId&&<p className="small">Run {runId}</p>}
     <p>Patient {patient.id} · {fieldName(patient.condition)} · Synthetic chart</p>
     <dl className="print-facts">{patient.facts.filter(item=>['age','sex','ecog','anc','hba1c'].includes(item.field)).map(item=>
       <div key={item.field}><dt>{fieldName(item.field)}</dt><dd>{String(item.value)} {unitName(item.unit)}</dd></div>)}</dl>

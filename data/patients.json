@@ -268,6 +268,11 @@
         ]
       }
     ],
+    "story": "Two notes disagree about the same past cancer treatment.",
+    "scenario_tags": [
+      "Conflicting notes",
+      "Treatment history"
+    ],
     "history_spec_id": "P-001"
   },
   {
@@ -457,6 +462,11 @@
       }
     ],
     "sealed": [],
+    "story": "No prior CDK4/6 therapy is documented in a complete medication history.",
+    "scenario_tags": [
+      "Prior treatment",
+      "Complete history"
+    ],
     "history_spec_id": "P-002"
   },
   {
@@ -632,6 +642,11 @@
       }
     ],
     "sealed": [],
+    "story": "Cancer progressed on a previous treatment course.",
+    "scenario_tags": [
+      "Prior treatment",
+      "Progression"
+    ],
     "history_spec_id": "P-003"
   },
   {
@@ -771,6 +786,11 @@
       }
     ],
     "sealed": [],
+    "story": "An older man has an incomplete oncology transfer record.",
+    "scenario_tags": [
+      "Missing records",
+      "Older adult"
+    ],
     "history_spec_id": "P-004"
   },
   {
@@ -966,6 +986,11 @@
       }
     ],
     "sealed": [],
+    "story": "A complete recent diabetes and cardiology record supports seven chart checks.",
+    "scenario_tags": [
+      "Complete history",
+      "Strong review candidate"
+    ],
     "history_spec_id": "P-005"
   },
   {
@@ -1121,6 +1146,11 @@
       }
     ],
     "sealed": [],
+    "story": "A higher HbA1c and insulin use change which study checks need review.",
+    "scenario_tags": [
+      "Lab thresholds",
+      "Current medication"
+    ],
     "history_spec_id": "P-006"
   },
   {
@@ -1286,6 +1316,11 @@
         ]
       }
     ],
+    "story": "The renal result is old and current measurements are missing.",
+    "scenario_tags": [
+      "Older results",
+      "Missing records"
+    ],
     "history_spec_id": "P-007"
   },
   {
@@ -1446,6 +1481,11 @@
       }
     ],
     "sealed": [],
+    "story": "A younger adult has a recent lung function test and inhaler history.",
+    "scenario_tags": [
+      "Recent tests",
+      "Younger adult"
+    ],
     "history_spec_id": "P-008"
   },
   {
@@ -1599,6 +1639,11 @@
       }
     ],
     "sealed": [],
+    "story": "A teenager's asthma chart needs age-appropriate study review.",
+    "scenario_tags": [
+      "Adolescent",
+      "Age limits"
+    ],
     "history_spec_id": "P-009"
   },
   {
@@ -1759,6 +1804,11 @@
       }
     ],
     "sealed": [],
+    "story": "The breathing test uses litres where a percentage is needed.",
+    "scenario_tags": [
+      "Unit problem",
+      "Missing information"
+    ],
     "history_spec_id": "P-010"
   },
   {
@@ -1936,6 +1986,11 @@
       }
     ],
     "sealed": [],
+    "story": "Metastatic breast cancer with recent blood results.",
+    "scenario_tags": [
+      "Recent tests",
+      "Advanced cancer"
+    ],
     "history_spec_id": "P-011"
   },
   {
@@ -2127,6 +2182,10 @@
       }
     ],
     "sealed": [],
+    "story": "The chart documents HER2-positive disease.",
+    "scenario_tags": [
+      "Biomarker difference"
+    ],
     "history_spec_id": "P-012"
   },
   {
@@ -2332,6 +2391,11 @@
       }
     ],
     "sealed": [],
+    "story": "Early-stage cancer needs a different study setting.",
+    "scenario_tags": [
+      "Early cancer",
+      "Disease stage"
+    ],
     "history_spec_id": "P-013"
   },
   {
@@ -2505,6 +2569,11 @@
       }
     ],
     "sealed": [],
+    "story": "The biomarker report has not arrived.",
+    "scenario_tags": [
+      "Missing records",
+      "Biomarker difference"
+    ],
     "history_spec_id": "P-014"
   },
   {
@@ -2703,6 +2772,11 @@
       }
     ],
     "sealed": [],
+    "story": "Only older neutrophil counts are available.",
+    "scenario_tags": [
+      "Older results",
+      "Lab thresholds"
+    ],
     "history_spec_id": "P-015"
   },
   {
@@ -2908,6 +2982,11 @@
       }
     ],
     "sealed": [],
+    "story": "A transferred neutrophil result has an incompatible unit.",
+    "scenario_tags": [
+      "Unit problem",
+      "Lab thresholds"
+    ],
     "history_spec_id": "P-016"
   },
   {
@@ -3108,6 +3187,11 @@
       }
     ],
     "sealed": [],
+    "story": "The same drug was used in two separately documented treatment courses.",
+    "scenario_tags": [
+      "Separate courses",
+      "Treatment history"
+    ],
     "history_spec_id": "P-017"
   },
   {
@@ -3306,6 +3390,10 @@
       }
     ],
     "sealed": [],
+    "story": "Two scheduling notes differ, while clinical facts remain consistent.",
+    "scenario_tags": [
+      "Harmless discrepancy"
+    ],
     "history_spec_id": "P-018"
   },
   {
@@ -3497,6 +3585,11 @@
       }
     ],
     "sealed": [],
+    "story": "A young patient's chart must be checked against adult-study age limits.",
+    "scenario_tags": [
+      "Adolescent",
+      "Age limits"
+    ],
     "history_spec_id": "P-019"
   },
   {
@@ -3683,6 +3776,1906 @@
       }
     ],
     "sealed": [],
+    "story": "Hormone-receptor-negative cancer changes key fit.",
+    "scenario_tags": [
+      "Biomarker difference",
+      "Advanced cancer"
+    ],
     "history_spec_id": "P-020"
+  },
+  {
+    "patient_id": "P-021",
+    "synthetic": true,
+    "condition": "lung cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 62 years. Recorded sex: male. Physician-documented lung cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-06",
+        "title": "Lung pathology",
+        "type": "pathology",
+        "text": "Synthetic lung biopsy records carcinoma. The molecular addendum is pending."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. ANC 2.1 10^9/L."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-07",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-02",
+        "text": "An interpreter preference was checked by the coordinator."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 62,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 62 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "male",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: male.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented lung cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented lung cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 2.1,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 2.1 10^9/L.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "The biopsy is available but the molecular addendum is missing.",
+    "scenario_tags": [
+      "Missing records",
+      "Biomarker difference"
+    ],
+    "history_spec_id": "P-021"
+  },
+  {
+    "patient_id": "P-022",
+    "synthetic": true,
+    "condition": "lung cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 49 years. Recorded sex: female. Physician-documented lung cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-06",
+        "title": "Lung pathology",
+        "type": "pathology",
+        "text": "Synthetic biopsy records non-small cell carcinoma."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. ANC 1.1 10^9/L."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-08",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-02",
+        "text": "An interpreter preference was checked by the coordinator."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 49,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 49 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented lung cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented lung cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 1.1,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 1.1 10^9/L.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "Recent blood counts and an older treatment record need checking.",
+    "scenario_tags": [
+      "Lab thresholds",
+      "Prior treatment"
+    ],
+    "history_spec_id": "P-022"
+  },
+  {
+    "patient_id": "P-023",
+    "synthetic": true,
+    "condition": "colorectal cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 54 years. Recorded sex: male. Metastatic colorectal cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-06",
+        "title": "Bowel pathology",
+        "type": "pathology",
+        "text": "Synthetic biopsy records colorectal adenocarcinoma."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. ANC 2.0 10^9/L."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-11",
+        "text": "The referring practice acknowledged the request for outside records."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 54,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 54 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "male",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: male.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Metastatic colorectal cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Metastatic colorectal cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "anc",
+        "value": 2.0,
+        "unit": "10^9/L",
+        "entity": "",
+        "quote": "ANC 2.0 10^9/L.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "The treatment course is documented but its administration dates are incomplete.",
+    "scenario_tags": [
+      "Advanced cancer",
+      "Missing records"
+    ],
+    "history_spec_id": "P-023"
+  },
+  {
+    "patient_id": "P-024",
+    "synthetic": true,
+    "condition": "colorectal cancer",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 70 years. Recorded sex: female. Physician-documented colorectal cancer."
+      },
+      {
+        "id": "PATH",
+        "date": "2026-12-06",
+        "title": "Bowel pathology",
+        "type": "pathology",
+        "text": "Synthetic specimen records colorectal carcinoma."
+      },
+      {
+        "id": "LAB",
+        "date": "2025-05-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 45 mL/min/1.73 m2."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-11",
+        "text": "The referring practice acknowledged the request for outside records."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 70,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 70 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented colorectal cancer.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented colorectal cancer.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "egfr",
+        "value": 45,
+        "unit": "mL/min/1.73 m2",
+        "entity": "",
+        "quote": "EGFR 45 mL/min/1.73 m2.",
+        "doc_id": "LAB",
+        "date": "2025-05-04"
+      }
+    ],
+    "sealed": [],
+    "story": "A bowel-cancer chart includes an old renal result.",
+    "scenario_tags": [
+      "Older adult",
+      "Older results"
+    ],
+    "history_spec_id": "P-024"
+  },
+  {
+    "patient_id": "P-025",
+    "synthetic": true,
+    "condition": "rheumatoid arthritis",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 38 years. Recorded sex: female. Physician-documented rheumatoid arthritis."
+      },
+      {
+        "id": "SPECIALIST",
+        "date": "2026-12-06",
+        "title": "Rheumatology assessment",
+        "type": "clinic note",
+        "text": "The specialist documents joint symptoms and requests prior treatment dates."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 88 mL/min/1.73 m2."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 38,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 38 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented rheumatoid arthritis.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented rheumatoid arthritis.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "egfr",
+        "value": 88,
+        "unit": "mL/min/1.73 m2",
+        "entity": "",
+        "quote": "EGFR 88 mL/min/1.73 m2.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "Recent rheumatology notes are available but treatment duration needs confirmation.",
+    "scenario_tags": [
+      "Younger adult",
+      "Treatment history"
+    ],
+    "history_spec_id": "P-025"
+  },
+  {
+    "patient_id": "P-026",
+    "synthetic": true,
+    "condition": "rheumatoid arthritis",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 67 years. Recorded sex: male. Physician-documented rheumatoid arthritis."
+      },
+      {
+        "id": "RX-A",
+        "date": "2026-12-06",
+        "title": "Medication note A",
+        "type": "medication list",
+        "text": "Synthetic medication reconciliation. Methotrexate course MTX-COURSE is recorded as 10 mg weekly."
+      },
+      {
+        "id": "RX-B",
+        "date": "2026-12-06",
+        "title": "Medication note B",
+        "type": "medication list",
+        "text": "Synthetic transfer note. Methotrexate course MTX-COURSE is recorded as 15 mg weekly."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-27",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-11",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-08",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-04",
+        "text": "An interpreter preference was checked by the coordinator."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 67,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 67 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "male",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: male.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented rheumatoid arthritis.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented rheumatoid arthritis.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "medications",
+        "value": 10,
+        "unit": "mg",
+        "entity": "MTX-COURSE",
+        "quote": "Methotrexate course MTX-COURSE is recorded as 10 mg weekly.",
+        "doc_id": "RX-A",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "medications",
+        "value": 15,
+        "unit": "mg",
+        "entity": "MTX-COURSE",
+        "quote": "Methotrexate course MTX-COURSE is recorded as 15 mg weekly.",
+        "doc_id": "RX-B",
+        "date": "2026-12-06"
+      }
+    ],
+    "sealed": [],
+    "story": "Two notes record different doses for the same medication course.",
+    "scenario_tags": [
+      "Conflicting notes",
+      "Current medication"
+    ],
+    "history_spec_id": "P-026"
+  },
+  {
+    "patient_id": "P-027",
+    "synthetic": true,
+    "condition": "chronic kidney disease",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 72 years. Recorded sex: female. Physician-documented chronic kidney disease."
+      },
+      {
+        "id": "RENAL-OLD",
+        "date": "2025-04-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 38 mL/min/1.73 m2."
+      },
+      {
+        "id": "RENAL",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 55 mL/min/1.73 m2."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-11",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-07",
+        "text": "Transport arrangements were confirmed with the clinic."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 72,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 72 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented chronic kidney disease.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented chronic kidney disease.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "egfr",
+        "value": 38,
+        "unit": "mL/min/1.73 m2",
+        "entity": "",
+        "quote": "EGFR 38 mL/min/1.73 m2.",
+        "doc_id": "RENAL-OLD",
+        "date": "2025-04-04"
+      },
+      {
+        "field": "egfr",
+        "value": 55,
+        "unit": "mL/min/1.73 m2",
+        "entity": "",
+        "quote": "EGFR 55 mL/min/1.73 m2.",
+        "doc_id": "RENAL",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "Kidney results differ over time, so their dates matter.",
+    "scenario_tags": [
+      "Repeat tests",
+      "Older adult"
+    ],
+    "history_spec_id": "P-027"
+  },
+  {
+    "patient_id": "P-028",
+    "synthetic": true,
+    "condition": "chronic kidney disease",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 45 years. Recorded sex: male. Physician-documented chronic kidney disease."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 50 mg/dL."
+      },
+      {
+        "id": "TRANSFER",
+        "date": "2026-12-06",
+        "title": "Transfer request",
+        "type": "clinic note",
+        "text": "The original renal laboratory report was requested to clarify the imported unit."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-24",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 45,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 45 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "male",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: male.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented chronic kidney disease.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented chronic kidney disease.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "egfr",
+        "value": 50,
+        "unit": "mg/dL",
+        "entity": "",
+        "quote": "EGFR 50 mg/dL.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "An imported kidney result has the wrong unit and needs its original report.",
+    "scenario_tags": [
+      "Unit problem",
+      "Missing records"
+    ],
+    "history_spec_id": "P-028"
+  },
+  {
+    "patient_id": "P-029",
+    "synthetic": true,
+    "condition": "heart failure",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 76 years. Recorded sex: male. Physician-documented heart failure."
+      },
+      {
+        "id": "ECHO",
+        "date": "2026-12-06",
+        "title": "Echocardiography report",
+        "type": "imaging",
+        "text": "Synthetic cardiac assessment. LVEF 35%."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 61 mL/min/1.73 m2."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-20",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-16",
+        "text": "A follow-up telephone number was confirmed."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 76,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 76 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "male",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: male.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented heart failure.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented heart failure.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "lvef",
+        "value": 35,
+        "unit": "%",
+        "entity": "",
+        "quote": "LVEF 35%.",
+        "doc_id": "ECHO",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "egfr",
+        "value": 61,
+        "unit": "mL/min/1.73 m2",
+        "entity": "",
+        "quote": "EGFR 61 mL/min/1.73 m2.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "The heart scan is available but current medication doses are incomplete.",
+    "scenario_tags": [
+      "Older adult",
+      "Missing information"
+    ],
+    "history_spec_id": "P-029"
+  },
+  {
+    "patient_id": "P-030",
+    "synthetic": true,
+    "condition": "heart failure",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 58 years. Recorded sex: female. Physician-documented heart failure."
+      },
+      {
+        "id": "ECHO",
+        "date": "2026-12-06",
+        "title": "Echocardiography report",
+        "type": "imaging",
+        "text": "Synthetic cardiac assessment. LVEF 55%."
+      },
+      {
+        "id": "LAB",
+        "date": "2026-12-04",
+        "title": "Laboratory report",
+        "type": "laboratory",
+        "text": "Synthetic laboratory observation. EGFR 73 mL/min/1.73 m2."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-26",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-16",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-10",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-08",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-04",
+        "text": "An interpreter preference was checked by the coordinator."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 58,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 58 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented heart failure.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented heart failure.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "lvef",
+        "value": 55,
+        "unit": "%",
+        "entity": "",
+        "quote": "LVEF 55%.",
+        "doc_id": "ECHO",
+        "date": "2026-12-06"
+      },
+      {
+        "field": "egfr",
+        "value": 73,
+        "unit": "mL/min/1.73 m2",
+        "entity": "",
+        "quote": "EGFR 73 mL/min/1.73 m2.",
+        "doc_id": "LAB",
+        "date": "2026-12-04"
+      }
+    ],
+    "sealed": [],
+    "story": "Recent heart and kidney observations are documented.",
+    "scenario_tags": [
+      "Recent tests",
+      "Complete history"
+    ],
+    "history_spec_id": "P-030"
+  },
+  {
+    "patient_id": "P-031",
+    "synthetic": true,
+    "condition": "migraine",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 32 years. Recorded sex: female. Physician-documented migraine."
+      },
+      {
+        "id": "DIARY",
+        "date": "2026-12-06",
+        "title": "Headache diary",
+        "type": "patient diary",
+        "text": "Synthetic summary of the preceding month. The diary records 14 headache days in the preceding month."
+      },
+      {
+        "id": "NEURO",
+        "date": "2026-12-06",
+        "title": "Neurology assessment",
+        "type": "clinic note",
+        "text": "The specialist reviewed the diary and requested the previous preventive treatment list."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-23",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-18",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-15",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      },
+      {
+        "id": "CONTEXT-6",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-08",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-7",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-04",
+        "text": "An interpreter preference was checked by the coordinator."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 32,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 32 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "female",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: female.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented migraine.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented migraine.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "headache_days",
+        "value": 14,
+        "unit": "days/month",
+        "entity": "",
+        "quote": "The diary records 14 headache days in the preceding month.",
+        "doc_id": "DIARY",
+        "date": "2026-12-06"
+      }
+    ],
+    "sealed": [],
+    "story": "A recent headache diary is available for review.",
+    "scenario_tags": [
+      "Younger adult",
+      "Recent diary"
+    ],
+    "history_spec_id": "P-031"
+  },
+  {
+    "patient_id": "P-032",
+    "synthetic": true,
+    "condition": "migraine",
+    "as_of": "2026-12-10",
+    "documents": [
+      {
+        "id": "BASE",
+        "date": "2026-12-07",
+        "title": "Clinic intake",
+        "type": "clinic note",
+        "text": "Age 41 years. Recorded sex: male. Physician-documented migraine."
+      },
+      {
+        "id": "DIARY",
+        "date": "2026-12-06",
+        "title": "Diary request",
+        "type": "clinic note",
+        "text": "The referring clinic has been asked for the headache diary. No frequency count is available."
+      },
+      {
+        "id": "NEURO",
+        "date": "2026-12-06",
+        "title": "Neurology assessment",
+        "type": "clinic note",
+        "text": "Previous preventive treatment dates are incomplete."
+      },
+      {
+        "id": "FOLLOWUP",
+        "date": "2026-12-06",
+        "title": "Follow-up visit",
+        "type": "clinic note",
+        "text": "The research coordinator requested a study review."
+      },
+      {
+        "id": "IMAGING",
+        "date": "2026-12-06",
+        "title": "Investigation review",
+        "type": "imaging",
+        "text": "Available investigation reports were reviewed. Outside images may need transfer."
+      },
+      {
+        "id": "MEDLIST",
+        "date": "2026-12-06",
+        "title": "Medication list",
+        "type": "medication list",
+        "text": "The current medication list was supplied. Treatment dates require source review."
+      },
+      {
+        "id": "HISTORY",
+        "date": "2026-12-06",
+        "title": "Past history",
+        "type": "treatment history",
+        "text": "The specialist history was reconciled with the referring practice."
+      },
+      {
+        "id": "FUNCTION",
+        "date": "2026-12-06",
+        "title": "Daily activities",
+        "type": "performance assessment",
+        "text": "The person attended the synthetic clinic visit with a family member."
+      },
+      {
+        "id": "CONTACT",
+        "date": "2026-12-06",
+        "title": "Appointment call",
+        "type": "administrative note",
+        "text": "The appointment time was confirmed."
+      },
+      {
+        "id": "CONTEXT-1",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-28",
+        "text": "Transport arrangements were confirmed with the clinic."
+      },
+      {
+        "id": "CONTEXT-2",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-22",
+        "text": "An interpreter preference was checked by the coordinator."
+      },
+      {
+        "id": "CONTEXT-3",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-19",
+        "text": "The patient asked for a printed appointment summary."
+      },
+      {
+        "id": "CONTEXT-4",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-14",
+        "text": "A follow-up telephone number was confirmed."
+      },
+      {
+        "id": "CONTEXT-5",
+        "title": "Care coordination note",
+        "type": "administrative note",
+        "date": "2026-11-12",
+        "text": "The referring practice acknowledged the request for outside records."
+      }
+    ],
+    "facts": [
+      {
+        "field": "age",
+        "value": 41,
+        "unit": "years",
+        "entity": "",
+        "quote": "Age 41 years.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "sex",
+        "value": "male",
+        "unit": "",
+        "entity": "",
+        "quote": "Recorded sex: male.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      },
+      {
+        "field": "diagnosis",
+        "value": "Physician-documented migraine.",
+        "unit": "",
+        "entity": "",
+        "quote": "Physician-documented migraine.",
+        "doc_id": "BASE",
+        "date": "2026-12-07"
+      }
+    ],
+    "sealed": [],
+    "story": "The headache diary and prior treatment dates have not arrived.",
+    "scenario_tags": [
+      "Missing records",
+      "Treatment history"
+    ],
+    "history_spec_id": "P-032"
   }
 ]

@@ -14,7 +14,7 @@ def summarize_patient(patient: dict, trial_count: int) -> dict:
     docs = {d["id"]:d for d in chart["documents"]}
     groups = defaultdict(list)
     issues = []
-    units = {"hba1c":"%","anc":"cells/µl","egfr":"mL/min/1.73 m2","fev1_percent":"% predicted"}
+    units = {"hba1c":"%","anc":"cells/µl","egfr":"mL/min/1.73 m2","fev1_percent":"% predicted","lvef":"%"}
     for f in chart["facts"]:
         if not verifies(f["quote"],docs.get(f["doc_id"],{}).get("text","")):
             continue
@@ -38,4 +38,12 @@ def summarize_patient(patient: dict, trial_count: int) -> dict:
     view = patient_view(patient)
     view["documents"] = [{**d,"type":d.get("type","medical record")} for d in sorted(view["documents"],key=lambda d:d["date"],reverse=True)]
     return {"patient":view,"issues":issues,"trial_count":trial_count,
-            "story":STORIES.get(chart["patient_id"],"A synthetic chart with records to review.")}
+            "story":patient_option(patient)["story"]}
+
+def patient_option(patient: dict) -> dict:
+    facts = patient["facts"]
+    age = next((f["value"] for f in facts if f["field"] == "age"),None)
+    sex = next((f["value"] for f in facts if f["field"] == "sex"),"not recorded")
+    return {"id":patient["patient_id"],"condition":patient["condition"],"age":age,"sex":sex,
+            "story":patient.get("story",STORIES.get(patient["patient_id"],"Review the documented history and identify missing information.")),
+            "tags":patient.get("scenario_tags",[])}

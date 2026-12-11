@@ -38,7 +38,7 @@ export function ReviewTimeline({ patient, pulse, job }: { patient: string; pulse
   </section>;
 }
 
-export function RegistryRecheck({ trials }: { trials: Trial[] }) {
+export function RegistryRecheck({ trials,runId }: { trials: Trial[];runId?:string|null }) {
   const [chosen,setChosen] = useState(trials[0]?.id ?? '');
   const [result,setResult] = useState<Recheck>();
   const [error,setError] = useState('');
@@ -46,7 +46,7 @@ export function RegistryRecheck({ trials }: { trials: Trial[] }) {
   async function compare() {
     setBusy(true); setError(''); setResult(undefined);
     try {
-      const response = await api.GET('/api/registry/{trial_id}', { params: { path: { trial_id: chosen } } });
+      const response = await api.GET('/api/registry/{trial_id}', { params: { path: { trial_id: chosen },query:{run_id:runId??undefined} } });
       setResult(unwrap(response.data,response.error,'The registry comparison failed'));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'The registry comparison failed');
@@ -54,13 +54,13 @@ export function RegistryRecheck({ trials }: { trials: Trial[] }) {
   }
   return <section className="stack">
     <div className="hero"><div className="hero-copy"><span className="eyebrow">Public study record</span><h1>Registry recheck</h1>
-      <p>See whether a saved trial changed after the snapshot.</p></div></div>
+      <p>Check whether the registry changed since the study version used in your run.</p></div></div>
     <div className="card stack-tight"><label htmlFor="registry-trial">Trial to compare</label>
       <div className="row wrap"><select id="registry-trial" value={chosen} onChange={event=>setChosen(event.target.value)}>
         {trials.map(trial=><option value={trial.id} key={trial.id}>{trial.id}</option>)}
       </select><Button tone="primary" disabled={busy||!chosen} onClick={()=>void compare()}><GitCompareArrows size={16} strokeWidth={1.5} aria-hidden="true" />{busy?'Checking registry':'Compare with current record'}</Button></div>
       {error && <div className="error-panel" role="alert">{error}</div>}
-      {result && <div className="stack-tight" aria-live="polite"><p>{result.eligibility_changed||result.status_changed ? `Change found · ${result.affected_reviews} saved reviews to recheck` : 'Eligibility text and recruiting status match the frozen snapshot.'}</p>
+      {result && <div className="stack-tight" aria-live="polite"><p>{result.eligibility_changed||result.status_changed ? `Change found · ${result.affected_reviews} saved reviews to recheck` : 'Eligibility text and recruiting status match the study version used for comparison.'}</p>
         {!!result.diff.length&&<pre className="code-block">{result.diff.join('\n')}</pre>}</div>}
     </div>
   </section>;

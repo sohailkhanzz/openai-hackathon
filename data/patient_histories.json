@@ -367,7 +367,12 @@
             ]
           }
         ]
-      }
+      },
+      "story": "Two notes disagree about the same past cancer treatment.",
+      "scenario_tags": [
+        "Conflicting notes",
+        "Treatment history"
+      ]
     },
     {
       "patient_id": "P-002",
@@ -604,7 +609,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "No prior CDK4/6 therapy is documented in a complete medication history.",
+      "scenario_tags": [
+        "Prior treatment",
+        "Complete history"
+      ]
     },
     {
       "patient_id": "P-003",
@@ -841,7 +851,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "Cancer progressed on a previous treatment course.",
+      "scenario_tags": [
+        "Prior treatment",
+        "Progression"
+      ]
     },
     {
       "patient_id": "P-004",
@@ -994,7 +1009,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "An older man has an incomplete oncology transfer record.",
+      "scenario_tags": [
+        "Missing records",
+        "Older adult"
+      ]
     },
     {
       "patient_id": "P-005",
@@ -1306,7 +1326,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "A complete recent diabetes and cardiology record supports seven chart checks.",
+      "scenario_tags": [
+        "Complete history",
+        "Strong review candidate"
+      ]
     },
     {
       "patient_id": "P-006",
@@ -1492,7 +1517,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "A higher HbA1c and insulin use change which study checks need review.",
+      "scenario_tags": [
+        "Lab thresholds",
+        "Current medication"
+      ]
     },
     {
       "patient_id": "P-007",
@@ -1664,7 +1694,12 @@
             ]
           }
         ]
-      }
+      },
+      "story": "The renal result is old and current measurements are missing.",
+      "scenario_tags": [
+        "Older results",
+        "Missing records"
+      ]
     },
     {
       "patient_id": "P-008",
@@ -1823,7 +1858,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "A younger adult has a recent lung function test and inhaler history.",
+      "scenario_tags": [
+        "Recent tests",
+        "Younger adult"
+      ]
     },
     {
       "patient_id": "P-009",
@@ -1982,7 +2022,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "A teenager's asthma chart needs age-appropriate study review.",
+      "scenario_tags": [
+        "Adolescent",
+        "Age limits"
+      ]
     },
     {
       "patient_id": "P-010",
@@ -2135,7 +2180,12 @@
           }
         ],
         "sealed": []
-      }
+      },
+      "story": "The breathing test uses litres where a percentage is needed.",
+      "scenario_tags": [
+        "Unit problem",
+        "Missing information"
+      ]
     },
     {
       "patient_id": "P-011",
@@ -2174,7 +2224,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "Metastatic breast cancer with recent blood results.",
+      "scenario_tags": [
+        "Recent tests",
+        "Advanced cancer"
+      ]
     },
     {
       "patient_id": "P-012",
@@ -2213,7 +2268,11 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "The chart documents HER2-positive disease.",
+      "scenario_tags": [
+        "Biomarker difference"
+      ]
     },
     {
       "patient_id": "P-013",
@@ -2252,7 +2311,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "Early-stage cancer needs a different study setting.",
+      "scenario_tags": [
+        "Early cancer",
+        "Disease stage"
+      ]
     },
     {
       "patient_id": "P-014",
@@ -2288,7 +2352,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "The biomarker report has not arrived.",
+      "scenario_tags": [
+        "Missing records",
+        "Biomarker difference"
+      ]
     },
     {
       "patient_id": "P-015",
@@ -2327,7 +2396,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "Only older neutrophil counts are available.",
+      "scenario_tags": [
+        "Older results",
+        "Lab thresholds"
+      ]
     },
     {
       "patient_id": "P-016",
@@ -2366,7 +2440,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "A transferred neutrophil result has an incompatible unit.",
+      "scenario_tags": [
+        "Unit problem",
+        "Lab thresholds"
+      ]
     },
     {
       "patient_id": "P-017",
@@ -2410,7 +2489,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "The same drug was used in two separately documented treatment courses.",
+      "scenario_tags": [
+        "Separate courses",
+        "Treatment history"
+      ]
     },
     {
       "patient_id": "P-018",
@@ -2449,7 +2533,11 @@
           }
         ],
         "harmless_conflict": true
-      }
+      },
+      "story": "Two scheduling notes differ, while clinical facts remain consistent.",
+      "scenario_tags": [
+        "Harmless discrepancy"
+      ]
     },
     {
       "patient_id": "P-019",
@@ -2488,7 +2576,12 @@
           }
         ],
         "harmless_conflict": false
-      }
+      },
+      "story": "A young patient's chart must be checked against adult-study age limits.",
+      "scenario_tags": [
+        "Adolescent",
+        "Age limits"
+      ]
     },
     {
       "patient_id": "P-020",
@@ -2528,6 +2621,1091 @@
           }
         ],
         "harmless_conflict": false
+      },
+      "story": "Hormone-receptor-negative cancer changes key fit.",
+      "scenario_tags": [
+        "Biomarker difference",
+        "Advanced cancer"
+      ]
+    },
+    {
+      "patient_id": "P-021",
+      "condition": "lung cancer",
+      "story": "The biopsy is available but the molecular addendum is missing.",
+      "scenario_tags": [
+        "Missing records",
+        "Biomarker difference"
+      ],
+      "true_history": {
+        "age": 62,
+        "sex": "male",
+        "diagnosis": "Physician-documented lung cancer.",
+        "records": [
+          {
+            "id": "PATH",
+            "title": "Lung pathology",
+            "type": "pathology",
+            "date": "2026-12-06",
+            "text": "Synthetic lung biopsy records carcinoma. The molecular addendum is pending.",
+            "observations": []
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "anc",
+                2.1,
+                "10^9/L",
+                "",
+                "ANC 2.1 10^9/L."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-022",
+      "condition": "lung cancer",
+      "story": "Recent blood counts and an older treatment record need checking.",
+      "scenario_tags": [
+        "Lab thresholds",
+        "Prior treatment"
+      ],
+      "true_history": {
+        "age": 49,
+        "sex": "female",
+        "diagnosis": "Physician-documented lung cancer.",
+        "records": [
+          {
+            "id": "PATH",
+            "title": "Lung pathology",
+            "type": "pathology",
+            "date": "2026-12-06",
+            "text": "Synthetic biopsy records non-small cell carcinoma.",
+            "observations": []
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "anc",
+                1.1,
+                "10^9/L",
+                "",
+                "ANC 1.1 10^9/L."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-023",
+      "condition": "colorectal cancer",
+      "story": "The treatment course is documented but its administration dates are incomplete.",
+      "scenario_tags": [
+        "Advanced cancer",
+        "Missing records"
+      ],
+      "true_history": {
+        "age": 54,
+        "sex": "male",
+        "diagnosis": "Metastatic colorectal cancer.",
+        "records": [
+          {
+            "id": "PATH",
+            "title": "Bowel pathology",
+            "type": "pathology",
+            "date": "2026-12-06",
+            "text": "Synthetic biopsy records colorectal adenocarcinoma.",
+            "observations": []
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "anc",
+                2.0,
+                "10^9/L",
+                "",
+                "ANC 2.0 10^9/L."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-024",
+      "condition": "colorectal cancer",
+      "story": "A bowel-cancer chart includes an old renal result.",
+      "scenario_tags": [
+        "Older adult",
+        "Older results"
+      ],
+      "true_history": {
+        "age": 70,
+        "sex": "female",
+        "diagnosis": "Physician-documented colorectal cancer.",
+        "records": [
+          {
+            "id": "PATH",
+            "title": "Bowel pathology",
+            "type": "pathology",
+            "date": "2026-12-06",
+            "text": "Synthetic specimen records colorectal carcinoma.",
+            "observations": []
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2025-05-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                45,
+                "mL/min/1.73 m2",
+                "",
+                "EGFR 45 mL/min/1.73 m2."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-025",
+      "condition": "rheumatoid arthritis",
+      "story": "Recent rheumatology notes are available but treatment duration needs confirmation.",
+      "scenario_tags": [
+        "Younger adult",
+        "Treatment history"
+      ],
+      "true_history": {
+        "age": 38,
+        "sex": "female",
+        "diagnosis": "Physician-documented rheumatoid arthritis.",
+        "records": [
+          {
+            "id": "SPECIALIST",
+            "title": "Rheumatology assessment",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The specialist documents joint symptoms and requests prior treatment dates.",
+            "observations": []
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                88,
+                "mL/min/1.73 m2",
+                "",
+                "EGFR 88 mL/min/1.73 m2."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-026",
+      "condition": "rheumatoid arthritis",
+      "story": "Two notes record different doses for the same medication course.",
+      "scenario_tags": [
+        "Conflicting notes",
+        "Current medication"
+      ],
+      "true_history": {
+        "age": 67,
+        "sex": "male",
+        "diagnosis": "Physician-documented rheumatoid arthritis.",
+        "records": [
+          {
+            "id": "RX-A",
+            "title": "Medication note A",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "Synthetic medication reconciliation.",
+            "observations": [
+              [
+                "medications",
+                10,
+                "mg",
+                "MTX-COURSE",
+                "Methotrexate course MTX-COURSE is recorded as 10 mg weekly."
+              ]
+            ]
+          },
+          {
+            "id": "RX-B",
+            "title": "Medication note B",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "Synthetic transfer note.",
+            "observations": [
+              [
+                "medications",
+                15,
+                "mg",
+                "MTX-COURSE",
+                "Methotrexate course MTX-COURSE is recorded as 15 mg weekly."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-027",
+      "condition": "chronic kidney disease",
+      "story": "Kidney results differ over time, so their dates matter.",
+      "scenario_tags": [
+        "Repeat tests",
+        "Older adult"
+      ],
+      "true_history": {
+        "age": 72,
+        "sex": "female",
+        "diagnosis": "Physician-documented chronic kidney disease.",
+        "records": [
+          {
+            "id": "RENAL-OLD",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2025-04-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                38,
+                "mL/min/1.73 m2",
+                "",
+                "EGFR 38 mL/min/1.73 m2."
+              ]
+            ]
+          },
+          {
+            "id": "RENAL",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                55,
+                "mL/min/1.73 m2",
+                "",
+                "EGFR 55 mL/min/1.73 m2."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-028",
+      "condition": "chronic kidney disease",
+      "story": "An imported kidney result has the wrong unit and needs its original report.",
+      "scenario_tags": [
+        "Unit problem",
+        "Missing records"
+      ],
+      "true_history": {
+        "age": 45,
+        "sex": "male",
+        "diagnosis": "Physician-documented chronic kidney disease.",
+        "records": [
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                50,
+                "mg/dL",
+                "",
+                "EGFR 50 mg/dL."
+              ]
+            ]
+          },
+          {
+            "id": "TRANSFER",
+            "title": "Transfer request",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The original renal laboratory report was requested to clarify the imported unit.",
+            "observations": []
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-029",
+      "condition": "heart failure",
+      "story": "The heart scan is available but current medication doses are incomplete.",
+      "scenario_tags": [
+        "Older adult",
+        "Missing information"
+      ],
+      "true_history": {
+        "age": 76,
+        "sex": "male",
+        "diagnosis": "Physician-documented heart failure.",
+        "records": [
+          {
+            "id": "ECHO",
+            "title": "Echocardiography report",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Synthetic cardiac assessment.",
+            "observations": [
+              [
+                "lvef",
+                35,
+                "%",
+                "",
+                "LVEF 35%."
+              ]
+            ]
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                61,
+                "mL/min/1.73 m2",
+                "",
+                "EGFR 61 mL/min/1.73 m2."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-030",
+      "condition": "heart failure",
+      "story": "Recent heart and kidney observations are documented.",
+      "scenario_tags": [
+        "Recent tests",
+        "Complete history"
+      ],
+      "true_history": {
+        "age": 58,
+        "sex": "female",
+        "diagnosis": "Physician-documented heart failure.",
+        "records": [
+          {
+            "id": "ECHO",
+            "title": "Echocardiography report",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Synthetic cardiac assessment.",
+            "observations": [
+              [
+                "lvef",
+                55,
+                "%",
+                "",
+                "LVEF 55%."
+              ]
+            ]
+          },
+          {
+            "id": "LAB",
+            "title": "Laboratory report",
+            "type": "laboratory",
+            "date": "2026-12-04",
+            "text": "Synthetic laboratory observation.",
+            "observations": [
+              [
+                "egfr",
+                73,
+                "mL/min/1.73 m2",
+                "",
+                "EGFR 73 mL/min/1.73 m2."
+              ]
+            ]
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-031",
+      "condition": "migraine",
+      "story": "A recent headache diary is available for review.",
+      "scenario_tags": [
+        "Younger adult",
+        "Recent diary"
+      ],
+      "true_history": {
+        "age": 32,
+        "sex": "female",
+        "diagnosis": "Physician-documented migraine.",
+        "records": [
+          {
+            "id": "DIARY",
+            "title": "Headache diary",
+            "type": "patient diary",
+            "date": "2026-12-06",
+            "text": "Synthetic summary of the preceding month.",
+            "observations": [
+              [
+                "headache_days",
+                14,
+                "days/month",
+                "",
+                "The diary records 14 headache days in the preceding month."
+              ]
+            ]
+          },
+          {
+            "id": "NEURO",
+            "title": "Neurology assessment",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The specialist reviewed the diary and requested the previous preventive treatment list.",
+            "observations": []
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "patient_id": "P-032",
+      "condition": "migraine",
+      "story": "The headache diary and prior treatment dates have not arrived.",
+      "scenario_tags": [
+        "Missing records",
+        "Treatment history"
+      ],
+      "true_history": {
+        "age": 41,
+        "sex": "male",
+        "diagnosis": "Physician-documented migraine.",
+        "records": [
+          {
+            "id": "DIARY",
+            "title": "Diary request",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The referring clinic has been asked for the headache diary. No frequency count is available.",
+            "observations": []
+          },
+          {
+            "id": "NEURO",
+            "title": "Neurology assessment",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "Previous preventive treatment dates are incomplete.",
+            "observations": []
+          },
+          {
+            "id": "FOLLOWUP",
+            "title": "Follow-up visit",
+            "type": "clinic note",
+            "date": "2026-12-06",
+            "text": "The research coordinator requested a study review.",
+            "observations": []
+          },
+          {
+            "id": "IMAGING",
+            "title": "Investigation review",
+            "type": "imaging",
+            "date": "2026-12-06",
+            "text": "Available investigation reports were reviewed. Outside images may need transfer.",
+            "observations": []
+          },
+          {
+            "id": "MEDLIST",
+            "title": "Medication list",
+            "type": "medication list",
+            "date": "2026-12-06",
+            "text": "The current medication list was supplied. Treatment dates require source review.",
+            "observations": []
+          },
+          {
+            "id": "HISTORY",
+            "title": "Past history",
+            "type": "treatment history",
+            "date": "2026-12-06",
+            "text": "The specialist history was reconciled with the referring practice.",
+            "observations": []
+          },
+          {
+            "id": "FUNCTION",
+            "title": "Daily activities",
+            "type": "performance assessment",
+            "date": "2026-12-06",
+            "text": "The person attended the synthetic clinic visit with a family member.",
+            "observations": []
+          },
+          {
+            "id": "CONTACT",
+            "title": "Appointment call",
+            "type": "administrative note",
+            "date": "2026-12-06",
+            "text": "The appointment time was confirmed.",
+            "observations": []
+          }
+        ]
       }
     }
   ],

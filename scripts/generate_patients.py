@@ -12,6 +12,27 @@ from src.data.ctgov_client import load_snapshot
 from src.llm.cache import write_json
 from src.rules import verifies
 
+def add_record(chart, identifier, title, kind, day, observations, text=""):
+    parts = [text] if text else []
+    for field,value,unit,entity,sentence in observations:
+        parts.append(sentence)
+        chart["facts"].append({"field":field,"value":value,"unit":unit,"entity":entity,"quote":sentence,
+                               "doc_id":identifier,"date":day})
+    chart["documents"].append({"id":identifier,"date":day,"title":title,"type":kind,"text":" ".join(parts)})
+
+def render_general_history(spec: dict) -> dict:
+    truth=spec["true_history"]
+    chart={"patient_id":spec["patient_id"],"synthetic":True,"condition":spec["condition"],"as_of":"2026-12-10",
+           "documents":[],"facts":[],"sealed":[]}
+    add_record(chart,"BASE","Clinic intake","clinic note","2026-12-07",[
+        ("age",truth["age"],"years","",f"Age {truth['age']} years."),
+        ("sex",truth["sex"],"","",f"Recorded sex: {truth['sex']}."),
+        ("diagnosis",truth["diagnosis"],"","",truth["diagnosis"])])
+    for record in truth["records"]:
+        add_record(chart,record["id"],record["title"],record["type"],record["date"],
+                   record.get("observations",[]),record.get("text",""))
+    return chart
+
 def render_history(spec: dict, rng: Random) -> dict:
     if "preserved_chart" in spec:
         chart = deepcopy(spec["preserved_chart"])
@@ -25,48 +46,41 @@ def render_history(spec: dict, rng: Random) -> dict:
                 raise ValueError("Invalid preserved source span")
             fact["quote"] = text[start:end]
             chart["facts"].append(fact)
+    elif spec["condition"] != "breast cancer":
+        chart = render_general_history(spec)
     else:
         truth = spec["true_history"]
         chart = {"patient_id":spec["patient_id"],"synthetic":True,"condition":spec["condition"],
                  "as_of":"2026-12-10","documents":[],"facts":[],"sealed":[]}
-        def record(identifier, title, kind, day, observations, text=""):
-            parts = [text] if text else []
-            facts = []
-            for field,value,unit,entity,sentence in observations:
-                parts.append(sentence)
-                facts.append({"field":field,"value":value,"unit":unit,"entity":entity,"quote":sentence,
-                              "doc_id":identifier,"date":day})
-            chart["documents"].append({"id":identifier,"date":day,"title":title,"type":kind,"text":" ".join(parts)})
-            chart["facts"].extend(facts)
         diagnosis = truth["diagnosis"]
-        record("BASE","Clinic intake","clinic note","2026-12-07",[
+        add_record(chart,"BASE","Clinic intake","clinic note","2026-12-07",[
             ("age",truth["age"],"years","",f"Age {truth['age']} years."),
             ("sex",truth["sex"],"","",f"Recorded sex: {truth['sex']}."),
             ("diagnosis",diagnosis,"","",diagnosis)])
         markers = [(name,value,"","",f"{name.upper()}-{value}.") for name,value in truth["biomarkers"].items()]
-        record("PATH","Pathology report","pathology","2026-12-03",markers,
+        add_record(chart,"PATH","Pathology report","pathology","2026-12-03",markers,
                "Synthetic breast tissue report confirms invasive carcinoma." if markers else "The biomarker addendum has been requested and is missing.")
-        record("IMAGING","Restaging scan","imaging","2026-12-02",[],
+        add_record(chart,"IMAGING","Restaging scan","imaging","2026-12-02",[],
                truth["imaging"])
-        record("PERFORMANCE","Functional assessment","performance status","2026-12-07",[
+        add_record(chart,"PERFORMANCE","Functional assessment","performance status","2026-12-07",[
             ("ecog",truth["ecog"],"","",f"ECOG performance status {truth['ecog']}.")])
         for lab in truth["labs"]:
-            record(lab["id"],lab["title"],"laboratory",lab["date"],[
+            add_record(chart,lab["id"],lab["title"],"laboratory",lab["date"],[
                 ("anc",lab["value"],lab["unit"],"",f"ANC {lab['value']} {lab['unit']}.")])
-        record("MEDLIST","Medication reconciliation","medication list","2026-12-06",[],
+        add_record(chart,"MEDLIST","Medication reconciliation","medication list","2026-12-06",[],
                "Acetaminophen as needed is documented. The oncology courses are listed separately.")
         for course in truth["courses"]:
-            record(course["id"],"Prior oncology treatment course","treatment history",course["date"],[
+            add_record(chart,course["id"],"Prior oncology treatment course","treatment history",course["date"],[
                 ("treatment_setting",course["setting"],"",course["id"],
                  f"Course {course['id']}: abemaciclib plus letrozole in the {course['setting']} setting.")])
-        record("SAFETY","Safety follow-up","clinic note","2026-12-08",[],
+        add_record(chart,"SAFETY","Safety follow-up","clinic note","2026-12-08",[],
                "The referral team requests screening for a disease-directed treatment study.")
-        record("CONTACT","Scheduling call","scheduling note","2026-11-19",[],
+        add_record(chart,"CONTACT","Scheduling call","scheduling note","2026-11-19",[],
                "The patient requested a morning appointment.")
         if truth.get("harmless_conflict"):
-            record("CONTACT-B","Scheduling correction","scheduling note","2026-11-20",[],
+            add_record(chart,"CONTACT-B","Scheduling correction","scheduling note","2026-11-20",[],
                    "The patient corrected the preferred appointment to the afternoon.")
-        record("ALLERGY","Allergy review","clinic note","2026-11-26",[],
+        add_record(chart,"ALLERGY","Allergy review","clinic note","2026-11-26",[],
                "Seasonal rhinitis was documented during a routine review.")
     for doc in chart["documents"]:
         doc.setdefault("type",document_type(doc.get("title","")))
@@ -81,6 +95,8 @@ def render_history(spec: dict, rng: Random) -> dict:
                  "The referring practice acknowledged the request for outside records."]
         chart["documents"].append({"id":identifier,"title":"Care coordination note","type":"administrative note",
                                    "date":day,"text":notes[index%len(notes)]})
+    chart["story"]=spec.get("story","Review the documented history and identify missing information.")
+    chart["scenario_tags"]=spec.get("scenario_tags",[])
     chart["synthetic"]=True
     chart["history_spec_id"]=spec["patient_id"]
     return chart

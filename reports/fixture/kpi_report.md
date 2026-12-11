@@ -1,8 +1,8 @@
 # TrialBridge KPI report
 
-Snapshot: `1a38b22140fb01a12a0a120e159039291cedefde5cf032c2af0a218cbcf19529`
+Snapshot: `317cb990dc3be3f6add5d81bb831c18ed8a692a62a03681203afdd8e30a3e769`
 
-Provider: **fixture** · 20 matched audit runs
+Provider: **fixture** · 32 matched audit runs
 
 Blank gold labels or human measurements produce Unmeasured.
 
@@ -20,12 +20,12 @@ Blank gold labels or human measurements produce Unmeasured.
 - recall numerator: 0
 - pairs awaiting adjudication: 0
 - strict ready recall: Unmeasured (n=0)
-- exact quote verification: 100 % (n=548)
-- answered source lines: 8.204 % (n=3035)
+- exact quote verification: 100 % (n=598)
+- answered source lines: 5.666 % (n=4836)
 - eligible label count: 0
 - labelled pairs: 0
 - rejected claims: 1
-- pipeline seconds per patient: 0.034 seconds (n=20)
+- pipeline seconds per patient: 0.029 seconds (n=32)
 - upstream generation attempts: 0
 - cached generations: 0
 - input tokens: 0

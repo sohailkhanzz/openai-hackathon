@@ -182,3 +182,9 @@ details[open] summary { margin-bottom: var(--s8); }
 .event-narration blockquote {border-left:2px solid var(--clinical);padding-left:var(--s12);}
 @media(max-width:60rem){.journey-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s12)}.featured-patients{grid-template-columns:1fr}}
 @media(max-width:40rem){.worked-example,.measurement-strip,.screening-grid{grid-template-columns:1fr}.event-narration{position:static}.journey-steps{font-size:var(--label)}}
+
+.patient-choice-card { grid-template-rows:auto auto 1fr auto auto; }
+.source-explanation,.fresh-result-label {padding:var(--s12);border-left:3px solid var(--clinical);background:var(--clinical-soft);overflow-wrap:anywhere;}
+.replay-notice {border-color:var(--unknown-border);background:var(--unknown-soft);overflow-wrap:anywhere;}
+.trust time {font-size:var(--small)} .trust p {max-width:100%;overflow-wrap:anywhere}
+.overview details[open]>summary {margin-bottom:var(--s16);}
